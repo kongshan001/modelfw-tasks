@@ -1,0 +1,14 @@
+{
+  "id": "T-20261119-007",
+  "title": "Reelward 美术升级（T-002 follow-up）",
+  "category": "game-demo",
+  "parent": "T-20261119-002",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-engineer",
+  "notify": true,
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n\n## 任务\n这是 T-20261119-002 的 follow-up。用户反馈：Reelward / 转轮守卫（`godot-slot-defense/`）的**美术效果太差**。\n请保留现有玩法、数值、测试，做一次整体视觉升级。\n\n## 现有问题（请自己看截图/代码复核）\n- 16×16 符号/单位过于简单，缺少轮廓、明暗、细节、动画帧；\n- 背景大面积纯紫色，缺层次、视差、月光/雾/尘埃；\n- 老虎机柜、面板、按钮偏平，缺金属/玻璃/发光细节；\n- UI 字体/卡片/间距/状态层级弱；命中/VFX/过渡不够“有感觉”；\n- 整体不像 Slotbound 那种暗色霓虹像素风（但**不要复制**它的美术/UI/文案/品牌）。\n\n## 目标风格（原创）\n暗色霓虹像素幻想：深靛/紫黑底色，青蓝/青色发光，熔金/暖橙强调，少量红；\n分层视差（远山/神殿/云/月亮/星点/尘埃），雾、光束、余烬；\n精致像素符号与单位；华丽但可读的老虎机柜与 UI。\n\n## 必做\n1. **符号/单位**：提升到 32×32 或更高细节（可用 2× 内部分辨率），加描边、受光/阴影、高光、稀有度色；单位至少 idle/attack/hit/death 的可见变化；Boss 有独特轮廓/光环。\n2. **背景**：分层视差天空/神殿/山/云/月亮/星点/雾/浮尘；不同波次/商店/ Boss 的氛围变化。\n3. **老虎机**：金属+玻璃柜体、卷轴深度、杠杆/按钮反馈、中奖线发光、符号滚动模糊/回弹、金币/彩带庆祝。\n4. **UI/排版**：像素风字体或高质量系统字体方案；卡片/面板/按钮有层级、边框、阴影、hover/press；商店卡片带稀有度和动效；波次/ Boss 入场、胜负过渡。\n5. **VFX/手感**：命中火花、伤害数字描边、投射物拖尾、屏震、闪白、粒子、光环、转场；保持性能。\n6. **验证**：\n   - `SLOT_SMOKE_OK`、`VERIFY_OK` 不回归；\n   - 真实 GPU 1280×720 截图（before/after 至少各 3 张）到 `docs/shots/`；\n   - 6–10 秒 GIF/MP4 到 `docs/`；\n   - console error=0；Intel 集显 30fps+；\n   - 更新 README、docs/TECH.md、docs/迭代记录.md（写明美术改造与 before/after）。\n7. 只修改 `godot-slot-defense/`；不要动其他项目；不要更新 `docs/task-plans/`（dispatcher 负责）；不要引入外部 CDN/版权素材；允许程序化生成 PNG/字体（需署名/许可）。\n\n## 约束\n- 不改变核心玩法：3×3 转轮、8 线、5 格位、5 波+Boss、商店/金币/心数、胜负/倍速。\n- 原创美术/UI/文案，不复制 Slotbound 素材、角色、符号设计或品牌。\n- 保持简单可读，不要为了效果引入不可维护的系统。\n\n## 汇报\n1. 改了什么（按符号/背景/柜体/UI/VFX 分）\n2. 新增/修改文件\n3. 验证命令与结果（smoke/verify/截图/GIF/fps）\n4. before/after 对比路径\n5. 未解决/风险/下一步\n请端到端完成并自测。",
+  "created": "2026-11-19T20:29:56",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

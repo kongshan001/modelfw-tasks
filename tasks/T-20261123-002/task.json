@@ -1,0 +1,14 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261123-002",
+  "title": "鬼灭 P2 模型本地接入长安城动作 Demo（不入库）",
+  "agent": "game-engineer",
+  "commit_paths": [],
+  "prompt": "你是 T-20261123-002 的 Game Engineer worker。任务：把已绑骨的鬼灭 P2 模型接入 `godot-changan-action` 的**本地副本**，做一个可运行的私有演示。\n\nIP 边界（硬约束）：\n- 鬼灭参考图/模型/动画/渲染只能放 `/tmp`；**不提交仓库、不修改 `godot-changan-action/` 原项目、不商用、不再分发**。\n- 本任务 `commit_paths` 为空；不要调用 git_publisher 提交任何东西。\n- 如果要把角色作为仓库资产，必须换原创角色（如 qinghe）；本轮不做。\n\n素材：\n- 已绑骨模型（65 骨骼、Mixamo 命名）：`/tmp/tripo-demon-slayer/rigged/tripo-out/rig-4ea49267/model.glb`\n- 已重定向动画（5 个动作在一个 GLB）：`/tmp/tripo-demon-slayer/anims/tripo-out/retarget-314ee067/model.glb`，动作名含 `idle_Armature` / `walk_Armature` / `run_Armature` / `slash_Armature` / `dance_01_Armature`\n- 单动作重定向版本：`/tmp/tripo-demon-slayer/retarget/{idle,walk,run,samba,situp_to_idle}.glb`\n\n执行：\n1. 复制 `godot-changan-action/` 到 `/tmp/changan-tanjiro/`（保留 assets/scenes/scripts/tools），在副本里工作；不要改原项目。\n2. 读 `scripts/player.gd` / `scripts/main.gd`，确认玩家模型加载、动画名、角色高度/碰撞/相机；把 P2 模型接成玩家（或做一个可切换的本地玩家场景）。\n3. 映射动画：idle/walk/run/slash/dance 到现有 FSM；缺 roll/hit/getup 时先用现有可用动作或 idle/run 过渡，保证不崩、可演示；保留原 KayKit 作为 fallback/切换。\n4. 调整 scale/origin/朝向/collider，让角色在长安夜街里贴地、比例合理、相机可读。\n5. 跑 Godot 4.6 headless + 真实 GPU：无脚本错误；用现有工具或新脚本截 1920×1080 图 ≥4 张 + 10s GIF/MP4（街景行走、slash、dance 至少各一段）。\n6. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；不要提交 git；把本地副本路径与改动摘要写入结果。\n\n约束：本地私有；不改仓库；不伪造；若集成成本过高，可退化为“本地长安街场景 + P2 玩家 + 移动/攻击/舞蹈”的最小场景，但必须真实运行并出视频。",
+  "created": "2026-11-23T22:57:54",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

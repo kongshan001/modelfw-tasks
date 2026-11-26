@@ -1,0 +1,32 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-015",
+  "title": "背包界面 1:1 复刻校正（T-014 follow-up）",
+  "parent": "T-20261121-014",
+  "followup_of": "T-20261121-014",
+  "root_task": "T-20261121-014",
+  "depends_on": [
+    "T-20261121-014"
+  ],
+  "agent": "game-artist",
+  "context_paths": [
+    "/tmp/htz_imgs/19.png",
+    "godot-inventory-ui/README.md",
+    "godot-inventory-ui/docs/TECH.md",
+    "godot-inventory-ui/docs/迭代记录.md",
+    "godot-inventory-ui/scenes/",
+    "godot-inventory-ui/scripts/",
+    "godot-inventory-ui/data/items.json"
+  ],
+  "commit_paths": [
+    "godot-inventory-ui/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-015 的 Game Artist follow-up worker。用户对 T-20261121-014 的追加要求：**尽量做到 1:1 复刻**。本任务是在 T-014 已可交互版本上做保真度校正，不推翻重来。\n\n先读：父任务 T-20261121-014 的 result.md、`godot-inventory-ui/` 的 README/TECH/迭代记录/源码/数据，以及参考图 `/tmp/htz_imgs/19.png`（幻唐志背包主界面；只分析，不入库）。\n\n方法（必须先量再改，不要凭感觉）：\n1. 用 Python/PIL 量参考图（554×394 或实际尺寸）的归一化几何：面板外框/圆角、顶部绶带高度、左右分区边界、人物台/装备槽圆心与槽尺寸、属性行/货币行位置、右区页签高度、物品网格行列数/槽尺寸/间距、右侧竖排导航、关闭按钮；采样主色（青蓝面板、金色描边、红色绶带、文字色、品质边框色）。\n2. 映射到 1280×720 逻辑分辨率，形成“参考 vs 当前实现”的测量表（归一化坐标/尺寸/色值/字号 + 误差）。\n3. 逐项校正布局/比例/配色/层级，关键区域目标误差 ≤2–3%（面板边界、左右分区、槽位尺寸/间距、页签高度、网格列数）；字号/行高按比例校准；交互位置与信息层级同步。\n4. 交互与状态必须保留并回归：切页/分类、选中/悬停、tooltip、使用扣减、整理排序、丢弃确认、键鼠路径。\n\n1:1 的边界（必须遵守）：\n- 1:1 指**布局/比例/配色/信息层级/交互**；**不复制**参考图的截图、图标、立绘、Logo、UI 切图或受版权素材；继续使用 T-014 的原创素材，可按参考风格重绘/调整。\n- 游戏标题不使用「幻唐志」品牌；UI 文案用通用功能词（物品/背包/气血/魔法/整理等）。\n\n交付：\n- 更新后的 `godot-inventory-ui/`：可见的布局/配色校正 + 至少 1 个可开关的“对齐检查”覆盖层（F1 显示当前元素框/目标比例，便于验收）。\n- `godot-inventory-ui/docs/fidelity-1to1.md`：测量表、参考 vs 实现误差、例外说明、颜色采样表、交互回归清单。\n- 同尺寸对照图：参考图只在 `/tmp` 使用，**不入库**；我们的截图入库。\n- 新 1920×1080 截图 ≥4 张 + 10s GIF/MP4；跑 `tools/smoke_inventory_ui.gd` 输出 `INVENTORY_UI_SMOKE_OK`；console 0 错误。\n- 完成后 `cc-connect send` 发 2–3 张对照/截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：不改其他项目；不破坏已有交互；不复制版权素材；真实可跑。",
+  "created": "2026-11-21T14:36:29",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

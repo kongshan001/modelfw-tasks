@@ -1,0 +1,30 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-042",
+  "title": "雾港撤离玩法创新迭代（T-026 follow-up）",
+  "parent": "T-20261121-026",
+  "followup_of": "T-20261121-026",
+  "root_task": "T-20261121-026",
+  "agent": "game-designer",
+  "context_paths": [
+    "godot-fog-harbor/README.md",
+    "godot-fog-harbor/docs/TECH.md",
+    "godot-fog-harbor/docs/迭代记录.md",
+    "docs/design/gameplay-innovation-research.md",
+    "docs/design/gameplay-innovation-portfolio.md",
+    "docs/design/gameplay-innovation-red-team.md",
+    ".claude/skills/gameplay-innovation/SKILL.md",
+    "docs/templates/"
+  ],
+  "commit_paths": [
+    "docs/design/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-042 的 Game Designer worker。父任务 T-20261121-026 已完成《雾港撤离》式俯视角搜打撤 demo；任务：用已建立的玩法创新框架，为它做一轮**玩法创新迭代**，不是换皮/堆功能。只做设计/文档，不改代码。\n\n先读：`godot-fog-harbor/` 的 README/TECH/迭代记录与真实截图；`docs/design/gameplay-innovation-research.md`、`gameplay-innovation-portfolio.md`、`gameplay-innovation-red-team.md`；`.claude/skills/gameplay-innovation/SKILL.md` 与模板。\n\n必须做：\n1. 用 2–3 条体验支柱与核心动词写清当前雾港循环；指出当前最同质化/最薄弱的决策点（证据来自项目文档/截图）。\n2. 发散**≥12 个**新机制/约束方案（不是新道具/新按钮堆叠），每个写“玩家放弃什么”；至少用 3 种方法（约束卡/减法/跨域类比/组合矩阵）。\n3. 按 novelty/depth/clarity/feasibility/audience 五项 1–5 评分，给门槛与证据；选 **top 1–2** 写一页 brief：核心循环、独特动词/约束、首 10 分钟、最小原型、playtest 假设、kill 条件、IP 边界。\n4. 记录 ≥5 条否决方案（taste）与原因；明确“不做”的换皮/堆功能项。\n5. 给一个可在现有 `godot-fog-harbor/` 上 1 周内验证的 L1 原型计划（复用现有系统/资产，不要求实现）。\n6. 交付：`docs/design/fog-harbor-gameplay-iteration.md` + 必要的 brief/scorecard/taste 文件（用 templates）；完成后 `cc-connect send` 发 1 张评分/brief 截图；git_publisher 按 commit_paths 提交。\n\n约束：原创；参考抽象结构不复制 IP；评分可复现；不自我批准（后续红队评审）；中文；结论先行。",
+  "created": "2026-11-22T14:50:07",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

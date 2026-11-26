@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "bbb99be",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-24T19:08:46",
+  "paths": [
+    "godot-bullet-hell/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

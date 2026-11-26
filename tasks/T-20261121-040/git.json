@@ -1,0 +1,15 @@
+{
+  "status": "published",
+  "commit": "3bcf49e",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-22T15:06:42",
+  "paths": [
+    "docs/godot-procgen-survey.md",
+    "docs/godot-procgen-survey-交互版.html",
+    "docs/shots/godot-procgen-survey-ca.png",
+    "docs/shots/godot-procgen-survey-bsp.png",
+    "docs/shots/godot-procgen-survey-biomes.png",
+    "docs/shots/godot-procgen-survey-hero.png",
+    "docs/task-plans/research-docs.md"
+  ]
+}

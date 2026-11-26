@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "b2487fb",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T07:32:50",
+  "paths": [
+    "docs/qa-review/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

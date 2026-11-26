@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "commit": "3a0ef20",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T17:06:38",
+  "paths": [
+    "docs/godot-3d-island-survey.md",
+    "docs/godot-3d-island-survey-交互版.html",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ]
+}

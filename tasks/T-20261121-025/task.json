@@ -1,0 +1,31 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-025",
+  "title": "复刻 Opus 5.5 长安城动作游戏 · 可玩 Vertical Slice（T-024 follow-up）",
+  "parent": "T-20261121-024",
+  "followup_of": "T-20261121-024",
+  "root_task": "T-20261121-024",
+  "depends_on": [
+    "T-20261121-024"
+  ],
+  "agent": "game-engineer",
+  "context_paths": [
+    "docs/design/changan-action-remake-spec.md",
+    "docs/design/changan-action-remake-loop.svg",
+    "godot-wukong-ultimate/README.md",
+    "godot-wukong-ultimate/scripts/",
+    "godot-wukong-ultimate/scenes/main.tscn",
+    "godot-mixamo-demo/README.md"
+  ],
+  "commit_paths": [
+    "godot-changan-action/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-025 的 Game Engineer worker。父任务 T-20261121-024 的设计规格完成后，按规格实现 `godot-changan-action/` 的 3D 动作 vertical slice。只复刻玩法/体验，不复制原作者角色/名字/素材/品牌。\n\n先读：`docs/design/changan-action-remake-spec.md`、核心循环图、`godot-wukong-ultimate/`（本仓库已有的第三人称动作系统/相机/HUD/竞技场/原创角色与动画，可作为技术参考或复用基础，但要换成长安风原创场景/角色）、`godot-mixamo-demo/`（如需动画重定向；注意 Mixamo 资产许可，优先原创/CC0）。\n\n按规格实现（以 spec 为准，以下为最低要求）：\n1. 3D 第三人称动作：移动/冲刺/刺拳/踢击/3 段轻连击/翻滚（i-frames）/被击倒/起身/胜利；命中停顿、击退、屏幕震动、伤害数字、锁定或朝向辅助。\n2. 敌人：2–3 个 archetype（近战/远程/精英）+ 1 个短 Boss；基础 AI（追击/攻击/硬直/受击）；3 场战斗触发 + 短剧情推进。\n3. 场景：长安风夜街（灯笼/牌楼/摊位/石板路/边界），原创程序化几何/材质；战斗区相机与 HUD 可读；参考原作的“夜长安”氛围但不复制素材。\n4. 剧情与 UX：原创 3–4 个角色、3 个剧情 beat、目标提示、对话/结算；HUD 含血/气/连击/目标/胜负；中文；键鼠 + 手柄（至少键盘/鼠标）。\n5. 资产：优先复用仓库内原创资产/系统；若需新角色/动画，用 Blender 程序化或明确 CC0 资产，保留许可/CREDITS；不得使用原作者/原游戏素材；不得使用许可不明的 Mixamo 资产（如用需核实并记录）。\n\n自测与交付：\n- `tools/smoke_changan_action.gd`（headless）覆盖状态机（Idle/Move/Attack/Roll/Knockdown/GetUp/Victory）、伤害/受击/击倒/起身、翻滚无敌帧、敌人 AI 回合、战斗触发、胜负/重开、剧情 beat；末行 `CHANGAN_ACTION_SMOKE_OK`。\n- 真实 GPU：console 0 错误；Intel HD 30fps+；1920×1080 截图 ≥5 张（夜街/战斗/连击/翻滚/结算）+ 10s GIF/MP4。\n- 文档：README（运行/操作/流程）、docs/TECH.md（状态机/战斗/相机/AI/关卡/资产）、docs/迭代记录.md、CREDITS.md（原创/许可；说明与原作者无关）。\n- 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：不改其他项目；原创资产/角色/剧情；不复制原作者素材/品牌；真实可跑；性能与可读性优先。\n\n[TRIPO PIPELINE 2026-11-21]\n3D 资产默认走 **原创参考图 → Tripo 图生 3D → Blender 清理/重拓扑/绑骨/贴图/toon → GLB**（用户 2026-11-21 指定）。若本机有 `TRIPO_API_KEY`，用 Tripo 生成角色/敌人/道具初模，再在 Blender 清理与做 toon；若无 key，先用仓库内原创资产/Blender 程序化模型回退，并在结果里明确待补的 Tripo 环节。禁止使用原作者的鬼灭/长安城角色或游戏素材，禁止把 key 写入仓库/日志/聊天。\n\n[TRIPO NETWORK] 本机网络：Tripo API（openapi.tripo3d.ai）直连会超时，必须走系统代理 http://127.0.0.1:7897（设置 HTTPS_PROXY/HTTP_PROXY）；无 key 时 API 返回 401。不要在日志/截图里暴露 key。",
+  "created": "2026-11-21T15:59:13",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

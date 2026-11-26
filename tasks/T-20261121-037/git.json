@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "045bd38",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-22T00:49:54",
+  "paths": [
+    "godot-magic-vfx/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-021",
+  "title": "Godot 程序化地图生成优秀案例复刻（T-020 follow-up）",
+  "parent": "T-20261121-020",
+  "followup_of": "T-20261121-020",
+  "root_task": "T-20261121-020",
+  "depends_on": [
+    "T-20261121-040"
+  ],
+  "agent": "game-engineer",
+  "context_paths": [
+    "docs/godot-procgen-survey.md",
+    "docs/godot-procgen-survey-交互版.html",
+    "docs/procedural-generation-teardown.md",
+    "godot-wfc/README.md",
+    "godot-wfc/docs/TECH.md",
+    "godot-flowfield/docs/TECH.md"
+  ],
+  "commit_paths": [
+    "godot-proc-map/",
+    "docs/task-plans/game-demos.md",
+    "docs/godot-procgen-survey.md",
+    "docs/algorithm-demos-index.md"
+  ],
+  "prompt": "你是 T-20261121-021 的 Game Engineer worker。父任务 T-20261121-040（T-020 重试） 已完成 Godot 程序化地图生成调研；任务：按调研的推荐与实现 brief，在 `godot-proc-map/` 复刻 2–3 个优秀程序化地图效果。只复刻算法与视觉语言，不复制案例素材/品牌/代码。\n\n先读：`docs/godot-procgen-survey.md` 的推荐复刻目标与实现 brief、`docs/godot-procgen-survey-交互版.html`、`docs/procedural-generation-teardown.md`、现有 `godot-wfc/` 与 `godot-flowfield/` 的 TECH（复用思路，不直接搬工程）。\n\n必须实现：\n1. 统一查看器：算法切换（至少 2 种，最多 3–4 种）、确定性和子输入、重新生成、单步/连续生成、速度、调试叠加（连通性/房间/生物群系/噪声/边界）、生成耗时/统计、FPS；中文 UI。\n2. 至少 1 个“Hero 案例”按调研 brief 做视觉复刻：重点对齐该案例的关键观感（例如洞穴连通与矿物分布、生物群系过渡、房间/道路可读性、地形轮廓/光照），不是只出调试噪声。\n3. 实现建议：Godot 4.6 `TileMapLayer`/`TileSet`（autotile/terrain）、`FastNoiseLite`、`RandomNumberGenerator`、`AStarGrid2D`/BFS 连通性验证、`MultiMesh`/`SurfaceTool`（如 3D）、`WorkerThreadPool`（如需要）；1280×720 逻辑、GL Compatibility、Intel HD 30fps+。\n4. 资产：原创程序化瓦片/材质，或 CC0 素材（保留 LICENSE/SOURCE/CREDITS）；不得复制案例截图/游戏素材/品牌。\n5. 自测：`tools/smoke_proc_map.gd`（headless）覆盖算法不变量（如连通性阈值、无孤立小岛、房间/走廊可达、种子确定性、生成耗时上限）；末行 `PROC_MAP_SMOKE_OK`；真实 GPU console 0 错误；记录 FPS/生成耗时。\n6. 交付：`godot-proc-map/` 可运行项目；README（运行/操作/算法）、docs/TECH.md（算法、参数、复杂度、与案例差异、跨引擎注意）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张 + 10s GIF/MP4（算法切换、种子复现、Hero 案例特写）。\n7. 完成后 `cc-connect send` 发 2–3 张代表性截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：不改其他项目；原创代码/资产；不复制版权素材；真实可跑；视觉质量优先于算法数量。",
+  "created": "2026-11-21T15:46:25",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

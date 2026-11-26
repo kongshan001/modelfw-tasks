@@ -1,0 +1,18 @@
+{
+  "id": "T-20261120-005",
+  "title": "修正像素水面倒影/水线（T-002 follow-up）",
+  "category": "game-demo",
+  "parent": "T-20261120-002",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-engineer",
+  "notify": true,
+  "commit_paths": [
+    "godot-pixel-ocean/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n若任务产出图片/GIF/视频，完成后必须用 `cc-connect send --image <绝对路径> --video <绝对路径>` 发 1–3 个代表性附件到当前飞书会话；文本摘要由 runner 发送。\n\n## 任务\nT-20261120-002 的 follow-up：修复 `godot-pixel-ocean/` 的倒影/水线问题。\n用户截图正是 `godot-pixel-ocean/docs/shots/01_sunset_wide.png`；反馈原话：“这个倒影效果有问题，看着像船都飞起来了”。\n\n## 现象/根因排查方向\n- 木筏悬在水面之上，倒影在下方另起一段，中间有明显空隙 → 看起来像飞起来；\n- 检查：木筏 root 的 Y 是否高于水面；倒影镜像平面是否在水面（而不是 y=0/别的平面）；镜像副本是否又叠加了额外 offset；SubViewport 反射相机/反射矩阵；水面顶点位移与木筏浮力采样是否用了同一个水位；\n- 如果水面有波浪，倒影平面要固定在水面平均高度，木筏按局部水位 + 吃水深度下沉；倒影顶部应贴到水线，而不是悬空；\n- 检查反射是否需要按水面 mask 裁剪、透明度/模糊/扰动是否让倒影“断开”。\n\n## 修复目标\n1. 木筏明确**贴水**：船体/浮筒有水线接触，不再悬空；倒影从水线开始、与船体连续；\n2. 倒影平面/反射相机与水面一致；不要双重偏移；必要时用镜像副本也要按水面平面镜像；\n3. 水线接触泡沫/暗边/接触阴影，遮住接缝；倒影略透明、模糊/扰动，不要比实体还实；\n4. 保留现有浪/泡沫/像素水纹/昼夜/参数面板，不改玩法；\n5. 用同一 sunset 相机重拍：\n   - `docs/shots/01_sunset_wide.png`（before/after 对比）\n   - `docs/shots/02_sunset_reflection.png`\n   - 其他受影响截图/GIF/MP4 同步更新；至少 1 张 before/after 对比图；\n6. `PIXEL_OCEAN_SMOKE_OK`/`verify.sh` 不回归；真实 GPU 1280×720；Intel 30fps+；\n7. 更新 `docs/TECH.md`/`docs/迭代记录.md`，写清根因与修复；\n8. 完成后发效果图/GIF/视频（见开头）。\n\n## 约束\n- 只修改 `godot-pixel-ocean/`（+ dispatcher 会更新 plan）；不要动其他项目；原创素材/代码。\n- 不改核心玩法/参数含义；如果为了贴水调整了 raft Y/反射平面，要在 TECH 里记录新参数。\n- 完成后预期由 git_publisher 自动提交/推送（commit_paths 已含项目+plan）。\n\n## 汇报\n1. 根因（具体代码/参数）\n2. 修复内容\n3. before/after 路径 + 验证（smoke/截图/GIF/fps）\n4. 仍存在的限制\n请端到端完成并自测。",
+  "created": "2026-11-20T14:11:05",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

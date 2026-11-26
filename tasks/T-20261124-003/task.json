@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261124-003",
+  "title": "复刻 Godot 弹幕教程（10 种弹幕 + Boss 时间轴）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-bullet-hell/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261124-003 的 Game Engineer worker。任务：按 B 站教程《Godot 弹幕怎么做？从一颗子弹到 10 种弹幕》复刻一套可交互弹幕射击 demo。只复刻算法/节奏/视觉语言，不复制视频或东方 Project 等 IP 的角色/素材/UI/音乐。\n\n参考：https://www.bilibili.com/video/BV1B4yRzEE9x （短链 https://b23.tv/iCKBB0L，2:52，UP 还没醒er）。视频内容：先给子弹方向和速度，再做扇形、环形、追踪、分裂等，最后把不同弹幕排进时间轴，拼成一场有节奏的 Boss 战。先 `yt-dlp` 拉 720p + `ffmpeg` 抽帧/看代码画面确认参数与形态；参考素材只放 /tmp，不复制进仓库。\n\n实现 `godot-bullet-hell/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+）：\n1. 玩家：俯视角色/飞船，WASD/方向键移动，Shift 聚焦减速，小判定点（视觉 16–24px，判定 2–3px）；自动射击或按住射击；生命/被弹/重开。\n2. 10 种弹幕（数据驱动，参数可调）：单发/瞄准、3 向扇形、5 向扇形、环形、螺旋、连射/爆发、正弦波、追踪、命中/定时分裂、旋转激光/弹幕墙（按视频实际镜头取舍并映射到 10 种）。\n3. 弹幕系统：对象池或 MultiMesh；1000+ 子弹稳定；生命周期/出屏清理；碰撞用圆形判定；追踪/分裂的父子关系；固定 seed 可复现。\n4. Boss 时间轴：把 pattern 按时间/节拍排成 2–3 个阶段，Boss HP/阶段切换；演示模式自动播放；也可 1–0 键单独触发 pattern 观察。\n5. 相机/视觉：俯视固定或轻微跟随；原创弹幕贴图/发光/拖尾；命中/擦弹/爆炸反馈；UI 中文（HP/阶段/pattern 名/FPS/暂停/重开）。\n6. 性能：粒子/子弹预算、无泄漏、清理；720p/1080p FPS（Intel HD ≥30）。\n7. 自测：`tools/smoke_bullet_hell.gd`（headless）覆盖 10 pattern 生成数量/方向、子弹生命周期、碰撞命中、追踪/分裂、时间轴推进、暂停/重开、确定性；末行 `BULLET_HELL_SMOKE_OK`；真实 GPU 截图/GIF/MP4。\n8. 交付：`godot-bullet-hell/`；README（操作/pattern 列表）、docs/TECH.md（弹幕数据结构/pattern 公式/时间轴/池化/性能）、docs/迭代记录.md、CREDITS.md（原创/许可；教程仅研究引用）；1920×1080 截图 ≥5 张 + 10s GIF/MP4（每种 pattern、Boss 时间轴、擦弹/命中）。\n9. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创素材/角色/UI；不复制 IP；不改其他项目；真实可跑；先保证 10 种 pattern 和 1000 子弹性能成立，再做视觉包装。",
+  "created": "2026-11-24T18:10:22",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

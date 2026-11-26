@@ -1,0 +1,32 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-016",
+  "title": "Duelyst 复刻开发文档 + 跨引擎资产包（T-013 follow-up）",
+  "parent": "T-20261121-013",
+  "followup_of": "T-20261121-013",
+  "root_task": "T-20261121-013",
+  "depends_on": [
+    "T-20261121-013"
+  ],
+  "agent": "general-purpose",
+  "context_paths": [
+    "godot-card-tactics/README.md",
+    "godot-card-tactics/docs/",
+    "godot-card-tactics/scripts/",
+    "godot-card-tactics/data/",
+    "godot-card-tactics/assets/duelyst_cc0/",
+    "https://github.com/open-duelyst/duelyst",
+    "https://github.com/t73liu/open-duelyst-assets"
+  ],
+  "commit_paths": [
+    "godot-card-tactics/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-016 的 general-purpose follow-up worker。父任务 T-20261121-013（Duelyst 式卡牌战棋）完成后，用户要求：沉淀开发文档与技术原理，并整理资产，方便基于这些资产在 Unity/Unreal/Three.js 等其他引擎复刻。只读代码/资产，不改玩法。\n\n先读：父任务 T-20261121-013 的 result.md、`godot-card-tactics/` 的 README/TECH/源码/数据/资产，以及 CC0 来源仓库（open-duelyst/duelyst、t73liu/open-duelyst-assets）。\n\n交付（全部写回 `godot-card-tactics/`）：\n1. `docs/DEVELOPMENT.md`：开发文档——项目结构、9×5 棋盘与回合状态机、法力/抽牌/召唤/移动/攻击/射程规则、卡牌数据 schema、AI 决策、胜负判定、确定性种子、性能与已知限制；让另一个工程师不读 GDScript 也能重写。\n2. `docs/CROSS_ENGINE.md`：按 **A 数据协议 / B 算法 / C 渲染表现 / D 工具链** 四层拆分；给 Godot / Unity / Unreal / Three.js 概念映射表（棋盘坐标、格子尺寸、图集/AtlasTexture、动画帧、相机、UI、RNG）；写清移植契约（坐标/单位/锚点/深度/图集/时间/确定性/manifest）与移植验收清单。\n3. `docs/PORTABLE_ASSETS.md`：资产清单——每个用到的 PNG/JSON 文件、尺寸、图集 JSON schema（frames/idle/run/attack/hit/death）、帧名/矩形、锚点/缩放、许可（CC0 1.0）、来源 repo + commit；说明如何导出到其他引擎。\n4. `export/asset_manifest.json`：引擎无关 manifest（文件路径、类型、尺寸、图集帧数据引用、动画名、许可、来源）；路径必须真实存在，字段自校验。\n5. `export/slice_atlas.py` + `export/README.md`：不依赖 Godot 的 Python 切片工具，输入 PNG+JSON，输出单帧 PNG/图集；在 1–2 个真实图集上跑通，生成一张 contact sheet（联系表）作为证据；不要把全部切片提交进仓库，只提交工具、manifest 和一张小样例/联系表。\n6. `export/cards.json`（若现有卡牌数据是 Godot 专用格式）：导出引擎无关的卡牌数据；保留原始数据，不破坏游戏。\n7. 自检：manifest 路径/尺寸/帧数与实际一致；`slice_atlas.py` 跑通；文档内链接有效；`CARD_TACTICS_SMOKE_OK` 不受影响；不复制非 CC0 素材，不把 Duelyst Logo/名称当品牌。\n\n完成后 `cc-connect send` 发 1 张联系表/架构图；git_publisher 按 commit_paths 提交。\n\n约束：不改玩法/UI 行为；文档结论先行、可执行；区分项目实测与公开资料；中文。",
+  "created": "2026-11-21T14:38:58",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

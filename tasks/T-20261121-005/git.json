@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "9bae264",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T11:17:01",
+  "paths": [
+    "godot-wfc/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

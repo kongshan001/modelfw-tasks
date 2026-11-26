@@ -1,0 +1,37 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-031",
+  "title": "美术 Agent Blender 二次元能力建设（T-029 follow-up）",
+  "parent": "T-20261121-029",
+  "followup_of": "T-20261121-029",
+  "root_task": "T-20261121-029",
+  "depends_on": [
+    "T-20261121-029",
+    "T-20261121-030"
+  ],
+  "agent": "game-artist",
+  "context_paths": [
+    "docs/agent-capabilities/blender-anime-probe.md",
+    "agent-probes/blender-anime-girl/",
+    "docs/agent-capabilities/blender-anime-pipeline.md",
+    "docs/agent-capabilities/blender-anime-skill-draft.md",
+    ".claude/agents/game-artist.md",
+    "blender-wukong-ultimate/scripts/build_ultimate.py",
+    "animation-retarget-kit/README.md"
+  ],
+  "commit_paths": [
+    "tools/blender_anime/",
+    ".claude/agents/game-artist.md",
+    ".claude/skills/",
+    "docs/agent-capabilities/",
+    "agent-probes/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-031 的 Game Artist worker。前置：T-20261121-029（能力探针）与 T-20261121-030（管线调研）均完成。任务：把 Blender 二次元女性角色能力**补进美术 agent**，形成可复用 toolkit + skill + 质量门，并产出 v0.1 样片。\n\n先读：T-029 的 `docs/agent-capabilities/blender-anime-probe.md` 与 `agent-probes/blender-anime-girl/`；T-030 的 `docs/agent-capabilities/blender-anime-pipeline.md`、`blender-anime-skill-draft.md`；`.claude/agents/game-artist.md`；现有 `blender-wukong-ultimate/scripts/build_ultimate.py` 与 `animation-retarget-kit/`。\n\n必须交付：\n1. `tools/blender_anime/` 可复用工具（headless）：至少包含 base blockout/比例预设、二次元眼睛/头发/服装 helper、toon/cel 材质与描边、渲染 turntable、GLB/VRM（可行则）导出、验证脚本；带 README 与示例命令。\n2. 更新 `.claude/agents/game-artist.md`：增加 Blender 二次元角色工作流/工具/质量门/边界（不改玩法/QA/评审边界）；新增 `.claude/skills/blender-anime-character/SKILL.md`（或等价 skill 文件），让后续 worker 能按 skill 执行。\n3. `docs/agent-capabilities/blender-anime-skill.md`：能力说明、输入输出、参数、质量门、已知限制；与 T-030 的草案对齐/修正。\n4. v0.1 样片：用新 toolkit 产出一个原创可爱二次元女性角色（不能复制原神/IP），含贴图/toon 材质/基础骨架/GLB；front/side/back + 3/4 渲染 1024–1920；与 T-029 探针对比“能力补齐后提升了什么”。\n5. 验证：`tools/blender_anime/validate.py`（或等价）检查网格/比例/UV/材质/骨骼/GLB/渲染输出，末行 `BLENDER_ANIME_OK`；记录耗时/崩溃/版本（4.2 vs 3.4.1）。\n6. 完成后 `cc-connect send` 发 2–3 张 v0.1 渲染 + 1 张对比；git_publisher 按 commit_paths 提交。\n\n约束：原创/IP 安全；不用付费/许可不明资产；只改工具/skill/agent 定义/探针/文档，不改游戏项目；真实可跑；v0.1 目标是“可爱二次元风格化”，不是原神生产级；后续 Art Director 评审再迭代。\n\n[TRIPO PIPELINE 2026-11-21]\n能力建设必须包含 **Tripo 图生 3D** 的默认管线（参考图 → Tripo → Blender 清理/重拓扑/绑骨/贴图/toon → GLB/VRM）：\n- 新增 `tools/tripo/`（或等价）：读取本地参考图，调用 Tripo API 提交任务、轮询、下载 GLB，带重试/错误处理/credits 记录；从 `TRIPO_API_KEY` 读取 key，绝不落盘/打日志。\n- 新增/整合 Blender 清理脚本：导入 GLB、检查拓扑/UV/材质/骨骼、简化/重拓扑、toon/描边、基础绑定、导出。\n- v0.1 样片要展示“参考图 → Tripo 初模 → Blender 清理”的前后对比；如果 key 暂缺，工具要在无 key 时给出清晰提示并支持 Blender-only 回退，待 key 到位后补跑。\n- 文档写清凭证配置（用户自己的终端/teamai secret），不要在仓库里放 key。\n\n[TRIPO NETWORK] 本机网络：Tripo API（openapi.tripo3d.ai）直连会超时，必须走系统代理 http://127.0.0.1:7897（设置 HTTPS_PROXY/HTTP_PROXY）；无 key 时 API 返回 401。不要在日志/截图里暴露 key。",
+  "created": "2026-11-21T16:18:57",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

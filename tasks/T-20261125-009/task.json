@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-009",
+  "title": "复刻 feralui 风格治愈场景（AI 游戏场景 / 微动画）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-feralui-scene/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-009 的 Game Engineer worker。任务：按 B 站转发视频里的 AI 游戏场景 feralui，在 Godot 4.6 复刻一个原创治愈系场景 vertical slice。只复刻视觉语言/场景构成/微动画思路，不复制 feralui、X 作者或视频的任何角色/场景/UI/素材/品牌。\n\n参考：https://www.bilibili.com/video/BV1aCyozLErR （短链 https://b23.tv/towtE2d，1:11，UP eddieliugd；来源 X @SolutionB2u）。简介：场景审美过关，治愈、微动画到位；技术栈未知（可能 Unity/three.js），工具之外“手艺”很重要。先用 `yt-dlp` 拉视频 + `ffmpeg` 抽帧（1s/帧，关键段 0.5s）确认：2D/3D、场景类型（小屋/森林/水边/室内）、镜头、配色、光照、环境微动画（草/树/水/烟/萤火虫/小动物）、交互点、UI；参考只放 /tmp，不复制进仓库。\n\n实现 `godot-feralui-scene/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+）：\n1. 原创治愈场景：按视频构图复刻“感觉”，但用原创低模/程序化/CC0 资产（记录许可）；不复制原场景物件/角色。\n2. 微动画：环境 idle 循环（草/树枝/水面/烟/雾/萤火虫/落花/风铃等，按视频实际画面取舍）、柔和光照/色温、呼吸式细节；不是只做静态摆设。\n3. 镜头/交互：固定或缓慢环绕/可拖拽相机；至少 2 个可交互小物件（点击/靠近触发微反馈，如灯、猫、风铃、门/椅子），有声音可选；E/鼠标交互；不要求战斗。\n4. 体验：低饱和/暖色治愈氛围；UI 极简（操作提示、时间/天气切换、FPS）；支持昼夜或天气切换（至少 2 档）与暂停。\n5. 性能：原创资产、合理 LOD/粒子预算、无泄漏；720p/1080p FPS（Intel HD ≥30）；记录 draw calls/tris。\n6. 自测：`tools/smoke_feralui_scene.gd`（headless）覆盖场景加载、微动画节点/参数存在、2 个交互、昼夜/天气切换、暂停/重置、无脚本错误；末行 `FERALUI_SCENE_SMOKE_OK`；真实 GPU console 0 错误。\n7. 交付：`godot-feralui-scene/`；README（操作/参数）、docs/TECH.md（场景构成/微动画/光照/交互/性能/与视频差异）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张 + 10s GIF/MP4（全景/微动画特写/交互/昼夜或天气对比）。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创场景/资产/UI；不复制 IP；不改其他项目；真实可跑；优先做出“治愈感”和微动画，而不是堆模型数量。",
+  "created": "2026-11-25T17:53:54",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

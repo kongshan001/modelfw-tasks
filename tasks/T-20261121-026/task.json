@@ -1,0 +1,24 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-026",
+  "title": "复刻《雾港撤离》式俯视角搜打撤 Demo",
+  "agent": "game-engineer",
+  "context_paths": [
+    "godot-inventory-ui/README.md",
+    "godot-inventory-ui/docs/TECH.md",
+    "godot-inventory-ui/data/items.json",
+    "godot-wukong-ultimate/README.md",
+    "godot-flowfield/docs/TECH.md"
+  ],
+  "commit_paths": [
+    "godot-fog-harbor/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-026 的 Game Engineer worker。任务：复刻今日头条视频里博主用 GPT-6 Astra 做的第二个游戏《雾港撤离》的核心玩法（俯视角搜打撤），做一个 Godot 4.6 可玩 vertical slice。\n\n来源：https://m.toutiao.com/is/cYC_w2DNGpQ/ 《GPT-6上线后，没有游戏经验的我做出了第二个游戏 GPT-6 Astra…》。公开描述：俯视角小港区撤离类试玩；角色可移动、射击、搜箱子，把物资装进背包后从撤离点带回基地；死亡会损失当局背包，但已入库物资和基地升级会保留。\n\n版权边界：只复刻玩法/循环；**不要使用原作者的游戏名、角色、素材、UI、Logo**。项目用原创名称（如《雾港余烬》/Fogfall Extraction），场景/角色/UI/图标全部原创或明确 CC0；不复制视频画面。可参考 `godot-inventory-ui/` 的背包数据 schema/九宫格思路（若已稳定），但不强依赖。\n\nVertical slice 范围：\n1. 循环：基地/仓库 → 部署 → 雾港地图搜箱/战斗 → 撤离或死亡 → 结算 → 仓库/升级；用 `user://` 存档，重开保留仓库与升级，死亡只丢当局携带。\n2. 地图：1 张俯视角雾港（码头/集装箱/仓库/雾/灯光），程序化或手工原创 tile/道具；边界、碰撞、可交互箱子、撤离点；单局 5–10 分钟。\n3. 玩家：WASD 移动、鼠标瞄准、左键射击、R 换弹、E 交互/搜箱、Shift 冲刺/翻滚（任选其一）；HP/弹药；简单的命中反馈。\n4. 敌人：2–3 个 archetype（近战潜伏者/远程枪手/精英），基础 AI（巡逻/发现/追击/攻击/硬直/死亡）；雾中视野限制。\n5. 战利品：8 类物品（价值/稀有度/占格/可堆叠），箱子随机产出；6×4 背包（或 6×5），容量限制、拾取/丢弃/使用；撤离成功把携带物资转入仓库，死亡清空当局背包。\n6. 撤离：倒计时/条件触发后撤离点激活；站入 3 秒完成；显示剩余时间与撤离状态；成功/死亡结算页。\n7. 仓库/升级：仓库容量、初始医疗包、武器伤害 3 项升级，消耗撤离带出的货币；存档/读档。\n8. UI：HUD（血/弹/计时/撤离状态）、背包、仓库/升级、结算、操作说明；中文；键鼠；像素/扁平原创风均可，但视觉统一、可读。\n\n自测与交付：\n- `tools/smoke_fog_harbor.gd`（headless）覆盖：搜箱/拾取/容量、撤离转移、死亡丢失当局、仓库/升级持久化、撤离计时、敌人 AI 回合、存读档；末行 `FOG_HARBOR_SMOKE_OK`。\n- 真实 GPU：console 0 错误；Intel HD 30fps+；1920×1080 截图 ≥5 张（地图/搜箱/战斗/背包/结算）+ 10s GIF/MP4。\n- 文档：README（运行/操作/循环）、docs/TECH.md（状态机/背包/掉落/存档/AI/地图）、docs/迭代记录.md、CREDITS.md（原创/许可；注明灵感来源，不复制原作）。\n- 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：不改其他项目；原创资产/名称/UI；不复制原作者素材/品牌；真实可跑；先保证循环完整，再谈美术包装。",
+  "created": "2026-11-21T16:03:10",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

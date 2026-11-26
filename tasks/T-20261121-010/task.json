@@ -1,0 +1,19 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-010",
+  "title": "调研 · 回合制游戏法术表现性能分析与审计方法",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/spell-vfx-performance-audit.md",
+    "docs/spell-vfx-performance-audit-交互版.html",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-010 的 general-purpose 调研 worker。任务：调研“回合制游戏的法术表现（VFX/演出）性能分析与审计一般如何处理”，产出可直接套用到本项目 `godot-battle/` 的审计协议。只做调研/文档，不改游戏代码。\n\n背景：本仓库 `godot-battle/` 是 Godot 4.6、GL Compatibility、1280×720/1920×1080、Intel HD 6000 级别核显目标；战斗为回合制，法术有粒子/贴图序列/屏幕后处理/镜头演出。需要一套“怎么量、量什么、什么算过”的方法，而不是泛泛的性能建议。\n\n必须覆盖：\n1. 结论先行：用一页回答“业界一般怎么审”——审计单元、指标、工具、流程、门槛、报告格式。\n2. 四层拆分：①内容/特效设计层（粒子数、材质、透明叠层、屏幕占比）②运行时/渲染层（CPU/GPU 帧时间、draw call/batch、overdraw、shader 复杂度、带宽/显存、RT/后处理）③资源/加载层（贴图/网格/音频、首放 hitch、shader 编译、GC/alloc、对象池）④产品/回合制特性层（worst-case 连续法术、AoE 叠加、2×/4× 倍速、自动战斗、跳过演出、镜头切换、UI/战斗日志、移动端热/电）。\n3. 回合制专属：可预测的施法序列 → 预热/预加载/预编译；单法术预算卡、回合 worst-case 预算、倍速与跳过对 VFX 生命周期的影响；如何定义“同一场景可复现”的审计场景（固定 seed、固定阵容、逐回合脚本）。\n4. 工具链：引擎自带 profiler（Godot 4.6 Profiler/Monitors/RenderingServer、Unity Profiler/Frame Debugger、Unreal Insights/Stat GPU）、GPU capture（RenderDoc、AGI、Xcode GPU Capture）、帧时间/帧率统计（P50/P95/P99、worst frame、hitch 次数）、真机/热稳定测试；说明各工具能回答什么问题、不能回答什么。\n5. 审计流程：设备档位 → 帧预算（60/30fps）→ 场景脚本 → 采集（冷启动/热稳定/连续 N 回合）→ 指标入库 → 门禁（fail-closed 阈值）→ 回归对比 → 报告与签核；给出可复制的预算表/门禁表/报告模板。\n6. 来源：引用公开资料（GDC/引擎官方文档/厂商技术博客/公开案例分析，尤其回合制或重 VFX 手游：崩坏：星穹铁道、阴阳师、第七史诗、FGO、梦幻西游等有公开技术分享的部分），记录 URL、访问日期；没有公开数据的结论明确标“推断”。不要编造具体公司内部流程或数字。\n7. 引擎映射与可移植：给出 Godot/Unity/Unreal/Three.js 的对应能力与最小可行审计方案；明确哪些是引擎无关契约（审计单元、指标定义、场景脚本、门禁），哪些是引擎实现。\n8. 落地到本项目：给 `godot-battle/` 一份“下一轮可直接执行”的审计清单（含命令/操作步骤、采样时长、建议阈值、报告字段）与 3 个优先验证场景（单体大招、AoE 多段、倍速连发）。\n\n交付：\n- `docs/spell-vfx-performance-audit.md`：结论先行、结构化、含四层拆分、引擎映射表、流程、预算/门禁/报告模板、来源表、局限。\n- `docs/spell-vfx-performance-audit-交互版.html`：复用仓库既有讲义设计系统，做一页可交互审计检查表（指标勾选、阈值/档位切换、预算计算器即可，纯前端无外部依赖）。\n- 截图 1–2 张到 `docs/shots/`。\n- 完成后 `cc-connect send` 发 1–2 张截图/HTML 截图；git_publisher 按 commit_paths 自动提交。\n\n约束：不修改 `godot-battle/` 代码/资产；不复制受版权保护的素材；中文输出；所有关键结论给来源或标注推断；不要泛泛而谈，必须可执行。",
+  "created": "2026-11-21T13:42:15",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

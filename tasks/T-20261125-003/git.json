@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "commit": "206b365",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T12:25:01",
+  "paths": [
+    "godot-wave-defense/",
+    "docs/task-plans/game-demos.md",
+    "docs/wave-defense-teardown.md",
+    "docs/experience/2026-11-25-wave-defense-rescue.md"
+  ]
+}

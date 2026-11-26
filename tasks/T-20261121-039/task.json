@@ -1,0 +1,28 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-039",
+  "title": "波次生存 Vertical Slice（T-038 follow-up）",
+  "parent": "T-20261121-038",
+  "followup_of": "T-20261121-038",
+  "root_task": "T-20261121-038",
+  "depends_on": [
+    "T-20261121-038"
+  ],
+  "agent": "game-engineer",
+  "context_paths": [
+    "docs/wave-defense-teardown.md",
+    "docs/shots/wave-defense-loop.png",
+    "docs/shots/wave-defense-slice-layout.png"
+  ],
+  "commit_paths": [
+    "godot-wave-defense/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-039 的 Game Engineer worker。父任务 T-20261121-038 已完成《顶住几波进攻》拆解与复刻 brief；任务：按 brief 在 `godot-wave-defense/` 实现可玩的波次生存 vertical slice。只复刻抽象机制，不复制《奔奔王国》/Kingshot 的角色/UI/素材/商标。\n\n先读：`docs/wave-defense-teardown.md` 的复刻 brief、验收与 IP 边界；示意图 `docs/shots/wave-defense-loop.png`、`wave-defense-slice-layout.png`。\n\n必须实现（以 brief 为准，最低要求）：\n1. 单场地 8 波；玩家领主自由走位 + 自动攻击（或明确的手动/自动组合）；固定塔位建塔；波间建塔/修墙；战斗期引怪进塔、集火精英。\n2. 5 种敌人（含 Boss）；寻路/仇恨/攻击/受击/死亡；波次组成与难度曲线；2 种塔（不同攻击模式/范围/价格）。\n3. 2–3 次三选一升级/构筑选择；金币/资源；失败/重开/分数；波间倒计时或准备阶段。\n4. HUD：血量、金币、波次、塔/墙状态、升级选择、胜负/重开；中文；键鼠；命中/受击/伤害数字/轻震等反馈。\n5. 视觉：原创程序化/CC0 场景与单位，不复制案例素材；1280×720 逻辑、1920×1080 截图；GL Compatibility；Intel HD 30fps+。\n6. 自测：`tools/smoke_wave_defense.gd`（headless）覆盖波次推进、建塔/修墙、敌人寻路/伤害、升级选择、失败/重开、分数、确定性 seed；末行 `WAVE_DEFENSE_SMOKE_OK`；真实 GPU console 0 错误。\n7. 交付：`godot-wave-defense/`；README（运行/操作/规则）、docs/TECH.md（状态机/波次/寻路/AI/塔/经济/性能）、docs/迭代记录.md、CREDITS.md（原创/许可；注明灵感来源，不复制原作）；1920×1080 截图 ≥5 张 + 10s GIF/MP4。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：不改其他项目；原创资产；不复刻商业游戏角色/UI/素材/商标；真实可跑；先保证 8 波循环完整，再做表现层。",
+  "created": "2026-11-22T14:30:19",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

@@ -1,0 +1,18 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-029",
+  "title": "美术 Agent Blender 二次元角色能力探针",
+  "agent": "game-artist",
+  "commit_paths": [
+    "docs/agent-capabilities/",
+    "agent-probes/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-029 的 Game Artist worker。任务：**能力探针**——实际用 Blender 做一个原创、可爱二次元女性角色（含贴图/基础绑定/GLB）+ 渲染，验证当前美术 agent 与本机管线到底能做什么、卡在哪。不是最终交付，不追求完美，但要真实执行、如实记录。\n\n先读：`.claude/agents/game-artist.md`（当前角色定义，尚无 Blender 专项）、`blender-wukong-ultimate/scripts/build_ultimate.py`（已有的程序化角色建模/绑定/动画脚本）、`animation-retarget-kit/README.md`（绑定/重定向工具）、`godot-mixamo-demo/`（如需参考骨架/动画）。\n\n环境：\n- Blender 4.2.9 LTS：`/Applications/Blender-4.2.app/Contents/MacOS/Blender`\n- Blender 3.4.1：`/Applications/Blender.app/Contents/MacOS/Blender`\n- 已知：Blender 4.2 EEVEE Next 在 Intel HD 6000 可能崩溃；渲染优先用 3.4.1（EEVEE Legacy/Workbench）或 4.2 Workbench/Cycles CPU，并记录实际使用版本。\n- 用 Python 脚本 headless 构建，脚本要入库/可复跑。\n\n探针要求（时间盒 1–2 小时）：\n1. 原创角色（例如“青禾”小药师），cute/cartoon 二次元比例（5–6 头身或轻 chibi），大眼睛、简化鼻嘴、风格化头发、简单服装/鞋；不复制原神/任何 IP 的角色、服装、脸。\n2. 至少：头/发/五官/躯干/四肢/手部简化；头发可用低模发片/曲线；眼睛用 UV 贴图或分层材质；服装用简单块面。\n3. 贴图：至少一套 base color（程序化或 UV 绘制），toon/cel 或平涂风格；有描边/轮廓更好；不要求 PBR。\n4. 基础绑定：至少 T-pose 或简单骨架（可用 Rigify/手工骨），导出 GLB；不要求完整动画。\n5. 渲染：front/side/back + 3/4 turntable 或 3–4 张 1024–1920 图；记录渲染引擎、耗时、是否崩溃。\n6. 如果某步失败：不要伪造；记录报错、缺失环节、替代方案。\n\n交付：\n- `docs/agent-capabilities/blender-anime-probe.md`：结论先行（能做到什么/做不到什么）、执行步骤、版本/命令、渲染结果、质量自评、差距清单（比例/脸/发/手/拓扑/UV/材质/绑定/渲染）。\n- `agent-probes/blender-anime-girl/`：`.blend`、`.glb`、构建/渲染脚本、纹理、渲染图；README 说明复跑命令。\n- 完成后 `cc-connect send` 发 2–3 张渲染图；git_publisher 按 commit_paths 提交。\n\n约束：原创；不复制原神/任何 IP；不用付费资产；不改 `.claude/agents/game-artist.md`（只做探针）；不改其他项目；如实记录能力边界。\n\n[TRIPO PIPELINE 2026-11-21]\n用户 2026-11-21 定下后续 3D 建模默认管线：**参考图 → Tripo 图生 3D → Blender 清理/重拓扑/绑骨/贴图/toon → GLB/VRM**。\n- 如果本机有 `TRIPO_API_KEY`（环境变量或 `teamai env exec --` 提供）：先用原创参考图（front/side/back）调用 Tripo 生成模型，下载 GLB；在 Blender 检查拓扑/UV/材质/骨骼并清理/简化/做 toon 与基础绑定；记录 Tripo task id、模型版本、耗时、credits、质量。\n- 如果没有 key：不要卡死；先做 Blender-only 基线，并在 probe 报告里明确 Tripo 可用后要补测的环节、命令、预期与当前 blocker。\n- 绝不把 API key 写进仓库、日志、截图或聊天。\n\n[TRIPO NETWORK] 本机网络：Tripo API（openapi.tripo3d.ai）直连会超时，必须走系统代理 http://127.0.0.1:7897（设置 HTTPS_PROXY/HTTP_PROXY）；无 key 时 API 返回 401。不要在日志/截图里暴露 key。",
+  "created": "2026-11-21T16:18:56",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

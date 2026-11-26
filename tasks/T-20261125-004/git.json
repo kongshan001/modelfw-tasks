@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "0f9c750",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T12:43:47",
+  "paths": [
+    "godot-rain-puddles/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

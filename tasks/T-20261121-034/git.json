@@ -1,0 +1,13 @@
+{
+  "status": "published",
+  "commit": "dbf9f8a",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T21:43:38",
+  "paths": [
+    ".claude/agents/game-designer.md",
+    ".claude/skills/gameplay-innovation/",
+    "docs/design/",
+    "docs/templates/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

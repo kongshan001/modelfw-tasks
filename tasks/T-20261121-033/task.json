@@ -1,0 +1,21 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-033",
+  "title": "调研 · 玩法创新方法与案例库（Game Designer 能力建设）",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/design/gameplay-innovation-research.md",
+    "docs/design/gameplay-innovation-交互版.html",
+    "docs/shots/gameplay-innovation-hero.png",
+    "docs/shots/gameplay-innovation-lab.png",
+    "docs/shots/gameplay-innovation-cases.png",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-033 的 general-purpose 调研 worker。背景：AI 让游戏生产成本变低，用户判断后续差异化主要靠**玩法创新**；当前 `game-designer` agent 只擅长竞品拆解/质量门槛，没有系统化的创新方法。任务：调研并产出可复用的玩法创新方法、案例库、评分/验证流程与针对当前项目的 idea seeds。只做调研/方法，不改游戏代码。\n\n必须覆盖：\n1. 结论先行：玩法创新不是“想点子”，而是一个可重复流程：多方案发散 → 结构化评分 → 最小原型 → playtest → kill/iterate；并说明它与“堆功能/换皮”的区别。\n2. 方法工具箱：\n   - 体验支柱/核心动词/核心循环（verb-first、loop-first）；\n   - 约束卡/减法设计（移除一个机制/限制一个资源）；\n   - “What if X but Y” / 跨域类比（把非游戏系统的规则迁移进来）；\n   - 组合矩阵（动词 × 对象 × 约束 × 反馈）；\n   - 反套路/元游戏/信息作为进度（knowledge as progression）；\n   - 经济/资源/风险-回报/社交/情绪循环的创新；\n   - 生成式内容与 AI NPC 带来的新玩法可能（区分噱头与可玩性）。\n3. 案例库（可查证，给 URL/访问日期）：至少 6 个，覆盖不同创新类型，如 Balatro（扑克+roguelike 组合、Joker 协同）、Slay the Spire（卡牌+地图/构筑）、Baba Is You（规则作为可操作对象）、Outer Wilds（知识即进度）、Hades（叙事与 roguelike 循环）、Inscryption（元叙事/类型转换）、Vampire Survivors（自动攻击+弹幕生存）。每个案例写：创新点、为什么成立、可迁移的模式、失败/不可迁移的部分；禁止只写赞美。\n4. 评估与验证：novelty（相对品类）/ depth（决策空间）/ clarity（30 秒可教）/ feasibility（Godot/团队/时间）/ audience fit；每项 1–5 分定义；kill criteria；原型成本分级（纸面/1 个机制/1 个场景）；playtest 问题清单（是否理解、是否有选择、是否想再来一局）。\n5. 反模式：换皮、功能堆叠、 novelty 不可感知、深度靠数值、scope 爆炸、无法验证的“创新”。\n6. 应用：针对当前项目类型（回合制卡牌战棋、俯视角搜打撤、3D 动作）各给 5–8 个 idea seeds（共 15–24 个），用上述五项粗评分，选 3 个最有潜力的写一页 brief（核心循环、独特动词/约束、首 10 分钟、最小原型、playtest 假设、kill 条件）。标注哪些是原创组合、哪些是已有作品变体，避免 IP 风险。\n7. 交付：`docs/design/gameplay-innovation-research.md`（结论先行 + 方法 + 案例表 + 评分定义 + 反模式 + idea seeds + top 3 briefs + 来源）；`docs/design/gameplay-innovation-交互版.html`（单文件无外部依赖，复用仓库讲义设计系统；约束卡随机器 + 五项评分器 + 案例卡）；`docs/shots/` 1–2 张截图。\n8. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL/访问日期；区分事实/推断；不复制任何游戏素材/角色/IP；评分必须给定义与例子；不要泛泛谈“创新很重要”。",
+  "created": "2026-11-21T16:55:24",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

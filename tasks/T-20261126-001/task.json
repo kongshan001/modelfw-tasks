@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261126-001",
+  "title": "复刻 2D 海/河/湖共用 1 个水面 Shader（零额外网格）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-water-shader/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261126-001 的 Game Engineer worker。任务：把 B 站《2D游戏海河湖共用1个水面Shader？零额外网格源码拆解》的技术在 Godot 4.6 复刻成可交互 2D 像素水面 demo。只复刻算法/视觉语言，不复制 Unity/C# 源码或视频素材。\n\n参考：https://www.bilibili.com/video/BV1SxykzhELX （短链 https://b23.tv/KYEA6ng，3:54，UP 小武同学贼下饭）。简介要点：133 行水面 shader；不用额外水面网格、不建全图高清 RT；离线 16px 逐像素抠图保住手绘岸线；2-Pass 8 邻域算连续水深场；零分配 BFS 自动区分海/河/湖（内陆湖自动关海浪/焦散）；浅滩透沙底、Voronoi 焦散、双波前拍岸白沫、水下鹅卵石、桥面裁切，下雨积水复用。先 yt-dlp 抽帧确认实际效果/参数；参考只放 /tmp，不复制。\n\n实现 `godot-water-shader/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+，2D）：\n1. 原创像素场景：海/河/湖至少三种水体（或一个场景分区域），手绘岸线/桥/浅滩/鹅卵石；原创像素素材。\n2. 数据管线：从手绘水面 mask/岸线做 16px 降采样抠图；2-Pass 8 邻域传播计算连续水深场；零分配 BFS 标记连通水体并分类（海/河/湖；内陆湖关闭海浪/焦散）；输出 mask/深度/类别纹理供 shader 使用；保存/重建可复现。\n3. 单一水面 Shader：不用额外水面网格（用现有场景/全屏 overlay + mask/深度纹理，或等价且不新建水面网格）；表现：浅滩沙底可见、水深色阶、Voronoi 焦散、双波前拍岸白沫、流动方向、桥面裁切/遮挡、水下鹅卵石；海/河/湖用参数预设区分。\n4. 雨积水复用：开启降雨后同一 shader 在低洼处形成积水/涟漪（可简化但必须复用同一套水面逻辑）。\n5. 交互/调试：切换海/河/湖、潮汐/流速/浪幅/泡沫/焦散、降雨开关、显示 mask/深度/类别/岸线、暂停/时间、FPS/draw calls；中文。\n6. 自测：`tools/smoke_water_shader.gd`（headless）覆盖 mask→深度→BFS 类别、三水体参数、单 shader/无额外水面网格、桥面裁切、雨积水复用、重置、无脚本错误；末行 `WATER_SHADER_SMOKE_OK`；真实 GPU console 0 错误；FPS。\n7. 交付：`godot-water-shader/`；README（操作/参数）、docs/TECH.md（抠图/8 邻域 depth/BFS 分类/shader 公式/桥面裁切/雨积水/性能）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张 + 10s GIF/MP4（海/河/湖、浅滩/焦散/白沫、桥、雨积水、调试视图）。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创像素资产/UI；不复制 IP/Unity 源码；不额外建水面网格；不改其他项目；真实可跑；先保证水深场/BFS/单 shader 成立，再做视觉细节。",
+  "created": "2026-11-26T08:30:49",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

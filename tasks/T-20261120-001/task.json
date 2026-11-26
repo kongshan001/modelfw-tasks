@@ -1,0 +1,18 @@
+{
+  "id": "T-20261120-001",
+  "title": "拆解 Unity 仿绝区零 Demo",
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n\n## 任务\n拆解 B 站视频《Unity | 2027届-仿绝区零Demo》里的技术与制作方法。\n视频：https://www.bilibili.com/video/BV1FVsp6FELe\n（短链：https://b23.tv/Dg8W8qr）\n\n## 目标\n产出一份可复核的拆解：这个学生 Demo 如何用 Unity 做出「绝区零」式观感与战斗；哪些是技术/美术关键；一个团队/个人要复刻时需要什么；给出最小可玩 vertical slice 的范围与里程碑。\n只做研究与文档，不安装 Unity、不构建完整游戏。\n\n## 必做\n1. 下载视频/抽帧/联系表；识别创作者、Demo 名称、展示平台/仓库（若有）、使用的 Unity 版本/渲染管线（能从画面/描述/评论推断的才写，不确定标注）。\n2. 拆解：\n   - **战斗**：角色切换/tag、连段、闪避/弹反、hitstop/顿帧、锁定、相机、敌人 AI、关卡节奏；\n   - **动画**：Animator 层/混合、root motion、受击/闪避、Timeline/Cinemachine、角色切换表现；\n   - **渲染/美术**：URP/HDRP、卡通着色/描边、头发/布料、VFX、后处理、灯光、场景风格；哪些是 ZZZ 资产/风格，必须原创替代；\n   - **UI/UX/音频**：HUD、伤害数字、命中反馈、菜单、音效/音乐；\n   - **制作范围**：学生 Demo 的资产来源/工作量/性能；哪些可复用、哪些必须重做。\n3. 版权边界：明确「学习机制/风格」与「复制角色/素材/UI」的界限；不要建议直接扒 ZZZ 资产。\n4. 可复刻方案：给一个最小 vertical slice（1 角色 + 1 敌人 + 1 场景 + 3 段连击 + 闪避 + 1 大招），列里程碑、风险、推荐引擎/工具（Unity/Godot 均可对比）。\n5. 产出：\n   - `docs/zzz-unity-demo-teardown.md`\n   - `docs/zzz-unity-demo-teardown-交互版.html`（复用 `docs/技术方案总览-交互版.html` 的设计系统：暖纸色/暗色、sticky nav、搜索/筛选、卡片/表格/代码块；自包含无 CDN；图表原创）\n   - HTML 验证截图（如 `docs/shots/zzz-unity-demo.png`）\n6. 验证：本地 http server + Playwright 打开 HTML，console error=0；导航/搜索/主题/移动端无横向溢出；所有外部事实/仓库链接可核对；视频没讲的内容明确标注“扩展/推断”。\n\n## 约束\n- 只写文档/截图；不要安装 Unity 或改其他项目；不要更新 `docs/task-plans/`（dispatcher 负责）。\n- 不复制视频画面/音频/文案原文或 ZZZ 素材；引用观点标注时间点与来源。\n- 不编造创作者/仓库/技术栈；不确定就写“待核实”。\n\n## 汇报\n1. 创作者/Demo/技术栈识别 + 置信度\n2. 战斗/动画/渲染/UI 关键拆解\n3. 最小复刻方案与里程碑\n4. 新增文件 + 验证结果\n5. 风险/限制/下一步\n请端到端完成并自测。",
+  "created": "2026-11-20T12:09:07",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions",
+  "commit_paths": [
+    "docs/zzz-unity-demo-teardown.md",
+    "docs/zzz-unity-demo-teardown-交互版.html",
+    "docs/shots/zzz-unity-demo*",
+    "docs/task-plans/research-docs.md"
+  ]
+}

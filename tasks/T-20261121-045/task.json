@@ -1,0 +1,17 @@
+{
+  "category": "3d-asset",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/3d-assets.md",
+  "notify": true,
+  "id": "T-20261121-045",
+  "title": "Tripo 高质量图生 3D 工作流调研 + 鬼灭主角私有测试",
+  "agent": "game-artist",
+  "commit_paths": [
+    "docs/tripo-high-quality-workflow.md",
+    "docs/task-plans/3d-assets.md"
+  ],
+  "prompt": "你是 T-20261121-045 的 Game Artist worker。前置：本机 Tripo CLI 已登录国内站 `profile=cn`，余额约 485 credits；MCP 已配置但新会话才加载。任务：调研外部如何用 Tripo 生成高质量模型，并用一张公开鬼灭主角参考图做一次**私有技术测试**。\n\nIP 边界（必须遵守）：\n- 鬼灭图片/角色/衍生模型只放 `/tmp/tripo-demon-slayer/`，**不提交仓库、不商用、不再分发**；不要把它放进任何项目资产。\n- 仅作为一次性技术评估；如果结论要产品化/入库，必须换原创角色。\n- 不复制官方 Logo/文字/水印进仓库；渲染可发飞书给用户本人。\n\n网络/CLI：\n- 所有 Tripo 命令加 `HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897`，显式 `--profile cn`。\n- 预算 ≤250 credits；先 `--dry-run` 看模型/参数/预估，再跑；生成 1–2 个候选，记录实际 credits。\n\n必须做：\n1. 外部调研（给 URL/访问日期）：Tripo 官方文档/博客/教程/社区中关于高质量图生 3D 的做法：输入图要求（正面/3q、全身、纯色背景、高分辨率、无遮挡、无文字）、背景去除/裁切、模型版本与 `--for` 预设、texture/PBR/face_limit、多视图 vs 单图、候选 seed、失败重试、后处理（Blender 重拓扑/UV/贴图/绑骨/toon）。区分官方说明与社区经验。\n2. 参考图：WebSearch 找一张公开、清晰的鬼灭主角（灶门炭治郎优先）官方/商店/宣传图，正面或 3/4、全身；下载到 `/tmp/tripo-demon-slayer/ref/`。不要用来源不明/带大量水印的图；记录来源 URL。\n3. 预处理：裁切/补边/去背景（rembg/PIL/ImageMagick 任一，若可用），统一到正方形、尽量 1024+；记录处理步骤。\n4. 用 Tripo CLI 跑 1–2 个候选：先用 `--dry-run` 选 `--for game-pc`（或更高）与默认 P2/可用模型；确认预估后运行，下载 GLB 到 `/tmp/tripo-demon-slayer/out/`。\n5. 后处理/评估：Blender 3.4.1 导入 GLB，渲染 front/3q/back（1024，EEVEE Legacy 或 Workbench）；评估剪影、脸/眼、头发、服装、手指、贴图、悬浮/破面等 artifacts；与参考对比；给 0–10 评分与“能否用于游戏/展示”的结论。\n6. 交付：`docs/tripo-high-quality-workflow.md`（结论先行；外部最佳实践；我们的命令/参数/成本；测试结果与证据；Artifacts/差距；下一轮改进；IP 边界；来源）；2–3 张渲染发飞书；本地测试文件不提交。\n7. 完成后 `cc-connect send` 发 2–3 张渲染（含参考 vs 结果）；git_publisher 按 commit_paths 提交（只有文档+plan）。\n\n约束：必须真实运行/记录实际 credits；不得把鬼灭素材或衍生 GLB 提交；不伪造质量；不超预算；中文；结论先行。",
+  "created": "2026-11-23T11:07:51",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

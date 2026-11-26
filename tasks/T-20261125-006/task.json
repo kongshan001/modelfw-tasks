@@ -1,0 +1,20 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261125-006",
+  "title": "沉淀「打击感」设计经验：浏漓顿挫与 Godot 实现参数",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/game-feel-hit-impact-playbook.md",
+    "docs/game-feel-hit-impact-playbook-交互版.html",
+    "docs/templates/hit-feel-audit.md",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261125-006 的 general-purpose 调研/方法论 worker。用户要求“沉淀经验”：把 B 站视频《打击感从哪里来？杜甫一千年前就写过》拆成可复用的 hit-feel 设计与审计 playbook。只做文档/研究，不改游戏代码。\n\n参考：https://www.bilibili.com/video/BV1yGxy6AEgR （短链 https://b23.tv/fyoa1l9，2:58，UP 为什么会有龙）。简介要点：《影之刃零》打击感争议；把打击感拆开：对面的反应、刀停的那一下、那一声响；从《只狼》打铁到《怪猎》0.2 秒，再到杜甫“浏漓顿挫”。先用 yt-dlp 抽帧/看画面确认作者实际讲了哪些点；参考素材只放 /tmp，不复制。\n\n必须覆盖：\n1. 结论先行：打击感不是“屏幕震动越大越好”，而是分层反馈与节奏；给出 5–8 条可执行原则。\n2. 分层拆解：预备/起手 → 接触判定 → hitstop/顿帧 → 受击反应（姿势/击退/硬直）→ 命中特效 → 声音（低频/高频/材质层）→ 相机（震动/推拉/停顿）→ 数值/UI 反馈 → 余韵/收招；每层说明“玩家感知到什么”和“缺了会怎样”。\n3. 节奏“浏漓顿挫”：结合杜甫原句（公版中文，注明诗作出处）解释流动与停顿的对比；为什么不是每一下都最大；连续攻击的轻重节奏、留白、前置静音、最后一击加重。\n4. 案例与参数（可查证）：只狼弹反/打铁、怪猎重击的 ~0.2s 顿感（核实来源/语境，区分作者观点）、影之刃零争议；给出常见参数范围（轻/中/重 hitstop 帧数或 ms、相机震动幅度/频率/衰减、受击闪白帧数、击退距离、慢动作时长、输入缓冲窗口），标明“参考范围/待实测”，不要伪造精确官方数值。\n5. Godot 实现映射：hitstop（`Engine.time_scale` 全局 vs 每节点/动画暂停）、冻结帧、相机震动（trauma/noise）、hit flash shader、击退/硬直、粒子/拖尾、音频分层、伤害数字、输入缓冲；给出最小实现顺序与坑（time_scale 影响 UI/音频、暂停恢复、多人/网络无关）。\n6. 审计清单：0–10 rubric（可读性/重量/层次/节奏/音画同步/敌人反应/相机/打击差异/可调选项），`docs/templates/hit-feel-audit.md` 可直接填；对 `godot-changan-action`、`godot-dream-parry`、`godot-bullet-hell` 做“应有但可能缺”的快速对照（不改代码，不冒充实测）。\n7. 交付：`docs/game-feel-hit-impact-playbook.md`（结论先行 + 分层图 + 参数表 + 案例 + Godot 映射 + 审计方法 + 来源）；`docs/game-feel-hit-impact-playbook-交互版.html`（单文件无外部依赖，复用讲义设计系统：分层开关/参数滑杆/审计打分器）；`docs/templates/hit-feel-audit.md`；`docs/shots/` 1–2 张截图。\n8. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL/访问日期；区分作者观点/公开事实/推断；不复制视频或游戏素材；不修改游戏代码；参数要能直接指导实现和验收。",
+  "created": "2026-11-25T12:12:26",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

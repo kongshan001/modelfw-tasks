@@ -1,0 +1,17 @@
+{
+  "id": "T-20261120-004",
+  "title": "木头人 17 槽位纸娃娃角色系统复刻",
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-engineer",
+  "notify": true,
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n若任务产出图片/GIF/视频，完成后必须用 `cc-connect send --image <绝对路径> --video <绝对路径>` 发 1–3 个代表性附件到当前飞书会话；文本摘要由 runner 发送。\n\n## 任务\n复刻 B 站视频《独立游戏 | 一个木头人，怎么变成16个角色》里的**模块化纸娃娃角色系统**。\n视频：https://www.bilibili.com/video/BV1dbxc6aEyU\n短链：https://b23.tv/zRffyQM\nUP：零号su；约 69s；简介：#1 从一个木头人开始。\n\n## 视频系统（简介+画面已确认）\n- 同一个木头人拆成 **17 个槽位**：头、发型、衣服、帽子、武器等；\n- 每样单独画，再像贴纸一样按 z 序一层层叠上去；\n- **8 个方向**；走路/攻击/挨打动作全部跟着换装走；\n- 每个部件可单独换颜色；\n- 组合数接近 1e16；视频展示了 16 个角色。\n\n## 目标\n做一个**原创**的 Godot 4.6 2D 纸娃娃角色组合器 Demo，复刻这套系统与展示体验；不要复制原作者的木头人美术/UI/名字/品牌。名字、美术、UI 全部原创。\n\n## 必须实现\n1. **槽位系统**：至少 17 个 slot（body/head/hair/eyes/hat/shirt/pants/shoes/weapon/cape/backpack/gloves/belt/mask/ear/accessory/aura 之类可自定），每个 slot 有多套变体 + 独立颜色 tint + z-order；\n2. **8 方向**：上/下/左/右 + 4 斜向；左右可镜像；方向切换时部件正确对齐；\n3. **动作**：idle / walk / attack / hit 至少 4 种；部件跟随（可用程序化骨骼点/偏移/旋转/缩放做步态、挥砍、受击抖动）；不能 T-pose/穿帮；\n4. **换装 UI**：选槽位 → 变体/颜色；随机按钮；16 个预设角色网格，点击加载；实时预览；\n5. **阵容展示**：同屏 16 个角色（或 4×4），每个可以独立随机/预设；相机/容器裁剪正确；\n6. **导出/保存**：把当前组合（slot+variant+color+dir）保存为 JSON，可重新加载（本地文件/剪贴板均可）；至少一个 preset 文件；\n7. **原创美术**：木头人/服装/武器等用程序化 PNG 或 Godot 绘制生成；8 方向/动作的部件要对齐；像素或手绘木偶风均可，但必须统一、可爱、可读；**不得使用视频截图/原作者素材**；\n8. **验证**：\n   - `PAPERDOLL_SMOKE_OK`：17 槽位、变体/颜色切换、8 方向、4 动作、16 预设、随机、保存/加载、z-order、无缺失纹理；\n   - 真实 GPU 1280×720 截图 ≥5 张到 `docs/shots/`；6–10s GIF/MP4 到 `docs/`；console 0；Intel 30fps+；\n   - `tools/verify.sh`；无解析错误。\n9. 文档：README（操作/槽位/预设）、docs/TECH.md（分层/z-order/8 方向/动作/颜色/生成管线）、docs/迭代记录.md、assets/CREDITS.md（原创声明 + 视频仅作系统参考）。\n\n## 约束\n- 只修改 `godot-paper-doll/`；不要动其他项目/`docs/task-plans/`；不引入外部 CDN/版权素材。\n- 不做完整游戏，只做角色组合器 + 16 人阵容展示；但必须“能玩、能看、能发”。\n- 完成后必须发效果图/GIF/视频（见开头）。\n\n## 汇报\n1. 槽位/方向/动作/预设实现\n2. 美术生成与对齐方案\n3. 文件 + 验证（smoke/截图/GIF/fps）\n4. 与视频差距/下一步\n请端到端完成并自测。",
+  "created": "2026-11-20T12:24:44",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions",
+  "commit_paths": [
+    "godot-paper-doll/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

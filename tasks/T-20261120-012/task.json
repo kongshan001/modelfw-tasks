@@ -1,0 +1,21 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261120-012",
+  "title": "纸娃娃独立美术复评（Art Director）",
+  "parent": "T-20261120-011",
+  "depends_on": [
+    "T-20261120-011"
+  ],
+  "agent": "game-art-director",
+  "commit_paths": [
+    "docs/art-review/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261120-012 的独立美术复评 worker（game-art-director，非 game-artist 实现者）。不改代码；只评审。\n前置：T-20261120-011 QA 已完成并发布。读 T-007 评审、T-009 美术结果、T-010 技术结果、T-011 QA 报告、最新截图/GIF。\n任务：用**同一 rubric/门槛**（公开试玩 7.0）复评最新 build：\n- 维度打分 + 加权；证据（目标尺寸/25%/纯黑剪影/4×/指标）；\n- 检查 P0-1..P0-5、P1-2/P1-5 是否真的落地，不看实现者自评；\n- 给 APPROVE / APPROVE WITH CONCERNS / REJECT；REJECT 必须给下一轮可执行 brief；\n- 写 `docs/art-review/paperdoll-art-review-round2.md`；不发散/不重做 P2；\n- 完成后发 1–3 张媒体；git_publisher 自动提交（commit_paths 含 art-review+plan）。\n独立：不复用 T-009 的自我结论；以画面/QA 证据为准。\n\n设计规格（T-20261120-013）：`docs/design/paperdoll-design-spec.md`；验收/复评必须对齐该设计。",
+  "created": "2026-11-20T21:42:10",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

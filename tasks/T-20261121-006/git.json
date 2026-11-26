@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "c7c7bea",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T10:59:45",
+  "paths": [
+    "godot-steering/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-010",
+  "title": "复刻《八方旅人》式 2D 像素光影 + 移轴景深",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-hd2d/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-010 的 Game Engineer worker。任务：把 B 站教程《2d游戏怎么做出像八方旅人一样的质感？我教你！》的 2D 像素光影 + 移轴景深效果在 Godot 4.6 复刻成可交互 demo。只复刻技术/视觉语言，不复制 Unity/C# 源码、视频素材，也不复制《八方旅人》/Square Enix 的角色/场景/UI/素材/品牌。\n\n参考：https://www.bilibili.com/video/BV1Auy5zzETe （短链 https://b23.tv/LXVeIZQ，3:19，UP 小武同学贼下饭）。简介要点：2D 平贴图像纸片；补 URP 2D 实时光影/长影；叠 ~70 行自定义 RendererFeature 移轴景深，不用 3D 深度缓冲也能让正交 2D 有微缩沙盘电影感；4 个场景（晨光农田/森林镜湖/秋日溪谷/金色海岸夜灯）；焦带参数、防糊 UI、17 点双环散景。先 yt-dlp 抽帧确认实际画面/参数；参考只放 /tmp，不复制。\n\n实现 `godot-hd2d/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+，2D）：\n1. 原创像素场景：至少 1 个完整场景（建议晨光农田或森林镜湖；可做 2 个变体）：地面/树木/建筑/角色/水面/灯笼等；原创像素素材，不复制视频/SE 资产。\n2. 2D 实时光影：Light2D（方向光/点光）照亮 sprite；树/角色/建筑投长影（Light2D shadow 或投影 sprite/shader），阴影方向随光角变化；像素完美（nearest/整数对齐）。\n3. 移轴景深：不依赖 3D 深度缓冲；用屏幕后处理 shader（BackBufferCopy/ColorRect）做带宽/焦带外的模糊，中心清晰带可调（纵向焦带、焦点位置、强度/半径）；实现 17 点双环散景（bokeh），模拟微缩沙盘；保留像素感，不要糊成高斯模糊。\n4. UI 防糊：HUD/文字/面板在独立 CanvasLayer 之上，不参与移轴模糊；显示焦点/强度滑杆值。\n5. 交互：焦点位置/焦带宽度/模糊强度/散景半径滑杆、2D 光方向/强度、昼夜/暖冷、前后对比开关、暂停/FPS/draw calls；中文。\n6. 自测：`tools/smoke_hd2d.gd`（headless）覆盖场景/光照/阴影、后处理参数、焦带公式、UI 层不受模糊、开关/暂停、无脚本错误；末行 `HD2D_SMOKE_OK`；真实 GPU console 0 错误；FPS。\n7. 交付：`godot-hd2d/`；README（操作/参数）、docs/TECH.md（2D 光照/长影/移轴景深公式/17 点散景/UI mask/GL Compatibility 限制/性能）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张（前后对比/不同焦点/光角/昼夜/UI）+ 10s GIF/MP4。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创像素资产/UI；不复制 IP/Unity 源码；不改其他项目；真实可跑；TECH 如实写 GL Compatibility 与实现差异；先做前后对比成立，再做场景数量。",
+  "created": "2026-11-25T19:03:17",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

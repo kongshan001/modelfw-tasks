@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-023",
+  "title": "复刻 PixelFX 像素特效（挥剑/火球/冰冻/捡金币）Godot Demo",
+  "agent": "game-artist",
+  "commit_paths": [
+    "godot-pixel-vfx/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-023 的 Game Artist worker（像素 VFX 实现）。任务：复刻今日头条视频里的像素特效——挥剑、火球、冰冻、捡金币；来源是开源项目 **PixelFX**（patch-gg/pixelfx，MIT）。用它在 Godot 4.6 做可交互 playground。\n\n来源与许可：\n- 视频：https://m.toutiao.com/is/Mknvnb6nf9U/ （标题《做像素游戏，这些特效直接用 挥剑、火球、冰冻、捡金币，PixelFX》）。yt-dlp 抓取失败，不必强依赖视频帧；以 PixelFX 仓库/画廊为准。\n- 在线画廊：https://patch-gg.github.io/pixelfx/\n- 开源仓库：https://github.com/patch-gg/pixelfx\n- 中文版仓库：https://github.com/bayshier/pixelfx-zh\n- 许可：MIT；内置像素字体可能有单独授权，商用/打包前看 `NOTICE.md`，字体授权不明就不要打包进项目。\n\n执行：\n1. 先读 PixelFX 仓库的 README、`tools/render.mjs`、效果目录，确认真实的 effect id 与导出命令（Node 18+）。从画廊/仓库选出最接近的四组：\n   - 挥剑：`moves` 或 `melee` 里的 double slash / heavy cleave / dash strike；\n   - 火球：`fire` 的 fireball 或 `moves` 的 fireball throw；\n   - 冰冻：`ice` 的 freeze / frost nova / ice lance（含 status frozen 更佳）；\n   - 捡金币：`pickups` 的 coin spin / collect burst，或 `ui` 的 coin collect。\n2. 用官方渲染工具导出透明 PNG sprite sheet + JSON 帧信息到 `godot-pixel-vfx/assets/pixelfx/<effect>/`；记录 PixelFX commit、effect id、导出命令、许可。不要把整个仓库搬进项目。\n3. 在 `godot-pixel-vfx/` 做 Godot 4.6 项目（GL Compatibility，1280×720 逻辑，可 1920×1080）：\n   - 场景：原创像素小舞台 + 原创角色/木桩 + 金币；镜头/UI 原创，不复制其他游戏素材。\n   - 1–4 / 按钮触发：挥剑（命中停顿 + 轻震 + 伤害数字）、火球（投射物 → 命中爆炸 + 灼烧染色）、冰冻（冰霜新星/冻结 + 蓝色 tint/冰晶 + 状态计时）、捡金币（旋转/collect burst + 分数 + 多枚同时拾取）。\n   - 播放：按 JSON 帧时序；速度 0.5×/1×/2× 可调；像素完美（nearest、无 AA、整数缩放/对齐）；特效结束清理，不残留节点。\n   - UI：标题、说明、分数、FPS、速度；中文；原创像素风 UI。\n4. 自测：headless smoke（`tools/smoke_pixel_vfx.gd`）覆盖四组贴图/帧数/时长加载、触发与清理、金币只计一次、冻结状态计时、速度切换、无脚本错误；末行 `PIXEL_VFX_SMOKE_OK`；真实 GPU console 0 错误，记录 FPS（Intel HD ≥30）。\n5. 交付：`godot-pixel-vfx/` 可运行项目；README（操作/效果说明）、docs/TECH.md（导出管线/帧数据/播放/清理/性能）、docs/迭代记录.md、CREDITS（PixelFX MIT + commit + NOTICE/字体授权说明）；1920×1080 截图 ≥4 张 + 10s GIF/MP4（四特效各一段 + 连招）。\n6. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n如果官方导出工具在本机跑不通：优先修复 Node/依赖；仍不行则用浏览器/画廊录制或按 PixelFX 的代码参数在 Godot 里重实现，并在 TECH 里如实说明替代方案与差异。不得使用来源不明或非 MIT 素材。约束：原创场景/UI；不复制其他游戏；像素完美；真实可跑。",
+  "created": "2026-11-21T15:55:03",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

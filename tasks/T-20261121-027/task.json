@@ -1,0 +1,19 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-027",
+  "title": "调研 · 独立开发者 10 个开源游戏工具链",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/open-source-solo-gamedev-toolkit.md",
+    "docs/open-source-solo-gamedev-toolkit-交互版.html",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-027 的 general-purpose 调研 worker。任务：核实并评估 B 站视频《一个人做游戏：引擎、美术、3D、配音、NPC，10 个开源工具全覆盖》提到的 10 个工具，输出适合本仓库的工具链报告。只做调研/文档，不安装、不改造项目。\n\n来源：https://www.bilibili.com/video/BV11D4j64Eh3 （短链 https://b23.tv/AYWbnRR，UP 洛克AI，5:47）。视频简介列出的 10 个工具：\n1. Godot（MIT，2D/3D 引擎）\n2. Stable Baselines3（强化学习）\n3. Unity ML-Agents（智能 NPC）\n4. ComfyUI（节点式 AI 生图）\n5. TripoSR（图生 3D）\n6. OpenVoice（音色克隆/情绪口音；v2 商用宣称需核实）\n7. Whisper（语音识别）\n8. RVC（语音变声）\n9. Blender（3D 建模/绑定/动画/渲染）\n10. Ren'Py（视觉小说引擎）\n\n必须做：\n1. 逐个核实：官方仓库/文档 URL、当前版本、许可证（精确到 SPDX，如 MIT/GPL-3.0/Apache-2.0/自定义）、是否允许商用/再分发、平台与硬件要求、安装/使用难度、成熟度/维护状态。视频里“A100 0.5 秒”“v2 免费商用”等 claim 要单独标注并找官方依据；找不到就标“未核实/作者声称”。\n2. 能力与边界：每个工具具体解决什么、不能解决什么、与 Godot/Blender/Python 的实际集成方式（例如 SB3/ML-Agents 要桥接/导出 ONNX；ComfyUI 的 GPU 需求；TripoSR 的输出拓扑/贴图；OpenVoice/RVC/Whisper 的中文/CPU/GPU 表现）。\n3. 采用矩阵：按“本仓库当前可用/值得评估/不建议”分类，给理由与最小验证步骤。明确：Godot/Blender 已在用；Unity ML-Agents 需要 Unity，不作为本仓库主线；Stable Baselines3 适合离线训练/研究，不是即插即用 NPC；ComfyUI/TripoSR 的硬件与模型许可风险；OpenVoice/RVC 的声音授权/伦理风险；Ren'Py 适合纯剧情原型。\n4. 最小工作流：一个人从概念到可玩 demo 的 10 工具组合（哪些必需、哪些可选、哪些替代），以及在本机（macOS/Intel HD/已有 Godot+Blender）上能跑的部分与需要云端的部分。\n5. 风险与合规：许可证传染性（如 GPL）、模型权重许可、AI 生成内容的版权、声音克隆需本人授权、Unity/ML-Agents 的引擎绑定。\n6. 交付：`docs/open-source-solo-gamedev-toolkit.md`（结论先行 + 工具表 + 采用矩阵 + 最小工作流 + 风险 + 来源表）；`docs/open-source-solo-gamedev-toolkit-交互版.html`（单文件无外部依赖，复用仓库讲义设计系统；工具卡片可按“引擎/美术/3D/语音/NPC/剧情”筛选，带许可徽章与管线图）；`docs/shots/` 1–2 张截图。\n7. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL + 访问日期；以官方为准，不把视频宣传当事实；不复制视频画面/素材；不安装软件、不改仓库其他项目。",
+  "created": "2026-11-21T16:09:54",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

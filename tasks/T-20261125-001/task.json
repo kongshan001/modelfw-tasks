@@ -1,0 +1,31 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-001",
+  "title": "用 Tripo 重建《青岚杯》赛车资产（T-004 follow-up）",
+  "parent": "T-20261124-004",
+  "followup_of": "T-20261124-004",
+  "root_task": "T-20261124-004",
+  "depends_on": [
+    "T-20261124-004"
+  ],
+  "agent": "game-engineer",
+  "context_paths": [
+    "godot-ai-3d-game/README.md",
+    "godot-ai-3d-game/docs/TECH.md",
+    "godot-ai-3d-game/scripts/kart_visual.gd",
+    "godot-ai-3d-game/scripts/race_kart.gd",
+    "godot-ai-3d-game/scripts/race_world.gd",
+    "godot-ai-3d-game/assets/ai/README.md"
+  ],
+  "commit_paths": [
+    "godot-ai-3d-game/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-001 的 Game Engineer worker。父任务 T-20261124-004 已完成原创卡丁车《风车原野 · 青岚杯》；原实现用程序化车辆/赛道 + CC0 Fox 驾驶员，Tripo 未使用。任务：用 Tripo 生成原创 3D 资产重建该 demo 的视觉（至少卡丁车 + 1 个地标/场景资产），保持现有玩法/相机/性能。\n\n先读：`godot-ai-3d-game/` README/TECH/迭代记录、`scripts/kart_visual.gd`、`race_kart.gd`、`race_world.gd`、`assets/ai/README.md`；确认当前车辆/风车/驾驶员如何挂载、缩放、碰撞与动画。\n\nTripo 管线：\n- CLI 已登录国内站 `profile=cn`，余额 225；所有命令加 `HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897`，显式 `--profile cn`。\n- 预算 **≤180 credits**；先 dry-run 看模型/参数/预估再跑；优先 P2（低模、适合游戏）；如需高精度地标可用 H3.1（约 60 credits）。\n- 参考图必须原创：可基于当前 demo 的原创卡丁车/风车截图做干净侧/前视图，或用 SVG/PIL 画原创概念图；不要用 Hyper3D/视频/原作素材；生成资产放 `godot-ai-3d-game/assets/ai/tripo/`，记录 task id、模型、credits、许可/来源。\n\n实现：\n1. 至少生成 **卡丁车** 资产 + **风车/地标** 资产（如预算允许再加一个道具/驾驶员）；下载 GLB/GLTF，整理 scale/origin/朝向/材质。\n2. 替换 `kart_visual.gd` 的程序化车体为 Tripo 卡丁车 GLB（保留车轮旋转/转向/boost 视觉；碰撞与物理不变）；地标替换 world 中对应程序化风车/场景物件。\n3. 驾驶员可保留现有 CC0 Fox + Run 动画；若 Tripo 角色预算允许且能保持动画，再替换并记录；否则不要为角色烧光预算。\n4. 保持现有赛道/状态机/相机/3 加速带/1 圈制/AI；不降 HUD/可读性；FPS 目标不回退（Intel HD ≥30）。\n5. 自测：`tools/smoke_ai_3d_game.gd` 仍通过；新增/扩展资产加载检查；真实 GPU 截图 ≥5 张 + 10s GIF/MP4（起跑、车辆特写、加速带、风车、完赛）；console 0 错误；记录实际 credits/余额。\n6. 更新 README/TECH/迭代记录/CREDITS/assets/ai/README；完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创参考图/资产；不复制 Hyper3D/视频/原作素材；不改玩法；不动其他项目；Tripo key 只从 env/teamai secret 读取，不打印/不入库；预算超了就用 CC0/保留程序化 fallback 并如实说明。",
+  "created": "2026-11-25T07:40:54",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

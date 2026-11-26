@@ -1,0 +1,31 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-002",
+  "title": "《青岚杯》真实感汽车 Tripo 重建（T-001 follow-up）",
+  "parent": "T-20261125-001",
+  "followup_of": "T-20261125-001",
+  "root_task": "T-20261124-004",
+  "depends_on": [
+    "T-20261125-001"
+  ],
+  "agent": "game-engineer",
+  "context_paths": [
+    "godot-ai-3d-game/README.md",
+    "godot-ai-3d-game/docs/TECH.md",
+    "godot-ai-3d-game/docs/迭代记录.md",
+    "godot-ai-3d-game/scripts/kart_visual.gd",
+    "godot-ai-3d-game/assets/ai/tripo/kart/",
+    "godot-ai-3d-game/assets/ai/tripo/README.md"
+  ],
+  "commit_paths": [
+    "godot-ai-3d-game/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-002 的 Game Engineer worker。父任务 T-20261125-001 已把《青岚杯》卡丁车接入 Tripo P2 低模（18.8k tris，120 credits），当前 Tripo 余额 **65**。用户追加要求：**真实感汽车**。任务：用 Tripo H3.1 生成原创、无品牌的真实感汽车，替换 P2 卡丁车车体，保留玩法/性能。\n\n先读：`godot-ai-3d-game/` README/TECH/迭代记录；`scripts/kart_visual.gd`（Tripo 车体挂载/缩放/程序化车轮/Fox），`assets/ai/tripo/kart/source.json`，`assets/ai/tripo/README.md`。\n\nTripo 管线：\n- CLI `profile=cn`，余额 65；所有命令加 `HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897`，显式 `--profile cn`。\n- 必须先用 `--dry-run` 比较 H3.1 方案：`--model tripo-v3.1` + `--for game-pc`（或显式 PBR/detailed）+ face_limit 20k/50k/100k，选 **总 credits ≤65** 的最佳方案；若最低高质量方案 >65，不要超预算，降 face_limit 或停止并报告需要充值。\n- 参考图必须原创且无品牌：用 Blender/PIL/SVG 画一张干净的多视图（front/side/3q 或 front/side/back）原创真实感跑车概念，不要用真实车照片/车标/视频/原作素材；参考图放 `assets/ai/tripo/refs/realistic_car/` 并记录。\n- 生成 GLB（PBR + detailed，若预算允许；否则记录降级）。下载后检查 AABB/面数/贴图/材质；必要时 Blender decimate/重拓扑到目标预算，保持车身轮廓和轮拱。\n\n整合：\n1. 用 H3.1 车体替换当前 P2 卡丁车车体；保持 `KartVisual` 的程序化车轮/转向/boost/尾灯/尾旗/Fox 逻辑，除非新模型有可独立旋转的车轮；若模型含车轮，评估能否拆出并接车轮旋转，否则保留程序化轮组或隐藏新模型车轮并说明。\n2. 调整 scale/origin/朝向，让车长/车高/轮距符合现有碰撞与相机（当前目标 3.25m 长/0.95m 高/1.8m 宽）；保留三车队色 shader 或做等效可读性处理。\n3. 不改变赛道/状态机/相机/加速带/AI/HUD；FPS 不回退（Intel HD ≥30），若 H3.1 高模过重，必须 decimate/贴图降档后达标。\n4. 保留/更新 `source.json`：task id、model、face_limit、PBR、credits、余额、许可；Tripo key 不入库/不打印。\n\n自测/交付：\n- `smoke`、`autopilot`、真实 GPU 截图 ≥6 张 + 10s GIF/MP4（起跑、真实车特写、侧后、加速带、完赛）；console 0 错误；perf 1280×720/1920×1080；记录实际 credits。\n- 更新 README/TECH/迭代记录/CREDITS；完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创无品牌；不复制真实车/照片/车标；不超 65 credits；不改玩法；保留 fallback；如实记录 H3.1 与 P2 的差异和性能。",
+  "created": "2026-11-25T08:16:19",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

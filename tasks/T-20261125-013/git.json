@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "f502293",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T22:19:41",
+  "paths": [
+    "godot-sprite-normal-light/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

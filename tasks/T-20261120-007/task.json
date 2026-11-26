@@ -1,0 +1,20 @@
+{
+  "id": "T-20261120-007",
+  "title": "纸娃娃美术评审 + 美术 agent 提示词库",
+  "category": "game-demo",
+  "parent": "T-20261120-006",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-art-director",
+  "notify": true,
+  "commit_paths": [
+    "docs/art-review/",
+    "docs/art-direction/",
+    ".claude/agents/game-art-director.md",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是该任务的独立执行 worker（游戏美术总监）。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n若任务产出图片/GIF/视频，完成后必须用 `cc-connect send --image <绝对路径> --video <绝对路径>` 发 1–3 个代表性附件到当前飞书会话；文本摘要由 runner 发送。\n\n## 背景\n用户对 T-20261120-006 的纸娃娃结果不满意：“这个效果有让美术agent审核评估吗，感觉不太行，如果美术不太行就网上看看有没有可以复用的美术agent提示词。”\nT-006 只由 game-engineer 实现，**没有经过美术评审**。现在由你做严格评审 + 提示词升级；不要改游戏代码。\n\n## 评审对象\n- 项目：`godot-paper-doll/`（17 槽位、8 方向、4 动作、16 预设、4×4 阵容）。\n- 现有截图：`godot-paper-doll/docs/shots/01_studio.png` … `06_saved.png`；视频：`docs/paperdoll.mp4/.gif`。\n- 参考视频：B 站 BV1dbxc6aEyU《独立游戏 | 一个木头人，怎么变成16个角色》（可 yt-dlp/ffmpeg 抽帧对比；只学表现，不复制素材）。\n\n## 评审要求（必须严格）\n1. 看真实画面（截图/录屏；必要时用现有工具补图），不要只看代码。\n2. 按 0–10 打分：轮廓/剪影、色彩与明度、构图/镜头、材质语言、光照/氛围、角色与动画、UI 可读性、风格统一性、模块化换装的可读性。\n3. 给 **P0/P1/P2 整改项**：每项写“问题 → 证据（截图/数值）→ 改法（具体参数/资产/配色/布局/动画）→ 验收标准”。P0 是“外放会明显掉档”的问题。\n4. 明确结论：当前是否达到“可外放给玩家体验”的美术门槛；如果不够，差在哪。\n5. 不要泛泛而谈“更好看”，给可执行参数（hex 色板、线宽、部件比例、层级、UI 间距、动作帧数等）。\n\n## 网上调研 + 提示词库\n1. 用 WebSearch/WebFetch 调研可复用的美术 agent 提示词/评审 rubric/角色设计 brief（游戏美术总监、art critic、character sheet、style guide 等）；记录来源与许可，**不要整段复制受版权保护的 prompt**，提炼模式并改写。\n2. 产出 `docs/art-direction/art-agent-prompt-pack.md`，至少 4 个可直接复用的中文 prompt 模板：\n   - 美术总监评审（维度打分 + P0–P2 + 证据）\n   - 美术 brief / 风格指南（pillars、色板、剪影、材质、镜头、UI）\n   - 角色/模块化资产设计 brief（paper doll 槽位、8 方向、动作一致性）\n   - 美术 QA 门禁（外放前 checklist）\n3. 更新 `.claude/agents/game-art-director.md`：去掉只针对《废墟花园》的硬编码，改成通用美术总监；保留严格评审、P0–P2、证据、参数建议；工具已加 WebSearch/WebFetch。不要改其他 agent。\n\n## 产出\n- `docs/art-review/paperdoll-art-review.md`（严格评审 + 分数表 + Top 问题 + 整改 brief + 是否达标的结论）\n- `docs/art-direction/art-agent-prompt-pack.md`\n- 更新 `.claude/agents/game-art-director.md`\n- 代表截图/对比图（可复用现有截图或做标注图）到 `docs/art-review/`；完成后发 1–3 张媒体到飞书。\n- 不要修改 `godot-paper-doll/` 代码；不要动其他项目/plan（dispatcher 更新 plan）。\n\n## 约束\n- 评审要具体、可执行、可验证；结论必须包含“仍不足”的地方。\n- 引用网上来源并标注；不复制版权 prompt 原文；不复制视频/游戏素材。\n- 完成后由 git_publisher 自动提交/推送（commit_paths 已含 docs + agent prompt + plan）。\n\n## 汇报\n1. 当前美术分数与结论\n2. P0/P1/P2 关键项\n3. 网上调研到的可复用模式\n4. 新增/修改文件\n5. 验证/媒体发送情况\n请端到端完成并自测。",
+  "created": "2026-11-20T18:04:29",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

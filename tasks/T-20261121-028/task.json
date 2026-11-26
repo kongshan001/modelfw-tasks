@@ -1,0 +1,20 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-028",
+  "title": "调研 · AI 半成品游戏 4 步抢救法",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/ai-half-finished-rescue-playbook.md",
+    "docs/ai-half-finished-rescue-playbook-交互版.html",
+    "docs/templates/",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-028 的 general-purpose 调研/方法论 worker。任务：拆解 B 站视频《AI给的半成品差点意思？4招妙手回春！》，把它转成适用于本仓库多 agent 游戏流水线的可执行 SOP、模板与验收清单。只做调研/文档/模板，不改游戏代码。\n\n来源：https://www.bilibili.com/video/BV1AVs461EFQ （短链 https://b23.tv/VmLeMCN，UP TP制造好游戏，3:51；嘉宾 Rinorsi @云诺羲；案例游戏《烬谷盗火录》）。视频简介给出的 4 个方法：\n1. 先分清不满意的是哪块：玩法/画面/剧情，哪块不满意就只改哪块。\n2. 开工前，先让 AI 问清楚你要什么。\n3. 否掉的东西留下来：攒成否决清单，就是你的 taste。\n4. 让 AI 互相挑刺：怕 AI 谄媚，就找一个中立的 AI 当裁判。\n作者说 taste 文档在置顶评论，可直接参考。\n\n必须做：\n1. 取证：读视频简介/置顶评论（可用 B 站 API 的 reply 接口），必要时用 yt-dlp/ffmpeg 抽帧确认 4 个方法的具体说法、案例与时间点；不要只看标题。引用来源与访问日期。\n2. 把 4 个方法转成 SOP：\n   - 分层诊断：给一张“症状 → 层（玩法/画面/剧情/性能）→ 只改该层的动作”表；明确什么情况不要推倒重来。\n   - 先问清楚：给一个“AI 反问清单”模板（目标玩家、核心动词、参考、非目标、验收、禁忌、预算/时间），要求 worker 在实现前先问/先复述。\n   - Taste 文档 + 否决清单：模板包含参考图/链接、喜欢/不喜欢的具体原因、不可妥协项、已否决方案与原因、验收口径；解释为什么否决清单比“喜欢清单”更能传递 taste。\n   - 中立裁判：设计一个独立 AI 裁判 prompt（rubric、盲评、必须给证据、先找问题再给分、避免“你很棒”式谄媚）；映射到本仓库的 `game-art-director` / `game-qa-lead` / `game-red-team` 角色，什么时候用谁。\n3. 结合本仓库：\n   - 给出“半成品抢救”流程图（诊断 → 反问 → taste/否决清单 → 单层改动 → 独立裁判 → 是否继续）；\n   - 说明如何落到 dispatcher 的 task JSON/prompt：建议新增 `taste_doc`、`clarify_questions`、`judge` 等字段（只给建议，不修改代码）；\n   - 给一个针对现有 demo 的 dry-run 示例（如 Duelyst 卡面/背包 UI），演示如何只改一层而不是推倒重来。\n4. 交付：\n   - `docs/ai-half-finished-rescue-playbook.md`（结论先行；4 方法拆解；SOP；角色映射；模板；反例；来源）。\n   - `docs/ai-half-finished-rescue-playbook-交互版.html`（单文件、无外部依赖、复用仓库讲义设计系统；triage 向导：选择不满意层 → 动作清单；否决清单编辑器；裁判 rubric 预览）。\n   - `docs/templates/ai-taste-doc.md`、`docs/templates/ai-clarify-questions.md`、`docs/templates/ai-judge-prompt.md`。\n   - `docs/shots/` 1–2 张截图。\n5. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL/访问日期；区分视频观点与你的验证/推断；不复制《烬谷盗火录》素材/画面；模板要短、可直接粘贴进 worker prompt；不改仓库代码/其他项目。",
+  "created": "2026-11-21T16:14:56",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

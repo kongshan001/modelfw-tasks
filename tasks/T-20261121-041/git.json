@@ -1,0 +1,16 @@
+{
+  "status": "published",
+  "commit": "f81202e",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-22T15:09:50",
+  "paths": [
+    "docs/ai-half-finished-rescue-playbook.md",
+    "docs/ai-half-finished-rescue-playbook-交互版.html",
+    "docs/templates/ai-taste-doc.md",
+    "docs/templates/ai-clarify-questions.md",
+    "docs/templates/ai-judge-prompt.md",
+    "docs/shots/ai-rescue-playbook-hero.png",
+    "docs/shots/ai-rescue-playbook-tools.png",
+    "docs/shots/ai-rescue-playbook-verification.json"
+  ]
+}

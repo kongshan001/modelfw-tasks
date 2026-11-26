@@ -1,0 +1,18 @@
+{
+  "id": "T-20261120-006",
+  "title": "木头人纸娃娃角色系统（T-004 重试）",
+  "category": "game-demo",
+  "parent": "T-20261120-004",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-engineer",
+  "notify": true,
+  "commit_paths": [
+    "godot-paper-doll/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n若任务产出图片/GIF/视频，完成后必须用 `cc-connect send --image <绝对路径> --video <绝对路径>` 发 1–3 个代表性附件到当前飞书会话；文本摘要由 runner 发送。\n\n## 任务\n重试失败的 T-20261120-004：**木头人 17 槽位纸娃娃角色系统**。\n上次失败原因：API Error: Connection closed mid-response（不是设计/代码错误）。已留下半成品 `godot-paper-doll/`（project.godot、scenes/main.tscn、scripts/main.gd、tools/smoke/screenshot、presets/lineup_16.json，约 2.9MB）。\n\n## 第一步：接手半成品\n- 先 Read `godot-paper-doll/` 现有代码/场景/工具，检查：\n  - 17 槽位数据结构、8 方向、idle/walk/attack/hit、换色、16 预设、4×4 阵容、保存/加载是否已实现/缺什么；\n  - 纹理/美术是否完整；smoke/screenshot 是否能跑；有无解析错误；\n- 能修就修、能续就续；只有架构明显不可用时才重写，不要盲目从零开始。\n\n## 必须交付（以可玩/可发为准）\n1. Godot 4.6 2D，1280×720，GL Compatibility；\n2. 17 槽位（头/发型/眼睛/帽子/衣服/裤子/鞋/武器/披风/背包/手套等），每槽多套变体 + 独立颜色 tint + z-order；\n3. 8 方向（左右可镜像）+ idle/walk/attack/hit 至少 4 动作，部件跟随，不穿帮；\n4. 换装 UI：槽位/变体/颜色、随机、16 个预设网格、实时预览；\n5. 4×4 阵容展示；保存/加载当前组合 JSON；\n6. 原创木头人/服装/武器美术（程序化/生成），统一可爱像素/手绘木偶风；不复制原视频素材/UI/名字；\n7. 验证：\n   - `PAPERDOLL_SMOKE_OK`：17 槽位、8 方向、4 动作、颜色、16 预设、随机、保存/加载、z-order、无缺失纹理；\n   - 真实 GPU 1280×720 截图 ≥5 张到 `docs/shots/`；6–10s GIF/MP4 到 `docs/`；console/解析错误 0；Intel 30fps+；\n   - `tools/verify.sh`；更新 README、docs/TECH.md、docs/迭代记录.md、assets/CREDITS.md。\n8. 完成后发媒体（见开头），并由 git_publisher 自动提交/推送。\n\n## 约束\n- 只修改 `godot-paper-doll/`；不要动其他项目/plan（dispatcher 会更新 plan）。\n- 不复制《一个木头人，怎么变成16个角色》的素材/UI/品牌；原创。\n- 不要超范围做完整游戏；但组合器/阵容/换装必须“能玩、能看、能发”。\n\n## 汇报\n1. 接手时半成品状态\n2. 完成/修复内容（槽位/方向/动作/预设/美术）\n3. 验证（smoke/截图/GIF/fps）\n4. 风险/限制/下一步\n请端到端完成并自测。",
+  "created": "2026-11-20T14:19:35",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

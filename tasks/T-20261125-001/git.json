@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "b7507f1",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T08:12:56",
+  "paths": [
+    "godot-ai-3d-game/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

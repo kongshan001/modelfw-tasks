@@ -1,0 +1,18 @@
+{
+  "category": "3d-asset",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/3d-assets.md",
+  "notify": true,
+  "id": "T-20261123-001",
+  "title": "3D 角色动画方案对比（Mixamo vs 商业/开源/AI 动捕）",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/3d-animation-solutions.md",
+    "docs/shots/",
+    "docs/task-plans/3d-assets.md"
+  ],
+  "prompt": "你是 T-20261123-001 的 general-purpose 调研 worker。背景：我们已有 Tripo 生成的 3D 模型（H3.1 高模 2M tris、P2 低模 5k tris、原创 qinghe 13.8k tris），目前**都没有骨骼**。用户想让模型动画更丰富，知道 Mixamo，但不确定是否有更好的方案。任务：调研并给出可落地的绑定+动画管线对比与推荐。只做调研/验证，不安装付费软件、不替用户登录、不复制 IP 素材。\n\n必须覆盖：\n1. 结论先行：按“快速原型 / 游戏动画 / 二次元风格 / 自定义动作 / 面部与手指”给出 2–3 条推荐路线，并明确 Mixamo 的适用与不适用。\n2. 方案对比表（至少 8 个）：\n   - Mixamo（Auto-Rigger + 动作库）：免费/Adobe 登录、自动绑骨、动作多、仅人形、无手指/面部、风格偏写实、对非标准比例 retarget 容易崩；导出 FBX。\n   - Tripo 自带 `anim rig` / retarget：与 Tripo 资产同源、成本/质量/可控性；查 CLI 文档与实际命令，不实际扣费（可 dry-run/help）。\n   - Reallusion AccuRIG + ActorCore / iClone：自动绑骨+高质量动作库，价格/许可/导出。\n   - Cascadeur：物理辅助关键帧，适合打击感/动作设计，免费/Pro 限制。\n   - 视频动捕：Rokoko Vision、Move AI、DeepMotion、Plask、RADiCAL 等；自定义动作、价格/精度/上传隐私。\n   - VRM + VMD/MMD 动作库（二次元舞蹈/日常动作）：许可/兼容/Blender 导入。\n   - Blender Rigify + 手 K / 动作库：完全可控，成本最高。\n   - AI 动作生成/重定向（Meshy/Anything World/Kinetix 等，若可查证）。\n   - 商业动作包（Unity/Unreal/ActorCore/Kubold 等）：质量/价格/许可。\n   每项给：绑定方式、动作质量、二次元适配、手指/面部、自定义动作、导出 Blender/Godot、价格/许可、学习成本、风险。\n3. 对 Tripo 模型的现实建议：\n   - H3.1 2M tris 不适合直接 Mixamo/游戏；先 decimate/retopo 到 15k–50k 或使用 P2。\n   - 绑骨选择：Mixamo Auto-Rigger（快）vs AccuRIG（质量/比例更稳）vs Tripo rig vs Rigify（可控）。\n   - 动画选择：Mixamo 补基础 locomotion；ActorCore/商业包补高质量；Cascadeur/视频动捕补独特动作；VRM+VMD 补二次元舞蹈。\n   - 明确 retarget 风险（T/A-pose、骨骼命名、比例、脚滑、手部）。\n4. 最小验证计划：在不花钱/不登录的前提下，能验证哪些（Blender 检查骨骼、Tripo help/dry-run、现有 Mixamo 资产 retarget）；需要用户登录/付费才能验证哪些，列清楚。\n5. 交付：`docs/3d-animation-solutions.md`（结论先行 + 对比表 + 推荐管线 + 成本/许可 + 验证计划 + 来源 URL/访问日期）；`docs/shots/` 1–2 张示意图；完成后 `cc-connect send` 发 1–2 张；git_publisher 按 commit_paths 提交。\n\n约束：中文；以 2026 年官方/可靠来源核实价格与许可；区分官方/社区/实测；不复制 IP/素材；不安装/不登录；不要编造价格或能力。",
+  "created": "2026-11-23T18:46:28",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

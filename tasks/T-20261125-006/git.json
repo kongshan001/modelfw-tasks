@@ -1,0 +1,13 @@
+{
+  "status": "published",
+  "commit": "b300842",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T12:53:14",
+  "paths": [
+    "docs/game-feel-hit-impact-playbook.md",
+    "docs/game-feel-hit-impact-playbook-交互版.html",
+    "docs/templates/hit-feel-audit.md",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ]
+}

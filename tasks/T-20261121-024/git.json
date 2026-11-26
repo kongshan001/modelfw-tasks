@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "commit": "9a5ad10",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T19:19:29",
+  "paths": [
+    "docs/design/changan-action-remake-spec.md",
+    "docs/design/",
+    "docs/shots/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

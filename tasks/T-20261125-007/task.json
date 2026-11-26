@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-007",
+  "title": "复刻 2D 像素樱花树动态日照（三角函数/无 3D 灯光）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-sakura-sunlight/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-007 的 Game Engineer worker。任务：把 B 站《不靠3D灯光！用初中三角函数在Unity里手搓2D像素樱花树动态日照》的技术在 Godot 4.6 复刻成可交互 2D 像素 demo。只复刻数学/视觉语言，不复制 Unity/C# 源码或视频素材。\n\n参考：https://www.bilibili.com/video/BV16Fsq6NEhg （短链 https://b23.tv/6AKhuqE，1:31，UP 小武同学贼下饭）。简介要点：固定机位 90s；08:00–17:00；不靠逐物传参、不靠重型 3D 阴影，纯数学闭环；GameTime 取当天刻数（2,000 刻→08:00）；SolarModel 方位角/正余弦平面光照方向；TerrainSunlight 余弦曲线算 70° 正午高度角；Shader.SetGlobalVector 全局同步花瓣/草地/石头受光；GroundSunShadows 向量取反定影向 + 树高÷Tan 算影长 + 上限；NativeTreeShadowRegistry 树冠 Sprite + 树干 Quad 两段投影避免悬空断脚；08:00→16:00 验收。先 yt-dlp 抽帧确认效果/参数；参考放 /tmp，不复制。\n\n实现 `godot-sakura-sunlight/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+，2D，**不用 3D 灯光**）：\n1. 原创像素场景：固定机位，樱花树（树冠+树干）、草地、石头、飘落花瓣；原创像素素材，不复制视频/Unity 资产。\n2. 时间：把一天映射成 08:00–17:00 的连续时间（可用 2000 刻或等价），支持实时流逝/暂停/拖动滑杆/速度；显示时间、方位角、太阳高度角。\n3. 太阳模型：方位角 + sin/cos 得到平面光照方向；高度角用余弦曲线（正午约 70°）；全局 shader uniform（global shader parameter 或等价）同步花瓣/草地/石头受光面，不逐物传参；日出色温/傍晚暖色/阴影冷色过渡。\n4. 地面投影：由光照方向取反得到影向；影长 = 树高 / tan(高度角)，并 clamp 上限；树冠与树干两段投影（可倾斜/拉伸 sprite 或 shader），避免悬空/断脚/穿帮；多棵树/石头同理（至少 2 棵樱花树）。\n5. 交互/调试：拖动时间轴、自动播放、暂停、速度、显示光照向量/影长/高度角、阴影开关；像素完美（nearest/整数对齐）；中文 UI。\n6. 自测：`tools/smoke_sakura_sunlight.gd`（headless）覆盖时间映射、太阳向量/高度角、影向取反、影长公式+上限、两段投影存在、全局 shader 参数更新、时间滑杆/暂停、无脚本错误；末行 `SAKURA_SUNLIGHT_SMOKE_OK`；真实 GPU console 0 错误；FPS。\n7. 交付：`godot-sakura-sunlight/`；README（操作/参数）、docs/TECH.md（时间/太阳模型/全局光照/影长公式/两段投影/性能）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张（08:00/正午/16:00/调试视图/阴影对比）+ 10s GIF/MP4。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创像素资产/UI；不复制 IP/Unity 源码；不用 3D 灯光；不改其他项目；真实可跑；参数要能在 TECH 中解释清楚。",
+  "created": "2026-11-25T12:14:05",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

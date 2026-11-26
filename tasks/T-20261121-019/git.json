@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "6715f71",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T18:25:07",
+  "paths": [
+    "godot-card-tactics/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

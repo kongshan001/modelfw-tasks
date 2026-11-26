@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "21dfe97",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T13:40:30",
+  "paths": [
+    "godot-flowfield/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

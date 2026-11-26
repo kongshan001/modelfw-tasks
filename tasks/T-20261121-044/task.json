@@ -1,0 +1,17 @@
+{
+  "category": "infra",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/infra.md",
+  "notify": true,
+  "id": "T-20261121-044",
+  "title": "商品截图比价 Web 应用（Product Scout）",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "product-scout/",
+    "docs/task-plans/infra.md"
+  ],
+  "prompt": "你是 T-20261121-044 的 general-purpose worker。任务：实现一个可运行的 Web 应用 **Product Scout**：用户上传商品截图，系统提取商品信息，在公开网络/电商搜索中查同款或同型号，整理各渠道价格、链接、评分与评论摘要，帮助用户做购买决策。\n\n先做 15–30 分钟技术/合规调研，再实现 MVP；不要直接假设可以随便爬电商站。\n- 可选搜索/购物数据源：Serper.dev（Google Shopping）、Tavily、Brave Search API、SerpAPI、官方开放平台/联盟 API；核实价格、限额、ToS、是否需要 key；选一个可插拔 provider，默认 mock/demo。\n- 可选视觉/OCR：浏览器 tesseract.js、或 Claude/OpenAI/ARK 视觉 provider；MVP 允许 OCR + 用户手动校正字段。\n- 明确：电商反爬/ToS 不能绕过；没有官方/公开 API 时只能给搜索链接与公开摘要，不能伪造“全网最低价”。\n\n技术栈：优先 Next.js + TypeScript + Tailwind（或等价现代栈），单仓库可 `npm install && npm run dev`；本地单用户，不做登录/支付。\n\nMVP 必须：\n1. 上传：拖拽/选择/粘贴截图；预览；不上传到第三方（除用户配置的视觉 API），不持久化原图。\n2. 商品识别：OCR/视觉提取品牌、型号/SKU、品类、关键规格；所有字段可编辑；无法识别时允许手动输入；展示置信度/来源。\n3. 搜索：Provider 接口（mock 默认；live 可配 Serper/Tavily/Brave/SerpAPI 任一）；按品牌+型号+品类构造查询；聚合 3–5 个渠道/结果；记录查询时间。\n4. 结果：表格/卡片展示渠道、商品标题、价格+币种、链接、评分/评论数（有则显示）、公开评论摘要；价格排序；标注“公开检索结果中的最低候选”，不是保证最低；来源链接可点。\n5. 口碑：只基于检索到的公开评分/评论片段生成 pros/cons/一句话结论，逐条附来源；没有数据就写“未获取”，不得编造。\n6. UI：中文、响应式、上传/加载/空态/错误/无 key 提示；Demo 模式用明确标注的 fixture 数据；隐私与免责声明。\n7. 质量：TypeScript 严格；单元测试覆盖价格排序、provider 解析、字段校验；Playwright/E2E（可用 mock provider）覆盖上传→结果；`npm run build` 通过；console 0 错误。\n8. 交付：`product-scout/`；README（启动/env/ provider 配置/限制/法律边界）；ARCHITECTURE.md（数据流/provider 接口/扩展）；`.env.example`（不写真实 key）；1920×1080 截图 ≥3 张 + 10s GIF/MP4（上传、结果表、口碑摘要）；`cc-connect send` 发 2–3 张 + 视频；git_publisher 按 commit_paths 提交。\n\n约束：不绕过反爬/ToS；不抓取需登录/付费的数据；不伪造价格/评论；不把用户截图或 key 写进仓库/日志；Demo 数据必须标注；原创 UI/代码。若 live provider 因缺 key 无法测试，必须保证 mock/demo 模式完整可用，并在 README 写清配置步骤。",
+  "created": "2026-11-22T22:30:20",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "ff131aa",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T19:14:50",
+  "paths": [
+    "godot-feralui-scene/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

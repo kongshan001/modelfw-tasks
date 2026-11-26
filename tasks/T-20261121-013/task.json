@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-013",
+  "title": "复刻 Duelyst 式卡牌战棋（CC0 资产）可玩 Vertical Slice",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-card-tactics/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-013 的 Game Engineer worker。任务：复刻 Duelyst 的核心玩法，做一个可玩的卡牌+战棋 vertical slice。新独立目标，不是任何现有任务的 follow-up。\n\n来源：微信公众号文章《服务器关停两年后，公司把整个游戏的代码美术用CC0全送给人类》https://mp.weixin.qq.com/s/XY3uZmsJEiZy3sZ4MS0YyA 。要点：Duelyst（Counterplay Games，2016）是卡牌+战棋混血，9×5 棋盘，双方将军各站一头，随从要一格一格走位/卡身位/找射程；2020-02-27 关服，2022 年以 CC0 1.0 公开全部代码与美术。\n\n可用素材（均 CC0 1.0）：\n- 代码/资源原仓库：https://github.com/open-duelyst/duelyst （CC0-1.0；2020 关服状态 + 社区修复；CoffeeScript/JS）\n- 已抽取的 2D 资产仓库（推荐）：https://github.com/t73liu/open-duelyst-assets （CC0-1.0；`assets/units/*.png + *.json` 是精灵图集 + 帧数据，含 idle/run/attack/hit/death；还有 generals/tiles/card_backgrounds/fx/particles/maps/icons）。先 `git clone --filter=blob:none --sparse` 或浅克隆到 /tmp，按需 `git sparse-checkout set` 取用，**只把需要的资产子集复制进项目**（别把 300MB+ 全搬进来）。\n\n法律边界（必须）：\n- CC0 允许复制/修改/商用/不署名；仍要在 `assets/duelyst_cc0/LICENSE` 放 CC0 文本，并在 `CREDITS.md` + `assets/duelyst_cc0/SOURCE.md` 记录仓库 URL、commit hash、所用文件清单。\n- **不要用 Duelyst 名称/Logo 作为游戏名或品牌**（商标不在 CC0 内）；项目目录用 `godot-card-tactics/`，游戏用原创中文名（如《格间牌战》/Gridbound），文档可写“灵感来源 Duelyst，资产 CC0”。\n- 不复制 Duelyst II / Steam 素材；不复制 open-duelyst 的 CoffeeScript 代码，用 GDScript 独立实现。\n\n可玩范围（vertical slice，不追求全卡池）：\n1. 9×5 棋盘，双方将军各站一端；玩家 vs 简单 AI；将军 HP（如 20）与攻击（如 2）。\n2. 回合制：法力从 1 开始每回合 +1（上限 9）；每回合抽 1 张；手牌上限 6；牌库 ~20 张；支持每回合 1 次换牌（可选）。\n3. 随从：消耗法力召唤到己方将军/友方随从相邻格（以原版规则为准，可查 open-duelyst 资料）；每回合可移动 1 格 + 攻击 1 次；近战相邻、远程直线且不被阻挡（可简化）；可实现 ranged/provoke 等 1–2 个关键词。\n4. 卡牌 12–16 张：8–10 随从 + 3–4 法术（伤害/治疗/增益/位移等），分 2 个阵营 + 中立；费用/攻击/生命/射程数据驱动（JSON/资源）。\n5. AI：能出牌、朝敌方将军/最优目标移动、选择攻击目标；固定 seed 可复现；能完整打完一局。\n6. 表现：用图集 JSON 切帧播放 idle/run/attack/hit/death；法术用 fx 图集；卡牌用 card_backgrounds + 单位/法术图；UI 中文，含手牌扇形/悬停放大、法力、结束回合、将军血条、战斗日志、胜负/重开。\n7. 目标显示 1280×720 逻辑分辨率、Godot 4.6 GL Compatibility、Intel HD 30fps+；UI 用原创布局与配色，不照搬原版 UI。\n\n自测与交付：\n- `tools/smoke_card_tactics.gd`（headless）覆盖：法力曲线、召唤合法性、移动/攻击范围、回合交替、AI 能完成回合、将军死亡判胜、同 seed 复现；末行 `CARD_TACTICS_SMOKE_OK`。\n- 真实 GPU：运行主场景，console 0 错误，记录 FPS；1920×1080 截图 ≥4 张（棋盘/手牌/攻击/胜负）+ 10s GIF 或 MP4。\n- 文档：README（运行/操作/规则）、docs/TECH.md（规则模型/状态机/AI/图集切帧/资产管线）、docs/迭代记录.md、CREDITS.md。\n- 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 自动提交。\n\n约束：不改其他项目；资产体积控制（只提交用到的子集）；原创代码/UI；真实可跑；如果资产下载失败，降级为少量 CC0 资产 + 自绘占位并在文档说明，不要用来源不明素材。",
+  "created": "2026-11-21T14:16:11",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

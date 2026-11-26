@@ -1,0 +1,18 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-007",
+  "title": "材质与特效专项整改（Game Artist）",
+  "parent": "T-20261121-004",
+  "agent": "game-artist",
+  "commit_paths": [
+    "godot-paper-doll/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-007 的 Game Artist worker（美术实现，非评审/非 QA）。任务：按 T-20261121-004 外部对标 brief，给 `godot-paper-doll/` 补材质与特效。本轮只做 G1 材质/色阶 + G5 舞台光照/VFX；不做 G2 动作、G3/G4 UI 重构、不改玩法。\n\n先读：`docs/art-review/external-benchmark.md` 的 §G1、§G5、参数目标表、game-artist brief；`docs/art-review/paperdoll-art-review-round2.md` 与 `paperdoll-walk-review.md` 作为上下文（不要改它们的结论）。\n\n要求（直接照对标参数做）：\nA. 材质/色阶（G1）\n   - 每种材质 6–7 阶命名 ramp（纸/布/皮/木/金属/皮肤/头发），1× 目标尺寸下 ≥5 阶可见；暗部色相偏移 +15°~+20°（冷影），AO 12%，2px 轮廓光，5 个 1× 可见材质签名，头发 3–5 束，皮肤 SSS；墨色族 ≤6.5% bbox。\n   - 同机位 before/after：苔藓骑士 + 1 法师 + 1 布衣角色，100% 与 25%。\nB. 舞台/光照（G5）\n   - 背景 4 层（环境渐变/中景剪影 2–3 个/地面材质/前景暗角+粒子）；最多 2 个主光源；主光 45° 左上 5600K；轮廓光 2px、α0.5、6500K；双层接触影（本影+半影）；环境反弹 8–12%；暗角 8–12%；角色 vs 背景 ΔL* ≥35、轮廓边 ≥3:1；纸纹理 1× 可见。\nC. VFX\n   - 斩击 3 层：核心 2px `#8f5f1f`（纸面 ≈5.6:1）或 1px `#8f3030` 深边；辉光 8–12px α0.6；粒子 12–24、寿命 0.2–0.5s；640×360 下核心 ≥4px；命中 impact hold 2 帧；屏幕轻震 2–3px。\n   - 640×360 GIF 下不读字，3/3 能指出命中帧；斩击 ROI ≥3:1。禁用降 AA/超采样换 VFX/帧率。\n\n基线：先按现有 build 同 seed 重拍 before（1280×720/1920×1080、25%、640×360），再改。证据放 `godot-paper-doll/docs/shots/material-vfx/`。\n\n自测必须：\n- 核心测试/smoke 全过，保留 17 槽/8 向/4 动作/16 预设；无脚本错误；\n- FPS 不回退（Intel HD ≥30）；\n- 量化：L* 分箱、阴影色相、墨占比、舞台层数、斩击 ROI；写进 `docs/迭代记录.md`；\n- 更新 README/TECH，说明材质 ramp/光照/VFX 参数；原创素材，不复制外部参考图。\n\n完成后 `cc-connect send` 发 2–3 张 before/after + 1 个 GIF/MP4（含命中帧）；git_publisher 按 commit_paths 自动提交。只改视觉层/材质/光照/VFX 文件；若必须动引擎级代码，记录清楚留给后续 engineer，不顺手重构。",
+  "created": "2026-11-21T10:16:58",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

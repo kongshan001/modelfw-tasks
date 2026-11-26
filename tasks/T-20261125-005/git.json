@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "d78a029",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T13:13:20",
+  "paths": [
+    "godot-dream-parry/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "5dcbaf8",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T13:49:57",
+  "paths": [
+    "godot-pixel-normal-water/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

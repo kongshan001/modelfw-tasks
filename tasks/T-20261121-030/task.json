@@ -1,0 +1,20 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-030",
+  "title": "调研 · Blender 二次元女性角色管线（供美术 Agent 能力建设）",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/agent-capabilities/blender-anime-pipeline.md",
+    "docs/agent-capabilities/blender-anime-skill-draft.md",
+    "docs/shots/blender-anime-routes.png",
+    "docs/shots/blender-anime-quality-tiers.png",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-030 的 general-purpose 调研 worker。任务：调研一套**可复现的 Blender 二次元可爱女性角色管线**，用于补齐 `game-artist` agent 的能力；只做调研/文档，不写游戏代码、不改 agent 定义。\n\n背景：本机有 Blender 4.2.9 LTS 与 3.4.1（Intel HD 6000；4.2 EEVEE Next 可能崩），已有程序化角色脚本（`blender-wukong-ultimate/`）与绑定/重定向工具（`animation-retarget-kit/`），但没有二次元女性角色专项管线。用户目标是“偏卡通、可爱、二次元女性角色”，并希望持续迭代到接近《原神》的角色品质（需诚实评估可行性）。\n\n必须覆盖：\n1. 结论先行：给出 2–3 条路线（如“程序化低模 + toon 材质” vs “VRoid/VRM 基础 + Blender 改造” vs “高模 sculpt→retopo→手绘贴图”），各自质量上限、时间/人力、硬件要求、许可风险、适合 agent 自动化的程度。\n2. 角色制作管线：二次元比例（头身比/脸型/眼位/鼻嘴/下颌）、眼睛（分层 UV/高光/瞳孔）、头发（曲线/发片/hair cards）、服装（块面/布料）、手/脚简化；建模（blockout→subdiv/sculpt→retopo）、UV、贴图（程序化/Krita/ComfyUI/SD；模型与权重许可）、toon/cel 着色与描边（EEVEE Legacy/Workbench、shader nodes、inverted hull/Freestyle）、绑定（Rigify/手工骨架/VRM Humanoid）、动画/表情、GLB/VRM 导出。\n3. 工具与插件：Blender 自带、MB-Lab、VRM Add-on、Rigify、Auto-Rig Pro（付费）、Hair Tool（付费）、Substance/Krita、ComfyUI/SD；核实版本、Blender 3.4/4.2 兼容、许可证（尤其 CC0/GPL/商用限制）。优先开源/免费；付费项标价并给替代。\n4. 质量分级：L0 blockout、L1 风格化 chibi、L2 可爱二次元少女（toon+发片+UV 贴图+基础绑定）、L3 接近原神风格（仍非生产级）、L4 生产级。说明每级所需时间/资产/技术；诚实指出“原神级”是团队/月级管线，单 agent 一次通过不现实，但可迭代到 L2/L3 的展示品质。\n5. Agent 化：如何把管线封装成 `game-artist` 可调用的 skill/toolkit：脚本清单、参数/预设、输入输出（.blend/.glb/渲染/验证报告）、质量门（比例/拓扑/UV/材质/骨骼/导出/渲染）、迭代循环（生成→渲染→Art Director 评审→参数修正）。给 `docs/agent-capabilities/blender-anime-skill-draft.md`（SKILL 草案，可直接改成 skill）。\n6. 本机可行性：Intel HD 6000 下的渲染/建模限制；4.2 vs 3.4.1 的选择；BlenderMCP/headless 的用法；哪些步骤必须人工/云端。\n7. 交付：`docs/agent-capabilities/blender-anime-pipeline.md`（结论先行、路线对比、管线步骤、工具/许可表、质量分级、skill 设计、来源）；`docs/agent-capabilities/blender-anime-skill-draft.md`；`docs/shots/` 1–2 张示意图（原创图表）。\n8. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL/访问日期；核实官方文档与许可；区分“可达风格化”与“生产级”；不复制原神/任何 IP 素材；不安装软件、不改仓库代码。\n\n[TRIPO PIPELINE 2026-11-21]\n调研必须纳入 **Tripo 图生 3D**（用户 2026-11-21 指定为后续默认建模路线）：\n- Tripo 官方 API/平台文档、API key 获取、计费/credits、限额、任务轮询、输出格式（GLB/FBX/OBJ 等）、贴图/材质、拓扑质量、是否自动绑骨、商用条款；\n- 与 TripoSR、Meshy、Rodin、VRoid 等对比：质量/成本/速度/许可/可控性；\n- 给出 agent 可调用的最小 Tripo 客户端设计（提交参考图→轮询→下载 GLB→校验→Blender 清理/重拓扑/绑骨→toon），以及无 key 时的降级方案；\n- 明确 credential 安全：环境变量/团队 secret，禁止入库/日志/聊天。\n\n[TRIPO NETWORK] 本机网络：Tripo API（openapi.tripo3d.ai）直连会超时，必须走系统代理 http://127.0.0.1:7897（设置 HTTPS_PROXY/HTTP_PROXY）；无 key 时 API 返回 401。不要在日志/截图里暴露 key。",
+  "created": "2026-11-21T16:18:56",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

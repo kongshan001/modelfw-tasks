@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-004",
+  "title": "外部参考对标 · 美术质量差距量化（Art Director）",
+  "agent": "game-art-director",
+  "commit_paths": [
+    "docs/art-review/external-benchmark.md",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-004 的独立 Art Director worker（非实现者）。不改代码/资产；本轮只做外部对标与质量差距量化，回答“我们的美术与外部同类差多少”。\n项目：`godot-paper-doll/`（纸娃娃角色系统：17 槽/8 向/4 动作/衣柜/工作室/阵容；目标显示 1920×1080，角色约 150–200px 高）。最新 build 截图在 `godot-paper-doll/docs/shots/`、`docs/art-review/after/`、`docs/art-review/paperdoll-walk/`；先读 `docs/art-review/paperdoll-art-review-round2.md` 与 `paperdoll-walk-review.md` 了解既有 rubric，但本轮结论必须独立。\n\n必须：\n1. 选参考：3–4 款同品类/同风格（优先 Q版/国风/纸娃娃换装/角色展示，如 梦幻西游手游、长安幻想、阴阳师、奇迹暖暖/以闪亮之名 等，按实际匹配度与可得官方截图选）。只用官方/商店页/官网公开截图；记录 URL、访问日期、版权说明。抓不到时换源并注明，不要用来源不明图片。\n2. 抓取的外部图只放 `/tmp/art-benchmark/refs/`（严禁入库/放进仓库）。我方截图从现有 shots 取；若明显过期，可运行项目现有截图工具重拍，但不改代码。\n3. 同尺寸并排：统一分辨率与角色同高对比，分别在 100% 目标尺寸与 25% 缩略图下评审（缩略图看整体可读性/轮廓）。生成 2–3 张对比拼图到 `/tmp/art-benchmark/`。\n4. Rubric（每项 0–10，给权重）：角色造型/剪影/比例、材质/细节/色彩、动画/姿态、场景/背景/光照/透视、UI/HUD/信息层级、VFX、构图/可读性、风格一致性。逐项给「我方 / 参考均值 / 差距」与档位（同档 0–0.9 / 差半档 1–1.9 / 差一档 2–2.9 / 差两档+ ≥3），并给加权总分。\n5. 结论必须直白：总差距档位、最致命的 5 个差距（证据 + 参数化目标：角色高度占比、线宽、色阶数、对比度范围、阴影色相偏移、UI 字级/留白、背景层次数、动画帧数/节奏等）。给 P0–P2 下一轮 brief，可直接交给 game-artist / game-engineer。\n6. 写 `docs/art-review/external-benchmark.md`（结论先行：一句话差距结论 + 评分表；参考 URL 表；证据；Top gaps；brief；局限说明。对比图只写本地路径，不入库）。\n7. 完成后 `cc-connect send` 发 2–3 张对比拼图，再发简短文本结论；git_publisher 自动提交（仅报告+plan）。外部图片绝不入库。\n\n不做整改实现、不做 QA、不修改玩法。",
+  "created": "2026-11-21T09:17:46",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

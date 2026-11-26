@@ -1,0 +1,13 @@
+{
+  "status": "published",
+  "commit": "b381055",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-20T23:43:27",
+  "paths": [
+    "docs/qa-review/",
+    "docs/task-plans/game-demos.md",
+    "godot-paper-doll/tools/qa_metrics.py",
+    "godot-paper-doll/tools/qa_input_probe.gd",
+    "godot-paper-doll/tools/qa_motion_probe.gd"
+  ]
+}

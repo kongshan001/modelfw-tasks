@@ -1,0 +1,26 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-040",
+  "title": "续跑 Godot 程序化地图调研（T-020 重试）",
+  "parent": "T-20261121-020",
+  "followup_of": "T-20261121-020",
+  "root_task": "T-20261121-020",
+  "depends_on": [],
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/godot-procgen-survey.md",
+    "docs/godot-procgen-survey-交互版.html",
+    "docs/shots/godot-procgen-survey-ca.png",
+    "docs/shots/godot-procgen-survey-bsp.png",
+    "docs/shots/godot-procgen-survey-biomes.png",
+    "docs/shots/godot-procgen-survey-hero.png",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-040 的 general-purpose 调研 worker，续跑 T-20261121-020（该任务 failed）。先检查 failed/T-20261121-020 的 result/partial 与现有 docs；不要重复已完成的调研，缺什么补什么。任务：完成 Godot（4.6）程序化地图生成技术方案与优秀案例调研，并给后续实现 T-20261121-021 一个明确 brief。只做调研/文档，不改游戏代码。\n\n必须覆盖：\n1. 技术方案对比：WFC、元胞自动机洞穴、BSP、醉汉漫步、Voronoi、Perlin/Simplex/FastNoiseLite、Poisson Disk、L-System、Marching Squares、3D 体素/Marching Cubes、图语法；输入输出/可控性/连通性/成本/2D 或 3D。\n2. Godot 4.6 落地：TileMapLayer/TileSet Terrain/autotile、FastNoiseLite/NoiseTexture2D、RandomNumberGenerator、AStarGrid2D、NavigationRegion2D、MultiMesh、SurfaceTool/ArrayMesh、WorkerThreadPool；GL Compatibility 限制。\n3. 优秀案例（可查证）：Godot 开源项目/插件/商业 Godot 游戏；核实是否 Godot、是否程序化、许可、URL、访问日期；没有公开证据标“推断”。\n4. 与仓库现状对照：`godot-wfc/`、`docs/procedural-generation-teardown.md`、`godot-flowfield/`，避免重复，指出可复用思路。\n5. 推荐 2–3 个复刻目标：按视觉/成本/许可/Godot 适配度评分；给 T-021 实现 brief（算法、尺寸、瓦片/材质、种子、步进/调试、验收：连通性/确定性/生成耗时/FPS、IP 边界）。\n6. 交付：`docs/godot-procgen-survey.md`（结论先行 + 对比表 + 案例表 + 推荐与 brief + 来源）；`docs/godot-procgen-survey-交互版.html`（单文件无外部依赖，复用讲义设计系统；至少 2 个可交互算法演示）；`docs/shots/` 1–2 张截图。\n7. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL/访问日期；不复制素材；如无法完成要写明具体 blocker，不要假装完成。",
+  "created": "2026-11-22T14:50:07",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

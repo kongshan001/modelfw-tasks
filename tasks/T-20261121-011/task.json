@@ -1,0 +1,18 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-011",
+  "title": "Flow Field 审计级性能复测与优化消融（Game Engineer）",
+  "parent": "T-20261121-009",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-flowfield/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-011 的 Game Engineer worker。任务：给 `godot-flowfield/` 做审计级性能复测与优化消融，补齐 T-009 只有“单次累计对比”的缺口。不改主 demo 默认行为/视觉；只改/新增 bench 工具与结果文档。\n\n先读：`godot-flowfield/docs/TECH.md` §4.3/§5.2/§6、`docs/迭代记录.md` 性能段、`tools/bench_flowfield.gd`、`scripts/flow_sim.gd`、`flow_view.gd`。\n\n必须做：\n1. 消融矩阵：把三个优化做成可单独开关的 bench 选项——(a) 拖尾抗锯齿 on/off；(b) >700 大群 10Hz 刷新（方向/分离/拖尾）on/off；(c) 拖尾半采样 on/off。至少 5 组：baseline（三项全关=初版行为）、仅关 AA、仅 10Hz、仅半采样、全开。默认运行主场景行为不变。\n2. 采样：同 seed/同地图（421），1000 智能体为主（500 可选）；每配置 60 帧预热 + 300 帧采样，**5 轮独立运行**；1280×720 与 1920×1080 各测；关闭垂直同步。\n3. 指标：每轮平均 FPS、P50/P95/P99 帧时间、worst、hitch 次数（>33.3ms 与 >50ms 两档）、逻辑步长/预算、建场时间；报告要给出中位数与波动范围，不要只报最好一轮。\n4. 引擎计数：用 `RenderingServer.get_rendering_info()` / Performance monitors 采 draw calls、objects、primitives（能采到的字段都记录）；GL Compatibility 采不到 GPU time 就明确写“不可得”；如本机 RenderDoc/Xcode GPU Capture 可用，附一张捕获说明，不可用则写清替代方案。\n5. 产出：原始数据 `godot-flowfield/docs/perf/ablation_1280x720.csv`、`ablation_1920x1080.csv`、`runs_raw.json`（每轮/每帧或至少每轮的统计）；`godot-flowfield/docs/perf/REPORT.md`：方法、矩阵、结果表、**每项优化的独立增益**、帧时间分布/hitch、归因、方差与局限；1 张消融对比图（FPS 或 P95/hitch，PNG）。\n6. 回归：跑 `tools/smoke_flowfield.gd` 确认 `FLOWFIELD_SMOKE_OK`；主场景默认行为/视觉不变；console 0 错误。\n7. 完成后 `cc-connect send` 发对比图 + 简短数值结论；git_publisher 按 commit_paths 提交（原始数据与报告要入库，体积控制）。\n\n约束：不改玩法/默认视觉；不为跑分降画质；不伪造数据；如实记录机器负载波动；表格必须来自实际运行。",
+  "created": "2026-11-21T13:53:28",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

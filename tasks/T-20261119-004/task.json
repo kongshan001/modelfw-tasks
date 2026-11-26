@@ -1,0 +1,12 @@
+{
+  "id": "T-20261119-004",
+  "title": "拆解 Windows 双击安装 APK 的开源项目",
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n\n## 任务\n识别并拆解 B 站视频《双击 APK 就能在电脑上装软件，这 Github 开源项目让 Windows 变成了半台安卓机，而且还开源免费！》里介绍的开源项目。\n视频链接：https://www.bilibili.com/video/BV1XcsK6AEFs\n（原始短链：https://b23.tv/x34gEoN）\n\n## 目标\n产出一份准确、可复核的技术拆解：它是什么项目、怎么做到“双击 APK 安装”、底层依赖什么、Windows 版本/硬件/虚拟化要求、兼容性与安全风险、替代方案，以及一份给 Windows 用户的复现步骤（只写文档，不在本机安装）。\n\n## 必做\n1. 用 yt-dlp/ffmpeg 下载视频并抽帧/联系表；无字幕就用画面硬字幕+帧。**必须识别视频实际提到的项目名/仓库**，不要只凭标题猜；若视频未给出仓库，用画面线索/web search 交叉核对，并标注置信度。\n2. 调研 GitHub 仓库/官方文档：license、star、最近维护时间、支持 Windows 版本/CPU、依赖（WSA/ADB/Hyper-V/虚拟化等）、是否仍可用。\n3. 技术拆解：双击 APK 的文件关联/安装器做了什么？是 WSA + ADB 侧载还是别的方案？安装流程、数据/权限边界、常见失败原因。\n4. 安全与合规：未知 APK 风险、WSA/项目停更风险、来源验证、权限、隐私；不要给出绕过安全机制的建议。\n5. 产出：\n   - `docs/apk-on-windows-teardown.md`\n   - `docs/apk-on-windows-teardown-交互版.html`（复用 `docs/技术方案总览-交互版.html` 的暖纸色/暗色主题、sticky nav、搜索/筛选、卡片/表格/代码块；自包含、无 CDN；图表原创）\n   - HTML 验证截图（如 `docs/shots/apk-on-windows.png`）\n6. 验证：用本地 http server + Playwright 打开 HTML，console error=0；检查导航/搜索/主题/移动端无横向溢出；核对所有外部事实/仓库链接；不要编造视频没讲的内容。\n\n## 约束\n- 只在仓库写文档/截图；不要在本机安装任何 Windows/Android 工具，不要改其他项目，不要更新 `docs/task-plans/`（dispatcher 会更新）。\n- 不复制视频画面/音频/文案原文；引用观点标注视频时间点与来源。\n- 信息不确定时明确写“视频未说明/待核实”，不要冒充事实。\n\n## 汇报\n1. 识别出的项目/仓库 + 置信度\n2. 核心机制拆解\n3. 新增文件\n4. 验证命令与结果\n5. 风险/限制/下一步\n请端到端完成并自测。",
+  "created": "2026-11-19T20:01:47",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

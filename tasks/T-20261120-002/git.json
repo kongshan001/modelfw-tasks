@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "3d654e1",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-20T13:02:46",
+  "paths": [
+    "godot-pixel-ocean/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

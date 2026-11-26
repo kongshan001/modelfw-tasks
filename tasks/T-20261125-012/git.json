@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "7e5752a",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T22:04:43",
+  "paths": [
+    "godot-level-editor/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "T-20261119-008",
+  "title": "齐天大圣·极意（游戏级可玩版）",
+  "category": "3d-asset",
+  "parent": "T-20261119-006",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/3d-assets.md",
+  "agent": "game-engineer",
+  "notify": true,
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n\n## 任务\nT-20261119-006（首版金发猴王）的升级版。用户接受原创方向，但要求**更精美、达到游戏可用质量、可以外放给玩家体验**。\n做原创「齐天大圣 · 极意」：银白尖发、银白斗气+碎石、赤膊肌肉躯干、破损橙裤、蓝腰带/护腕/靴、猴脸/尾巴/金箍棒元素。\n**不要 1:1 复刻《龙珠》悟空**：不复制他的脸、发型轮廓、服装/标志/品牌；只借鉴“银发极意气质”。\n\n## 必须交付\n### A. Blender 资产（游戏级）\n- 新工程 `blender-wukong-ultimate/`（参考现有 `blender-wukong/` 的 bpy 管线，但不要停留在 chibi）：\n  - 英雄比例（约 6–7 头身），肌肉躯干/肩背/手臂，服装破损边缘；\n  - 单一（或少数）skinned mesh，合理面数（建议 15k–60k tris），不要明显图元接缝；尽量做 UV/材质分区；\n  - 银白尖发（发片/锥体组合，轮廓要帅）、猴脸但原创五官、尾巴、金箍/金箍棒可选；\n  - 材质：皮肤/毛发、布料、金属、发丝高光、发光眼/斗气；\n  - 骨架：人形 25+ 骨骼，手臂/腿 2 骨 IK，显式蒙皮 + Armature；\n  - 动画片段（至少）：idle、run、charge（蓄力）、cast/ki blast（放波）、hit/victory 之中的 3–5 个；\n  - 导出 `wukong_ultimate.blend` + `wukong_ultimate.glb`（skin + animations，导出前 bake IK）。\n- 渲染：至少 2 张高质量定帧（正面/蓄力/放波），1080p 或 960×540；用 Blender 3.4.1 EEVEE。\n\n### B. Godot 可玩展示（关键）\n- 新工程 `godot-wukong-ultimate/`：Godot 4.6，1280×720，GL Compatibility。\n- 导入 `.glb`，验证 Skeleton/AnimationPlayer；做一个**可玩展示**：\n  - 第三人称/环绕相机；WASD 移动；Space 蓄力/松开放气功波；\n  - 一个训练靶/假人，命中扣血/击退；HUD（心/能量/连击）；\n  - 斗气/光束/火花/屏震/伤害数字；胜利/重置；\n  - 至少 idle/run/charge/cast 动画正确切换；无动画/无 T-pose 穿帮；\n  - 真实 GPU 截图到 `docs/shots/`（至少 5 张），6–10 秒 GIF/MP4 到 `docs/`；\n  - headless smoke：GLB 导入、骨骼/动画数量、移动/蓄力/放波/命中、胜负；输出 `WUKONG_ULT_SMOKE_OK`；\n  - `tools/verify.sh` 一键跑；无解析错误；Intel 集显 30fps+。\n- 文档：README、docs/TECH.md、docs/迭代记录.md、assets/CREDITS.md（原创声明 + 与首版对比）。\n\n## 质量门槛（用户会外放）\n- 不能是“图元拼装感”明显的 demo：要有轮廓、比例、材质、光照、镜头、VFX、UI 的整体完成度；\n- 与首版 `blender-wukong/` 做 before/after 对比截图；\n- 画面/动画/操作任何一项明显拉胯都算不达标，请迭代到可展示。\n\n## 约束\n- 只新建/修改上述两个新目录；不要动其他项目；不要更新 `docs/task-plans/`（dispatcher 负责）。\n- 原创资产/代码；不复制 DBZ/Slotbound 等版权素材/UI/文案；如需开源字体/工具，确认许可并署名。\n- 不做完整商业游戏，但展示场景必须“能玩、能看、能发”。\n\n## 汇报\n1. 模型/骨骼/蒙皮/动画清单\n2. Godot 可玩展示的操作与验证\n3. 新增文件 + before/after 路径\n4. 命令/结果（Blender/GLB/Godot smoke/截图/GIF/fps）\n5. 风险/限制/下一步\n请端到端完成并自测。",
+  "created": "2026-11-19T20:31:56",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

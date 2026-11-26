@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-012",
+  "title": "复刻 LDtk 式 2D 关卡编辑器（Godot 工具）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-level-editor/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-012 的 Game Engineer worker。任务：复刻 B 站 LDtk 介绍视频里的核心关卡编辑工作流，在 Godot 4.6 做一个原创 2D 关卡编辑器 demo。只复刻工作流/交互，不复制 LDtk 的品牌/Logo/素材/源码；不要求完整 LDtk 克隆。\n\n参考：https://www.bilibili.com/video/BV1GZsN6KEaF （短链 https://b23.tv/SpeXw3f，3:04，UP 像素炼金师皮克森游戏）。简介要点：先画关卡结构，再用规则自动铺砖；出生点、敌人、宝箱可连同属性配置。先 yt-dlp 抽帧确认视频实际展示的层/工具/规则/实体；参考只放 /tmp，不复制。\n\n实现 `godot-level-editor/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+）：\n1. 网格画布：可调地图尺寸/格子大小；pan/zoom；网格/坐标/选中高亮；像素完美。\n2. 图层：至少 tiles/terrain、collision、entities 三层；显示/隐藏/锁定；图层切换。\n3. 绘图工具：画笔、橡皮、矩形填充、直线、取色；至少 2–3 种原创 tile（草/土/墙/水）。\n4. 自动铺砖：实现一套可解释的规则（如草地边缘、墙体连接/转角；可参考 LDtk 的 rule tiles 思路但自己实现），画结构后自动更新周围 tile；支持手动覆盖/重算。\n5. 实体：出生点/敌人/宝箱三类；放置/选中/移动/删除；属性面板（如 HP/类型/掉落/朝向），属性写入 JSON。\n6. 编辑体验：撤销/重做、保存/加载 JSON、导出 JSON、清空/重置；至少一个“运行预览”按钮，把当前 JSON 加载成可走的小场景/校验地图（不要求完整游戏）。\n7. UI：工具栏、palette、图层、属性、状态栏；中文；键鼠；快捷键提示。\n8. 自测：`tools/smoke_level_editor.gd`（headless）覆盖画/擦/矩形/直线、自动铺砖规则、实体属性、撤销/重做、保存/加载 roundtrip、JSON schema、预览加载、无脚本错误；末行 `LEVEL_EDITOR_SMOKE_OK`；真实 GPU console 0 错误；FPS。\n9. 交付：`godot-level-editor/`；docs/schema.md + docs/TECH.md + 迭代记录 + CREDITS；1920×1080 截图 ≥5 张 + 10s GIF/MP4（绘制/自动铺砖/实体属性/保存加载/预览）。\n10. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创瓦片/UI/代码；不复制 LDtk 素材/品牌/源码；不改其他项目；真实可跑；先保证编辑/保存/预览闭环，再做更多工具。",
+  "created": "2026-11-25T21:18:29",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

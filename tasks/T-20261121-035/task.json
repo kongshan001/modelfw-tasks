@@ -1,0 +1,30 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-035",
+  "title": "玩法创新方案红队评审（T-034 follow-up）",
+  "parent": "T-20261121-034",
+  "followup_of": "T-20261121-034",
+  "root_task": "T-20261121-033",
+  "depends_on": [
+    "T-20261121-034"
+  ],
+  "agent": "game-red-team",
+  "context_paths": [
+    "docs/design/gameplay-innovation-research.md",
+    "docs/design/gameplay-innovation-portfolio.md",
+    ".claude/agents/game-designer.md",
+    ".claude/skills/gameplay-innovation/SKILL.md",
+    "docs/templates/"
+  ],
+  "commit_paths": [
+    "docs/design/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-035 的 game-red-team worker。T-20261121-034 已产出玩法创新 skill/模板与 portfolio；任务：独立对抗评审，专门找“换皮/堆功能/不可玩/不可验证/评分放水”的问题。只评审，不改代码/agent。\n\n先读：T-034 的 portfolio、skill、agent 定义、T-033 的研究报告与案例库。\n\n必须做：\n1. 攻击方法论：五项评分是否有定义、是否可复现、是否存在“novelty 只看描述/feasibility 拍脑袋”；top 3 brief 是否有真实核心动词/约束、是否有决策空间、是否能在 Godot 4.6 单团队范围内做最小原型。\n2. 逐条攻击 top 3：\n   - 是否只是已有作品换皮（指出具体作品/机制，非 IP 素材）；\n   - 是否功能堆叠而非一个可玩核心；\n   - 是否 30 秒能教、首 10 分钟是否有选择；\n   - 是否有可证伪的 playtest 假设与 kill criteria；\n   - 是否有 IP/伦理/范围风险。\n3. 给每个 idea：verdict（KEEP / ITERATE / KILL）、2–4 条具体问题、下一轮必须回答的问题；不要只给分数。\n4. 抽查 portfolio 的 idea seeds：找重复、低信息量、不可实现的项；给删/并/留建议。\n5. 交付：`docs/design/gameplay-innovation-red-team.md`（结论先行；方法论问题；top 3 对抗评审；seeds 抽查；下一轮问题清单）；1 张代表图（如需可截图/表格）；`cc-connect send` 发 1 张；git_publisher 按 commit_paths 提交。\n\n约束：独立，不看实现者自评；引用外部案例要可查证；不复制 IP；中文；不要为了“红队”而否定一切，必须给可执行修正。",
+  "created": "2026-11-21T16:55:25",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

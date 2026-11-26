@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "005ecdb",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-20T13:13:42",
+  "paths": [
+    "godot-raft-fishing/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

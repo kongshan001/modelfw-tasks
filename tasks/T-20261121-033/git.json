@@ -1,0 +1,14 @@
+{
+  "status": "published",
+  "commit": "12a3562",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T21:03:52",
+  "paths": [
+    "docs/design/gameplay-innovation-research.md",
+    "docs/design/gameplay-innovation-交互版.html",
+    "docs/shots/gameplay-innovation-hero.png",
+    "docs/shots/gameplay-innovation-lab.png",
+    "docs/shots/gameplay-innovation-cases.png",
+    "docs/task-plans/research-docs.md"
+  ]
+}

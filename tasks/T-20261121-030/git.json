@@ -1,0 +1,13 @@
+{
+  "status": "published",
+  "commit": "bc221b2",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T20:55:14",
+  "paths": [
+    "docs/agent-capabilities/blender-anime-pipeline.md",
+    "docs/agent-capabilities/blender-anime-skill-draft.md",
+    "docs/shots/blender-anime-routes.png",
+    "docs/shots/blender-anime-quality-tiers.png",
+    "docs/task-plans/research-docs.md"
+  ]
+}

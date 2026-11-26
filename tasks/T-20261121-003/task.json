@@ -1,0 +1,21 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-003",
+  "title": "走路动画独立复评（Art Director）",
+  "parent": "T-20261121-002",
+  "depends_on": [
+    "T-20261121-002"
+  ],
+  "agent": "game-art-director",
+  "commit_paths": [
+    "docs/art-review/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-003 的独立 Art Director worker（非实现者）。不改代码；只复评 walk/脚姿。\n前置：T-20261121-002 QA 已完成并发布。读 QA walk 报告、R2-P0-2、最新侧向 walk/GIF/接触表。\n必须：\n1. 独立看侧向 walk（目标尺寸/25%/4×）与接触帧：脚姿是否自然、支撑脚是否贴地不滑、脚掌滚动、膝/踝是否过度、左右是否镜像；\n2. 用同一 rubric 给“角色与动画”维度复评（不重算整包，只给 walk/animation 结论）；\n3. 写 `docs/art-review/paperdoll-walk-review.md`：证据、分数、APPROVE/CONCERNS/REJECT；FAIL 给下一轮可执行 brief；\n4. 完成发 1–3 张媒体；git_publisher 自动提交（art-review+plan）。\n独立，不复用实现者/QA 的主观结论；以侧向动作为准。",
+  "created": "2026-11-21T06:52:16",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

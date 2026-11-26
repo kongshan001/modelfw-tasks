@@ -1,0 +1,11 @@
+{
+  "status": "published",
+  "commit": "1a6b8c8",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T19:52:07",
+  "paths": [
+    "docs/motion-stage-and-ai-3d-game-teardown.md",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ]
+}

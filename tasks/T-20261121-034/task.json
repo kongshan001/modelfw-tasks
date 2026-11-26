@@ -1,0 +1,34 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-034",
+  "title": "Game Designer 玩法创新能力建设（T-033 follow-up）",
+  "parent": "T-20261121-033",
+  "followup_of": "T-20261121-033",
+  "root_task": "T-20261121-033",
+  "depends_on": [
+    "T-20261121-033"
+  ],
+  "agent": "game-designer",
+  "context_paths": [
+    "docs/design/gameplay-innovation-research.md",
+    "docs/design/gameplay-innovation-交互版.html",
+    ".claude/agents/game-designer.md",
+    "docs/design/paperdoll-design-spec.md",
+    "docs/ai-half-finished-rescue-playbook.md",
+    "docs/templates/"
+  ],
+  "commit_paths": [
+    ".claude/agents/game-designer.md",
+    ".claude/skills/gameplay-innovation/",
+    "docs/design/",
+    "docs/templates/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-034 的 Game Designer worker。父任务 T-20261121-033 已完成玩法创新方法调研；任务：把方法接进 `game-designer` agent，形成可复用的 skill/模板，并产出一个真实的创新 portfolio 样片。只做设计/agent 能力，不改游戏代码。\n\n先读：`docs/design/gameplay-innovation-research.md`、交互 HTML、当前 `.claude/agents/game-designer.md`、`docs/ai-half-finished-rescue-playbook.md`（如已生成）、现有模板/设计文档。\n\n必须交付：\n1. 更新 `.claude/agents/game-designer.md`：去掉固定旧项目假设；加入完整“玩法创新工作流”：\n   - 明确体验支柱/核心动词；\n   - 必须发散 10–20 个方案（约束卡/减法/跨域类比/组合矩阵）；\n   - 五项评分（novelty/depth/clarity/feasibility/audience）1–5 分 + 定义；\n   - top 3 一页 brief（核心循环、独特动词/约束、首 10 分钟、最小原型、playtest 假设、kill 条件）；\n   - 记录否决清单（taste）与理由；\n   - 明确“不做什么”：换皮、功能堆叠、不可感知的 novelty、无法原型验证的 idea。\n2. 新增 `.claude/skills/gameplay-innovation/SKILL.md`（可调用 skill）：步骤、输入输出、评分表、案例引用、何时停止/迭代；与 T-033 报告一致。\n3. 新增模板：`docs/templates/gameplay-idea-brief.md`、`docs/templates/gameplay-innovation-scorecard.md`、`docs/templates/gameplay-playtest-plan.md`、`docs/templates/gameplay-taste-rejection.md`；模板要短、可直接填。\n4. 产出 `docs/design/gameplay-innovation-portfolio.md`：\n   - 至少 20 个 idea seeds，覆盖当前项目类型（回合制卡牌战棋 / 俯视角搜打撤 / 3D 动作）；\n   - 每个 idea 一行：核心动词/约束/参考模式/五项粗分/风险；\n   - 选 3 个 top ideas 写完整一页 brief（用模板），并给最小原型与 playtest 计划；\n   - 记录至少 5 个被否决方案与原因（taste）。\n5. 自检：`docs/design/gameplay-innovation-portfolio.md` 中 idea 数 ≥20、top 3 brief 字段完整、评分有定义、无 IP 复制；`.claude/agents/game-designer.md` 不再绑定单一项目；skill/模板路径存在。\n6. 完成后 `cc-connect send` 发 1 张评分/portfolio 截图；git_publisher 按 commit_paths 提交。\n\n约束：原创；不复制 IP/游戏素材；评分可复现；不实现原型；不自我批准最终方案（T-035 红队会独立评审）；中文；结论先行。",
+  "created": "2026-11-21T16:55:25",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

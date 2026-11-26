@@ -1,0 +1,20 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-036",
+  "title": "调研 · 小游戏换皮/重皮肤管线",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/reskin-pipeline-teardown.md",
+    "docs/reskin-pipeline-teardown-交互版.html",
+    "docs/shots/reskin-pipeline-hero.png",
+    "docs/shots/reskin-pipeline-lab.png",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-036 的 general-purpose 调研 worker。任务：拆解 B 站视频《同一个小游戏，一个晚上换了三套皮：换题材→风格模型洗→4K修字→设定表切零件→进游戏（附提示词）》，把它转成适用于本仓库的 **reskin kit** 规格与工具替代方案。只做调研/规格，不改游戏代码。\n\n来源：\n- 视频：https://www.bilibili.com/video/BV16gs36aECJ （短链 https://b23.tv/BxqFSUh，UP 魔触AI官方，1:18）\n- 案例游戏：《末日小队》（作者原创；不要复制其素材/界面）\n- 视频描述流程：① 全能编辑拿自己的界面当布局参考，只换题材；② 风格模型洗出风格（战斗界面 0.3，字多的大厅/商城 0.25）；③ 4K 修字，参考图只给洗过的那张，每处文字写进提示词；④ 角色/怪物/技能图标/HUD 出设定表，一键抠图切成 32 个零件，文件名与原文件一一对应；⑤ 放进游戏换一套新皮。提示词在置顶评论。\n\n必须做：\n1. 取证：读视频简介/置顶评论（可用 B 站 API reply 接口），必要时 yt-dlp/ffmpeg 抽帧；把“三套皮”（国风水墨/萌系治愈/欧美卡通）的步骤、参数、提示词结构、零件数量/命名方式尽量还原；区分作者自述与已验证。\n2. 工具：核实“魔触”是什么、可用性/价格/许可/是否需要账号；给出开源/本仓库可用的替代：ComfyUI + SDXL/Flux、img2img/ControlNet/IP-Adapter/Inpainting、Real-ESRGAN/4K 放大、rembg/分割抠图、Krita/GIMP；说明各自能替代哪一步、不能替代哪一步。\n3. Reskin kit 规格（引擎无关）：\n   - 输入：布局参考（我们自己原创的 UI/场景截图）、风格 token（色板/笔触/材质/光照/字体倾向）、文本清单、零件 manifest；\n   - 输出：成套贴图 + 九宫格/锚点 + 同名替换文件 + 验证报告；\n   - 步骤：布局锁定 → 题材/风格洗 → 文字区遮罩/4K 修字 → 设定表切零件 → 命名映射 → 引擎内替换 → 对比验收；\n   - 关键参数：风格强度（如 battle 0.3 / 文本密集 0.25）、去字/加字策略、分辨率、切图 margin、命名规则；\n   - 质量控制：文字可读性/错字、对比度、命中区、九宫格拉伸、零件漏切/错位、字体许可、风格一致性；\n   - 验收：同机位 before/after、25% 缩略、文字 OCR/人工校对、文件名一一对应、运行时截图。\n4. 应用到本仓库：选一个现有项目（如 `godot-inventory-ui/` 背包 UI 或 `godot-fog-harbor/` HUD）做 dry-run 清单：需要哪些布局参考/文字清单/零件、预估步骤与风险；不要实际改项目。\n5. 边界与判断：换皮是内容/成本策略，不等于玩法创新（呼应 T-033）；不得复制《末日小队》或其他游戏素材/UI；风格描述用通用词（国风水墨/萌系/欧美卡通），不点名模仿在世艺术家；AI 文字修复必须人工校对，中文尤其注意字形/字体许可。\n6. 交付：`docs/reskin-pipeline-teardown.md`（结论先行 + 流程/参数 + 提示词模板 + 工具替代表 + reskin kit 规格 + dry-run + 验收 + IP 边界 + 来源）；`docs/reskin-pipeline-teardown-交互版.html`（单文件无外部依赖，复用仓库讲义设计系统：步骤检查表、参数滑块、零件 manifest 表）；`docs/shots/` 1–2 张截图。\n7. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL/访问日期；不复制案例素材/界面；不安装/不改项目；提示词模板要可直接复用；不要把“换皮”等同于玩法创新。",
+  "created": "2026-11-21T16:59:15",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

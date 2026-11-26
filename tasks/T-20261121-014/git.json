@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "f8240d0",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T15:46:20",
+  "paths": [
+    "godot-inventory-ui/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

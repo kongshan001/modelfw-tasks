@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-008",
+  "title": "复刻 2D 像素法线受光 + 零额外相机水面夜景反射",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-pixel-normal-water/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-008 的 Game Engineer worker。任务：把 B 站《硬核源码拆解｜拒绝塑料贴纸感！单人手搓 Unity 2D 像素法线受光 + 零额外相机水面夜景反射》的技术在 Godot 4.6 复刻成可交互 2D 像素夜景 demo。只复刻数学/渲染思路，不复制 Unity/C# 源码或视频素材。\n\n参考：https://www.bilibili.com/video/BV1ePyizHED1 （短链 https://b23.tv/XKbRSNA，2:52，UP 小武同学贼下饭）。简介要点：没有多开相机，也没有重后处理；法线正交拆解、沿脚底锚点翻折单 Mesh 合批、`round()` 让水波一格一格跳动；夜景河边倒影 + 建筑立体受光。先 `yt-dlp` 抽帧确认实际效果/参数；参考只放 /tmp，不复制。\n\n实现 `godot-pixel-normal-water/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+，**2D 单相机**）：\n1. 原创像素夜景：河岸/建筑/树/暖灯/水面；原创像素素材，不用视频/Unity 资产；像素完美（nearest、整数对齐）。\n2. 2D 法线受光：为建筑/树/石头等生成或手绘法线图；用 CanvasItem shader 做方向光 + 环境光 + 漫反射 + 高光/粗糙度；法线正交拆解，避免“塑料贴纸感”；支持全局光方向/颜色/强度与暖灯点光（可用等价 2D 点光 shader）。\n3. 水面倒影：**不额外开相机/Viewport**；沿脚底/水线锚点把场景元素翻折（镜像）成单 Mesh/MultiMesh 合批或等价方式，倒影被水面 mask 裁切；暖灯/建筑/树倒影可见；水面叠加夜色/透明度/波光。\n4. 水波：使用 `round()`/量化 UV 偏移做像素级一格一格跳动（不是平滑拉伸）；可调波速/幅度/量化步长；避免整块水面像镜面塑料。\n5. 交互/调试：光方向/强度、暖灯开关、水波速度/幅度、倒影开关、法线受光开关、暂停/时间；FPS/draw calls；调试显示光向量/法线/倒影 mesh。\n6. 自测：`tools/smoke_normal_water.gd`（headless）覆盖法线图加载/光照参数、只有一个 Camera2D、倒影 mesh/mask 存在、水波量化、开关/暂停、无脚本错误；末行 `NORMAL_WATER_SMOKE_OK`；真实 GPU console 0 错误；FPS。\n7. 交付：`godot-pixel-normal-water/`；README（操作/参数）、docs/TECH.md（法线正交/2D 光照/倒影翻折合批/量化水波/单相机限制/性能）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张 + 10s GIF/MP4（夜景全景/建筑受光特写/倒影/水波/调试视图）。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创像素资产/UI；不复制 Unity/C# 源码或视频素材；不额外开相机/Viewport；不改其他项目；真实可跑；TECH 要如实写实现与限制。",
+  "created": "2026-11-25T12:16:57",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

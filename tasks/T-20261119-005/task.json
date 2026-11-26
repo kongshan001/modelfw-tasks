@@ -1,0 +1,13 @@
+{
+  "id": "T-20261119-005",
+  "title": "Water Pro + Three.js 体积云复刻",
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-engineer",
+  "notify": true,
+  "prompt": "你是该任务的独立执行 worker。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n\n## 任务\n拆解并复刻 B 站视频《waterpro+threejs体积云复刻，开源！！！》里的视觉效果。\n视频：https://www.bilibili.com/video/BV1BRHw6fEfW\n短链：https://b23.tv/HR7RDpR\n\n## 目标\n先在仓库做一个可运行的 Three.js 视觉 demo：Water Pro 风格水面 + Three.js 体积云 + 天空/光照 + 相机控制。重点是效果像、能跑、可验证，不是完整游戏。\n\n## 必做\n1. 识别视频里的开源项目/仓库（名称、作者、license、star、依赖）。用 yt-dlp 下载视频、ffmpeg 抽帧/联系表；无字幕则看画面文字与代码片段；再用 web search/GitHub 交叉核对。不确定就明确标注。\n2. 技术拆解：水面（Gerstner/法线/反射/泡沫/深度色）、体积云（raymarch/3D noise/光照/步进/半分辨率）、天空、相机与性能取舍。\n3. 实现：\n   - 新建 `threejs-water-clouds/`（静态 ES modules，无构建步骤；复用仓库已有 vendor Three.js，并复制进项目；无 CDN/运行时网络）。\n   - 水面 + 体积云 + 天空 + 鼠标/滚轮相机；1280×720；Intel 集显目标 30fps+。\n   - 允许复用原开源项目代码/思路时，先确认 license 并在 CREDITS 署名；不能复制版权素材/品牌；否则净室原创。\n4. 验证：\n   - Playwright + 真实 Chrome GPU（`channel:'chrome', args:['--ignore-gpu-blocklist','--enable-webgl','--use-angle=metal']`）截图，console error=0；\n   - 至少 1 张 1280×720 截图到 `docs/shots/`；6–10 秒 GIF/MP4 到 `docs/`；\n   - README 运行命令、TECH 拆解、迭代记录、CREDITS；`verify.sh`（服务/截图/console 检查）。\n5. 不要修改其他项目；不要更新 `docs/task-plans/`（dispatcher 负责）；只写新项目与 docs。\n\n## 汇报\n1. 识别出的项目/仓库 + license + 置信度\n2. 水体/体积云实现要点与性能\n3. 新增文件\n4. 验证命令与结果（截图/GIF/console/fps）\n5. 风险/限制/下一步\n请端到端完成并自测。",
+  "created": "2026-11-19T20:03:25",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

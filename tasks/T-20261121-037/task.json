@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-037",
+  "title": "复刻 Godot Particles 魔法发射特效教程",
+  "agent": "game-artist",
+  "commit_paths": [
+    "godot-magic-vfx/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-037 的 Game Artist worker（Godot VFX）。任务：按 B 站教程《中配：Godot Particles 魔法发射特效教程！》复刻一个可交互的魔法发射特效 demo。\n\n参考：https://www.bilibili.com/video/BV1v7sn6UEnu （短链 https://b23.tv/9gCDB4E，21:21，UP 双雷交火，中配；原教程出处如可识别请记录）。先用 `yt-dlp` 拉 720p + `ffmpeg` 抽帧（关键段 0.5–1s），确认它实际是 2D 还是 3D、粒子节点（GPUParticles2D/3D）、材质/贴图、发射器/拖尾/命中/光照的做法与节奏；不要只看标题。参考素材只放 /tmp，不复制进仓库。\n\n实现 `godot-magic-vfx/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080）：\n1. 魔法发射完整链路：蓄力（可选）→ 发射（核心粒子/光核）→ 飞行拖尾 → 命中爆炸/火花 → 余辉/光衰减。\n2. 按视频形态做 2D 或 3D；使用 GPUParticles2D/3D + ParticleProcessMaterial 或等价方案；GL Compatibility 不支持的部分用 CPUParticles/Shader 回退并记录。\n3. 交互：1/2/3 切换 2–3 种魔法配色/形态，点击/空格发射，R 重置，慢放/粒子数/FPS 显示；目标/木桩受击反馈。\n4. 视觉：原创粒子贴图/材质（可程序化或简单 PNG），发光/混合/拖尾/屏幕轻震；不复制视频里的贴图/形象。\n5. 性能：粒子生命周期结束清理、无泄漏；记录 720p/1080p FPS（Intel HD ≥30）；给出粒子数预算。\n6. 自测：`tools/smoke_magic_vfx.gd`（headless）覆盖发射/粒子创建与清理/切换/重置/无脚本错误；末行 `MAGIC_VFX_SMOKE_OK`；真实 GPU 截图/GIF/MP4。\n7. 交付：`godot-magic-vfx/`；README（操作/参数）、docs/TECH.md（节点/材质/粒子参数/与教程差异/GL Compatibility 限制）、docs/迭代记录.md、CREDITS.md（教程来源、原创素材声明）；1920×1080 截图 ≥4 张 + 10s GIF/MP4。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创资产；不复制视频/教程素材；不改其他项目；真实可跑；视觉节奏优先于粒子数量。",
+  "created": "2026-11-21T17:03:09",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "published",
+  "commit": "22dfa74",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T22:21:05",
+  "paths": [
+    "agent-probes/blink-test/",
+    "tools/blender_blink/",
+    "docs/BLINK.md",
+    "docs/experience/2026-11-25-blender-blink.md",
+    "agent-probes/blender-anime-girl/README.md",
+    "docs/agent-capabilities/blender-anime-probe.md",
+    "docs/task-plans/3d-assets.md"
+  ]
+}

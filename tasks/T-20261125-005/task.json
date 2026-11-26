@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-005",
+  "title": "复刻《Memoria Wake》式等轴类魂银河城（雨伞弹反）Vertical Slice",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-dream-parry/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-005 的 Game Engineer worker。任务：复刻 B 站预告《Memoria Wake》的核心体验，做 Godot 4.6 原创等轴类魂银河城 vertical slice。只复刻抽象机制/视觉语言，不复制 Memoria Wake / Team Crescendo 的名称、角色、场景、UI、素材、剧情、音乐或品牌。\n\n参考：https://www.bilibili.com/video/BV1Pwnt6MEr9 （短链 https://b23.tv/PIPvgWM，57s 预告）。公开信息：等轴视角类魂银河恶魔城；主角“造梦者”用可攻可守的武器化雨伞；精准闪避与弹反；回血与技能共用能量；遗物能力解锁隐藏通路/看穿幻象；手工梦境关卡、记忆碎片、环境解谜；风格化 3D 等轴美术，可爱与黑暗奇幻交织。先 `yt-dlp` 拉视频 + `ffmpeg` 抽帧确认镜头/动作/UI/场景；参考只放 /tmp，不复制进仓库。\n\n实现 `godot-dream-parry/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+）：\n1. 等轴 3D 场景：固定/轻微跟随等轴相机；一段原创梦境关卡（2–3 个房间/回廊），原创低模/程序化资产或 CC0（KayKit 等）并记录许可；梦境色彩/雾/漂浮碎片。\n2. 玩家：移动、锁定/朝向；雨伞轻攻击、蓄力/重击可选；**弹反**（明确窗口，如 0.18s）、成功弹反使敌人硬直/可反击；闪避 i-frames；精力条；回血与技能共用能量（按视频描述设计取舍）。\n3. 敌人：1 个普通梦魇 + 1 个 mini-boss；清晰的起手预警、攻击节奏、受击/破韧/死亡；弹反/闪避可应对；仇恨/攻击令牌简单 AI。\n4. 类魂循环：检查点/复活、死亡回检查点、回血资源有限；至少 1 个遗物能力（如“看破幻象”或“梦境钩索/二段跳”）用于打开一条原本不可达的隐藏通路；记忆碎片收集 1–3 个。\n5. 交互/UI：WASD 移动、鼠标锁定/攻击、右键弹反、Space 闪避、Q 回血、E 交互/使用遗物、R 重开；中文 HUD：血/精力/能量/弹反提示/Boss 血条/目标；暂停。\n6. 自测：`tools/smoke_dream_parry.gd`（headless）覆盖弹反窗口与判定、闪避 i-frames、精力/能量消耗、敌人起手/受击、死亡/复活、遗物开门、记忆碎片、胜负/重开；末行 `DREAM_PARRY_SMOKE_OK`；真实 GPU console 0 错误；FPS。\n7. 交付：`godot-dream-parry/`；README（操作/流程）、docs/TECH.md（状态机/弹反判定/精力/遗物门/AI/相机/资产）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张 + 10s GIF/MP4（探索/弹反/闪避/遗物开门/结算）。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创资产/名称/场景；不复制 IP；不改其他项目；真实可跑；先保证雨伞弹反手感与类魂循环成立，再做美术包装；可缩减关卡长度但不能缺核心机制。",
+  "created": "2026-11-25T12:08:13",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

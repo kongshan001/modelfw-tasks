@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "64d9c32",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-24T18:55:25",
+  "paths": [
+    "godot-fog-atmosphere/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

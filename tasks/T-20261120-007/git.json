@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "commit": "3c37c57",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-20T18:37:27",
+  "paths": [
+    "docs/art-review/",
+    "docs/art-direction/",
+    ".claude/agents/game-art-director.md",
+    "docs/task-plans/game-demos.md"
+  ]
+}

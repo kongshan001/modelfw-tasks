@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-013",
+  "title": "复刻 Godot 法线贴图精灵光照教程",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-sprite-normal-light/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-013 的 Game Engineer worker。任务：按 B 站翻译教程《Godot 法线贴图：实现精灵光照效果》复刻一个可交互 2D 精灵法线贴图光照 demo。只复刻技术/视觉语言，不复制教程/原作素材。\n\n参考：https://www.bilibili.com/video/BV1TJsc61Ewe （短链 https://b23.tv/3eSeHcH，4:16，UP 寓学堂，原作者 Coding Quests）。先 `yt-dlp` 拉 720p + `ffmpeg` 抽帧/看代码画面确认：法线图如何生成/导入、Sprite2D/Light2D 还是自定义 shader、方向光/点光、漫反射/高光/环境光、是否多精灵/障碍；参考只放 /tmp，不复制进仓库。\n\n实现 `godot-sprite-normal-light/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+，2D）：\n1. 原创精灵：至少 2–3 个可读物体（如石像/木桶/角色/地形块），原始 sprite + 法线图（从高度图 Sobel 生成或手绘；记录生成脚本）；像素完美。\n2. 光照：自定义 CanvasItem shader 做法线贴图光照（光方向、环境光、漫反射、高光/粗糙度、可选 rim），并说明/演示 Godot 原生 Light2D + texture_normal 或 CanvasItem 材质路径；至少 1 个可移动点光/方向光。\n3. 调参：光角度/高度、颜色/强度、法线强度、高光/粗糙度、环境光；法线贴图/平面贴图前后对比；显示法线图/光照向量调试；暂停/重置；FPS。\n4. 正确性：法线图导入色彩空间/强度正确、切线空间不反、sprite 翻转/缩放不破光；避免“塑料贴纸”与过曝。\n5. 自测：`tools/smoke_sprite_normal_light.gd`（headless）覆盖精灵/法线贴图加载、shader 参数更新、光源移动、前后对比/调试开关、无脚本错误；末行 `SPRITE_NORMAL_LIGHT_SMOKE_OK`；真实 GPU console 0 错误；FPS。\n6. 交付：`godot-sprite-normal-light/`；README（操作/参数）、docs/TECH.md（法线生成/切线空间/shader 公式/Godot 设置/性能/与教程差异）、docs/迭代记录.md、CREDITS.md（原创/教程来源引用，不复制素材）；1920×1080 截图 ≥5 张 + 10s GIF/MP4（平面 vs 法线/光移动/高光/调试）。\n7. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创精灵/法线/场景；不复制教程/原作素材；不改其他项目；真实可跑；TECH 如实写实现路径（原生 vs shader）与限制。",
+  "created": "2026-11-25T21:19:49",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

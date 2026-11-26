@@ -1,0 +1,32 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-019",
+  "title": "格间牌战美术整改（T-018 follow-up）",
+  "parent": "T-20261121-018",
+  "followup_of": "T-20261121-018",
+  "root_task": "T-20261121-013",
+  "depends_on": [
+    "T-20261121-018"
+  ],
+  "agent": "game-artist",
+  "context_paths": [
+    "docs/art-review/gridbound-art-review.md",
+    "godot-card-tactics/README.md",
+    "godot-card-tactics/docs/TECH.md",
+    "godot-card-tactics/docs/迭代记录.md",
+    "godot-card-tactics/CREDITS.md",
+    "godot-card-tactics/assets/duelyst_cc0/SOURCE.md",
+    "godot-card-tactics/docs/shots/"
+  ],
+  "commit_paths": [
+    "godot-card-tactics/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-019 的 Game Artist worker（美术实现）。父任务 T-20261121-018 的独立美术评审已完成；任务：按评审 brief 对 `godot-card-tactics/` 做美术整改，落地 P0 + 优先 P1。不改玩法/规则/AI。\n\n先读：评审 `docs/art-review/gridbound-art-review.md`、父任务 T-20261121-013 的 result、项目 README/TECH/迭代记录/CREDITS/SOURCE、现有截图/GIF。\n\n整改范围（以评审 P0 为准，通常包括）：\n- 卡面：名称/费用/攻/血/描述的字号、字重、行距、对比、截断；卡框/卡面层级；手牌重叠与悬停放大；可出牌/不可出牌状态。\n- 棋盘/单位：格子与单位对比、选中/可移动/可攻击/法术目标高亮；攻血徽章遮挡；单位重叠；将军区分。\n- UI 信息结构：法力/回合/牌库/手牌/日志/结束回合的主次与留白；减少“调试面板”感；统一字号阶梯。\n- VFX：攻击/受击/召唤/法术/死亡的命中帧可读性、核心对比、持续时间与抢戏问题。\n- 色彩/风格一致性：CC0 资产、卡框、面板、背景统一；不重画 CC0 原画，可用着色/遮罩/九宫格/叠加/排版提升。\n\n必须：\n- 保留 CC0 资产与 `LICENSE/SOURCE/CREDITS`；不复制 Duelyst 名称/Logo/外部版权素材；UI/代码保持原创。\n- 不改规则、AI、卡池/数值；`CARD_TACTICS_SMOKE_OK` 必须仍通过；console 0 错误；FPS 不回退。\n- 同 seed/同机位 before/after：1920×1080 与 25% 缩略（至少覆盖手牌、棋盘选中、攻击/法术命中、胜负）；记录评审参数的 before/after 数值。\n- 更新 README/TECH/迭代记录（视觉/UI 部分）；不要改 T-016 负责的 `docs/DEVELOPMENT.md`/`CROSS_ENGINE.md`/`PORTABLE_ASSETS.md`/`export/`。\n- 新截图 ≥4 张 + 10s GIF/MP4；完成后 `cc-connect send` 发 2–3 张 before/after + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：只改视觉/UI/VFX；不破坏规则与交互；不新增版权素材；真实可跑。",
+  "created": "2026-11-21T15:27:44",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

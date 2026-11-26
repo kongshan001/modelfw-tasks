@@ -1,0 +1,11 @@
+{
+  "status": "published",
+  "commit": "5cb3fc5",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T20:19:19",
+  "paths": [
+    "docs/agent-capabilities/",
+    "agent-probes/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

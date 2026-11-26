@@ -1,0 +1,22 @@
+{
+  "category": "3d-asset",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/3d-assets.md",
+  "notify": true,
+  "id": "T-20261125-011",
+  "title": "原创角色眨眼动画能力测试（Blender 形态键）",
+  "agent": "game-artist",
+  "commit_paths": [
+    "agent-probes/blink-test/",
+    "tools/blender_blink/",
+    "docs/BLINK.md",
+    "docs/experience/2026-11-25-blender-blink.md",
+    "agent-probes/blender-anime-girl/README.md",
+    "docs/agent-capabilities/blender-anime-probe.md",
+    "docs/task-plans/3d-assets.md"
+  ],
+  "prompt": "你是 T-20261125-011 的 Game Artist worker。任务：在我们**原创**角色上实际做一次眨眼动画能力测试（用户已同意“可以试试”）。不改其他项目，不用任何 IP/参考素材。\n\n素材：`agent-probes/blender-anime-girl/qinghe.blend` / `qinghe.glb`（22 骨骼、约 205k tris，原创）与 `agent-probes/blender-anime-v01/taoyao.blend`；Blender 3.4.1。先 inspect 眼/眼睑结构；如果模型没有可动眼睑，按几何新建简单眼睑/眼周形态键，不要只贴一张闭眼贴图硬切。\n\n必须做：\n1. 眼睑路径：上眼睑约 80–90% 闭合、下眼睑 10–20%；保留眼睛形状/瞳孔/高光；避免穿模、睫毛/刘海/眼镜穿插。\n2. 形态键：至少 `Blink_Open`/`Blink_Half`/`Blink_Closed`（或左右独立 `Blink_L/R` + Half），闭眼保持 1–2 帧；眼睛/高光不随眼睑缩放；可加轻微眉毛/脸颊联动（可选）。\n3. 节奏测试：6–8s 内 3–5 次眨眼，间隔随机、约 5–10% 双眨，左右允许 1 帧错开；24/30fps 至少一种；固定 seed 可复现。\n4. 导出：GLB 带 morph targets（Godot/glTF 可识别）；用 Blender 验证形态键数值/导出；如果引擎兼容性有问题，记录。\n5. 渲染：face close-up 512/1024，睁/半/闭关键帧 + 6s GIF/MP4（至少 3 次眨眼/双眨）；另出 target-size（角色约 150–200px）验证眨眼可读。\n6. 文档：`docs/BLINK.md`（结构/形态键/节奏/常见坑/导出/验证）；README/迭代记录；更新模型资产说明。\n7. 完成后 `cc-connect send` 发 2–3 张 face 关键帧 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创模型/资产；不复制 IP；眼睑不穿模、高光稳定；真实可跑；如果 qinghe 眼睛结构不适合形态键，明确说明并改用 taoyao 或新建简化眼睑，不伪造。",
+  "created": "2026-11-25T21:16:24",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

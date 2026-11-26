@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "commit": "4bec289",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-22T16:05:15",
+  "paths": [
+    "godot-proc-map/",
+    "docs/task-plans/game-demos.md",
+    "docs/godot-procgen-survey.md",
+    "docs/algorithm-demos-index.md"
+  ]
+}

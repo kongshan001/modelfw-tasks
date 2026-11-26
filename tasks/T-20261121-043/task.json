@@ -1,0 +1,28 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-043",
+  "title": "长安城动作游戏美术评审（T-025 follow-up）",
+  "parent": "T-20261121-025",
+  "followup_of": "T-20261121-025",
+  "root_task": "T-20261121-024",
+  "agent": "game-art-director",
+  "context_paths": [
+    "godot-changan-action/README.md",
+    "godot-changan-action/docs/TECH.md",
+    "godot-changan-action/docs/迭代记录.md",
+    "godot-changan-action/docs/shots/",
+    "godot-changan-action/docs/"
+  ],
+  "commit_paths": [
+    "docs/art-review/",
+    "docs/task-plans/game-demos.md",
+    "docs/experience/2026-11-22-changan-action-art-review.md"
+  ],
+  "prompt": "你是 T-20261121-043 的独立 Art Director worker。父任务 T-20261121-025 已完成 `godot-changan-action/` 的 3D 动作 vertical slice；任务：独立美术评审，不改代码/资产。\n\n先读：T-025 result、`godot-changan-action/` README/TECH/迭代记录、真实截图/GIF/视频（若缺失可运行现有截图工具重拍，不改代码）。\n\n评审场景：1920×1080 + 25% 缩略；重点看：\n1. 夜长安场景：灯笼/牌楼/街道/材质/光照层次、雾/暗角、可读性；\n2. 角色/敌人：剪影、比例、动作姿态、受击/击倒/起身、与场景对比；\n3. 战斗可读性：命中反馈、VFX、目标/攻击范围、HUD 血/气/连击；\n4. 构图/相机：第三人称相机是否展示战斗、遮挡、景深/焦点；\n5. UI/字体/信息层级；\n6. 风格一致性、原创/许可/与参考游戏边界。\n\n输出：`docs/art-review/changan-action-review.md`：结论先行（总分/档位 + APPROVE/CONCERNS/REJECT）；评分表；逐项证据；Top 5 gaps；P0–P2 带参数整改 brief（可交给 game-artist）；1–3 张代表图放 `docs/art-review/changan-action/`；完成后 `cc-connect send` 发 1–3 张 + 简短结论；git_publisher 按 commit_paths 提交。\n\n约束：独立评审，不复用实现者自评；不修改 `godot-changan-action/`；不复制原游戏/IP 素材；中文。",
+  "created": "2026-11-22T14:50:08",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

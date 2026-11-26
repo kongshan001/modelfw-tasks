@@ -1,0 +1,19 @@
+{
+  "id": "T-20261120-009",
+  "title": "纸娃娃美术实现（Game Artist）",
+  "category": "game-demo",
+  "parent": "T-20261120-007",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-artist",
+  "notify": true,
+  "commit_paths": [
+    "godot-paper-doll/",
+    "docs/art-review/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是该任务的独立执行 worker（Game Artist / 技术美术）。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n若任务产出图片/GIF/视频，完成后必须用 `cc-connect send --image <绝对路径> --video <绝对路径>` 发 1–3 个代表性附件到当前飞书会话；文本摘要由 runner 发送。\n\n## 角色分工\n你只负责**美术实现**，不做程序玩法、不做 QA、不做独立美术复评。\n- 必读：`docs/art-review/paperdoll-art-review.md`、`docs/art-direction/art-agent-prompt-pack.md`；\n- 项目：`godot-paper-doll/`；保留 17 槽/8 向/4 动作/16 预设/存读；\n- 可以改视觉实现代码（draw kit、palette、sprite/UI 绘制、光/构图），**不要改玩法/数值/AI/经济**；\n- P0-2 的 2× SubViewport AA/缩略图烘焙属于 T-010 `game-engineer` 的技术项，不要抢；你只需要按视觉规格把缩略图角色做得可读。\n- 上一任务 T-20261120-008（engineer-only）已停止，`godot-paper-doll/` 可能有它的半成品改动：先 inspect，能用的保留，不要盲目回滚。\n\n## 必须实现（美术项）\n### P0 视觉\n1. **P0-1 渲染语言**：外轮廓 2.4–3.0px、结构线 1.2–1.4px、细节 0.8–1.0px；内层部件 outline 0/0.55×；`ow` 1.6→1.15、mini 0.95→0.62；去掉每件粗黑边；按评审的 5 档色阶/hex、材质语言（木/布/皮/金/纸）重绘；先重绘“苔藓骑士”基准，再推广到 16 预设。\n2. **P0-3 剪影**：每预设 ≥1 个 >18px 破形件；武器 ≥24px；60/30/10 色彩纪律；随机先选 scheme；16 人剪影可辨 12/16、IoU 均值 ≤0.30。\n3. **P0-4 8 向/4 动作**：按评审 yaw/肩宽/头前探参数；背面补双臂/后发/披风褶；正/背 IoU ≤0.70；斩击对比 ≥3:1；动作至少 3 个 authored keys（预备/冲击/跟随），GIF 可读；无悬空/穿模/滑步。\n4. **P0-5 舞台光**：方向主光 + 轮廓光 + 接触影/层影；角色/舞台 ΔL* ≥25；2px 轮廓光；干净 hero 舞台。\n### P1 视觉\n- P1-1 纸艺（纸纤维/切边/层影）、P1-3 层视、P1-4 随机色彩纪律、P1-2 视觉侧 UI（对比/字号/激活态）、P1-5 展示物料（hero/罗盘/16 人海报/6s GIF，固定 seed/精选阵容）。\n- P2 不做（除非零成本）。\n\n## 验收（美术部分）\n- 1280×720 before/after、4× 裁切、25% 缩略图、纯黑剪影 16 人、8 向罗盘、4×3 动作关键帧、6s GIF；\n- 指标：墨色族 ≤9%（基准角色）、剪影 12/16 可辨、正/背 IoU ≤0.70、斩击 ≥3:1、ΔL* ≥25、UI 小字 ≥4.5:1；FPS 不回归（≥30，Intel；2× AA 由 T-010 处理）；\n- 运行现有 smoke/截图工具自检，但最终 QA 由 T-011 独立做；\n- 更新 README/docs/TECH/迭代记录（视觉部分）；before/after 放 `docs/art-review/` 或项目 docs；\n- 完成后发效果图/GIF/视频；git_publisher 会自动提交（commit_paths 含项目+art-review+plan）。\n\n## 约束\n- 只改 `godot-paper-doll/` + 验收图 `docs/art-review/`；不要动其他项目/plan（dispatcher 更新）。\n- 原创美术；不复制参考片/第三方素材；如需外部资产先核对许可。\n- 做完写给下棒的 handoff：技术/性能/AA → `game-engineer`（T-010）；验收 → `game-qa-lead`（T-011）；风格 → `game-art-director`（T-012 独立复评）。\n\n## 汇报\n1. P0/P1 视觉项完成情况\n2. 视觉参数（hex/px/比例/层序/帧数）\n3. before/after/指标文件\n4. 自检（smoke/截图/GIF/FPS）\n5. handoff/仍不足\n请端到端完成并自测。",
+  "created": "2026-11-20T21:40:27",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

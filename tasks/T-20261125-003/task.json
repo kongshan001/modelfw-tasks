@@ -1,0 +1,28 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-003",
+  "title": "续跑波次生存 Vertical Slice（T-039 重试）",
+  "parent": "T-20261121-039",
+  "followup_of": "T-20261121-039",
+  "root_task": "T-20261121-038",
+  "depends_on": [],
+  "agent": "game-engineer",
+  "context_paths": [
+    "~/.cc-connect/tasks/failed/T-20261121-039/result.md",
+    "godot-wave-defense/",
+    "docs/wave-defense-teardown.md"
+  ],
+  "commit_paths": [
+    "godot-wave-defense/",
+    "docs/task-plans/game-demos.md",
+    "docs/wave-defense-teardown.md",
+    "docs/experience/2026-11-25-wave-defense-rescue.md"
+  ],
+  "prompt": "你是 T-20261125-003 的 Game Engineer worker，续跑 T-20261121-039（failed）。先检查 failed/T-20261121-039 的 result/worker.log 与现有 `godot-wave-defense/` 半成品，不要删库重来；补齐并验证后入库。\n\n目标：按 T-20261121-038 的 brief 完成可玩的波次生存 vertical slice：单场地 8 波、5 种敌人（含 Boss）、2 种塔、建塔/修墙、领主走位+自动攻击、2–3 次三选一升级、失败/重开/分数；原创资产，不复制《奔奔王国》/Kingshot 角色/UI/素材。\n\n执行：\n1. 读 `docs/wave-defense-teardown.md` 与 failed 结果；检查现有代码/场景/资产，列出缺口（缺什么补什么，优先保证完整循环）。\n2. 补齐 8 波、敌型/Boss、2 塔、升级、金币、HUD、失败/重开/分数；若原实现有 bug，修复并记录。\n3. `tools/smoke_wave_defense.gd`（或等价）headless 覆盖波次推进、建塔/修墙、敌人寻路/伤害、升级、失败/重开、分数、确定性 seed；末行 `WAVE_DEFENSE_SMOKE_OK`；真实 GPU console 0 错误；FPS（Intel HD ≥30）。\n4. 交付 1920×1080 截图 ≥5 张 + 10s GIF/MP4；更新 README/TECH/迭代记录/CREDITS；完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4。\n5. `git_publisher` 按 commit_paths 提交 `godot-wave-defense/`。\n\n约束：原创资产；不改其他项目；真实可跑；如果半成品无法救，再重建也要优先核心 loop；不要在未验证时提交。",
+  "created": "2026-11-25T11:54:06",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "published",
+  "commit": "0b9983a",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T15:40:31",
+  "paths": [
+    "godot-flowfield/docs/TECHNICAL_PRINCIPLES.md",
+    "godot-flowfield/docs/TECHNICAL_PRINCIPLES-交互版.html",
+    "godot-flowfield/docs/TECH.md",
+    "docs/algorithm-demos-index.md",
+    "docs/shots/",
+    "docs/task-plans/game-demos.md",
+    "godot-flowfield/docs/portable/",
+    "godot-flowfield/docs/迭代记录.md",
+    "godot-flowfield/README.md"
+  ]
+}

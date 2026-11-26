@@ -1,0 +1,31 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261124-005",
+  "title": "雾效 Demo 追加角色与动态驱散（T-002 follow-up）",
+  "parent": "T-20261124-002",
+  "followup_of": "T-20261124-002",
+  "root_task": "T-20261124-002",
+  "depends_on": [
+    "T-20261124-002"
+  ],
+  "agent": "game-engineer",
+  "context_paths": [
+    "godot-fog-atmosphere/README.md",
+    "godot-fog-atmosphere/docs/TECH.md",
+    "godot-fog-atmosphere/scripts/",
+    "godot-fog-atmosphere/shaders/",
+    "godot-changan-action/assets/models/kaykit/",
+    "godot-changan-action/CREDITS.md"
+  ],
+  "commit_paths": [
+    "godot-fog-atmosphere/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261124-005 的 Game Engineer worker。父任务 T-20261124-002 已完成 `godot-fog-atmosphere/` 雾林大气 demo；任务：追加可操控角色模型与**动态雾驱散交互**。不改其他项目。\n\n先读：`godot-fog-atmosphere/` 的 README/TECH/迭代记录、scripts（fog_system/atmosphere/camera_rig/main）与 shaders（sky/water/grass/beam/post_fx）；参考 `godot-changan-action/assets/models/kaykit/` 里 CC0 低模角色（含动画）及 CREDITS。\n\n必须实现：\n1. 角色：原创或 CC0 低模人形（优先 KayKit），idle/walk/run 动画；WASD/方向键移动、Shift 奔跑、鼠标/右摇杆环绕相机；角色贴地、碰撞/边界；第三人称或可切换视角；保留原自由相机/质量档/昼夜控制。\n2. 动态雾交互：\n   - 角色周围一个“雾清除半径”（可调），局部降低雾密度；用 shader uniform（如 player_pos/clear_radius/clear_strength）或雾片/雾 patch 的遮罩实现；\n   - 近距离雾片/粒子淡出或被推开，远距离保持；角色移动时带出雾浪/足迹粒子，停下后 1–2s 平滑恢复；\n   - 角色在雾中可见但被柔化，避免整块硬切；不破坏原有全局高度/深度雾观感；\n   - HUD/控制：雾清除半径、强度、恢复速度滑杆或快捷键；F1 显示调试（半径/局部密度）；中文。\n3. 自测：扩展 `tools/smoke_fog.gd` 或新增 `tools/smoke_fog_interaction.gd`，headless 覆盖角色加载/移动、清除半径生效（玩家处 vs 远处雾参数差异）、雾片/粒子清理、停止后恢复、质量档/昼夜不回归；末行 `FOG_INTERACTION_SMOKE_OK`；真实 GPU console 0 错误；FPS 记录（Intel HD ≥30）。\n4. 交付：更新 `godot-fog-atmosphere/`；README（操作/参数）、docs/TECH.md（雾驱散实现/公式/shader/限制）、docs/迭代记录.md、CREDITS（角色来源/许可）；1920×1080 截图 ≥5 张 + 10s GIF/MP4（走路驱散/停下恢复/半径对比/调试视图）。\n5. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创/CC0 角色；不复制时之笛/任天堂素材；保留现有雾效行为；真实可跑；先保证驱散/恢复可读，再做表演细节。",
+  "created": "2026-11-24T22:48:53",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

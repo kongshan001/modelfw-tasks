@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-005",
+  "title": "复刻《地图随机生成》波函数坍缩（WFC）可交互 Demo",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-wfc/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-005 的 Game Engineer worker。任务：按视频实际内容复刻“波函数坍缩（WFC）随机地图生成”的可交互 Godot demo。不改其他项目。\n\n参考：B 站 BV1Br421M7Vm《〈地图随机生成〉波函数坍缩算法是如何实现的》，4:50，https://www.bilibili.com/video/BV1Br421M7Vm （短链 https://b23.tv/9zukG4n）。\n\n步骤：\n1. 先取证再看实现：用 `yt-dlp` 拉 720p 视频 + `ffmpeg` 抽帧（全程 1s/帧，关键段 0.5s），逐帧确认视频实际演示的形态（2D 瓦片/3D 体素、简单瓦片模型 vs 重叠模型、约束/权重/回溯/可视化方式），不要只凭标题猜。可以在 /tmp 参考，但绝不复制视频画面/素材/字幕原文进仓库。\n2. 在 `godot-wfc/` 从零实现 Godot 4.6 项目（GL Compatibility，1280×720，Intel HD 30fps+）：\n   - 核心：每格 bitmask 叠加态 → 熵（按权重）最低格坍缩 → 邻接约束传播（栈式）→ 矛盾时回溯或重启；固定种子可复现。\n   - 可视化：算法视图（叠加态/熵热力/已坍缩格/传播波前）与成品地图视图可切换；可暂停/单步/调速。\n   - 控制：生成、种子输入、地图尺寸、速度、单步、重开、回溯开关；UI 中文。\n   - 瓦片：原创程序化绘制的简单瓦片（草地/水/道路/建筑等），风格统一即可，不追求美术包装。\n3. 自测（headless + 真实 GPU）：多随机种子生成后逐格校验所有邻接约束 100% 成立；同种子两次生成完全一致；矛盾/回溯路径可观测；console 0 错误；FPS 达标。\n4. 交付：`godot-wfc/` 可运行项目；README.md（运行/操作/截图）；docs/TECH.md（算法结构、约束格式、复杂度、与视频差异）；docs/迭代记录.md；CREDITS.md（原创声明 + 视频仅作研究引用）；`tools/smoke_wfc.gd` 输出 `WFC_SMOKE_OK`；1920×1080 截图 ≥4 张 + 10s GIF/MP4（展示逐步坍缩过程）。\n5. 完成后 `cc-connect send` 发 2–3 张代表性截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 自动提交。\n\n约束：原创代码/瓦片/UI；不复制视频素材；不改其他项目；固定种子确定性；真实可跑不是伪代码。",
+  "created": "2026-11-21T09:25:56",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

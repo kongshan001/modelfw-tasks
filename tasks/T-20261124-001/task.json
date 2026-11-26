@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261124-001",
+  "title": "复刻《迷雾北境 / Bad North》式极简实时战术防守 Demo",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-island-defense/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261124-001 的 Game Engineer worker。任务：复刻 B 站视频《迷雾北境 / Bad North》的核心玩法，做一个 Godot 4.6 原创 vertical slice。只复刻抽象机制，不复制原游戏名称/角色/UI/素材/商标。\n\n参考：https://www.bilibili.com/video/BV1GTyLzfE96 （短链 https://b23.tv/ErQVkD3，14:11，UP 以子OvO）。游戏《迷雾北境》= Bad North：低多边形极简实时战术 Roguelite/Tower Defense。玩家移动几队士兵在随机岛屿上利用地形和兵种克制防守；单位团灭永久死亡；敌人从海上登陆进攻房屋；有 DLC《宿敌崛起》（巨人/狂战士/巨人弓手，红盾兵/维京长矛兵/斥候，旗帜/道具，倍速/无尽挑战）。先抽帧/读简介确认视频实际演示，不要复制画面/素材。\n\n实现 `godot-island-defense/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+）：\n1. 1–2 张原创低多边形岛屿（地形高度、房屋、海岸/登陆点）；相机俯视/等距，可旋转/缩放/平移（至少缩放+平移）。\n2. 3 个兵种：盾兵/步兵、弓手、长矛兵；实现克制三角（盾克弓、弓克矛、矛克盾或按视频核对）；每队 3–6 人，选中后右键移动，进入射程自动攻击；地形高差影响射程/伤害（可简化）。\n3. 敌人波次：从海上登陆，寻路/移动到最近房屋；3–5 波，波次组成/数量递增；精英/Boss 可选；房屋有 HP，全部摧毁或我方全灭即失败。\n4. 永久死亡：队伍全灭后本局不可复活；保留至少 1 队才能继续；胜利后进入下一岛/结算（MVP 可只做 1 岛 3 波 + 胜负/重开）。\n5. 交互/UI：鼠标点选/框选、右键移动、1–3 选队、Space 暂停、1×/2× 倍速、波次/房屋/队伍 HUD、胜负/重开；中文。\n6. 资产：原创低模/几何或明确 CC0（KayKit/Quaternius 等），保留许可；不得使用 Bad North 素材/UI/品牌；角色名称原创。\n7. 自测：`tools/smoke_island_defense.gd`（headless）覆盖兵种克制、移动/攻击、波次推进、房屋伤害、永久死亡、胜负/重开、暂停/倍速；末行 `ISLAND_DEFENSE_SMOKE_OK`；真实 GPU console 0 错误；记录 FPS。\n8. 交付：`godot-island-defense/`；README（运行/操作/规则）、docs/TECH.md（状态机/兵种/寻路/波次/相机/性能）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张 + 10s GIF/MP4（布防/接战/克制/房屋受击/结算）。\n9. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创资产/名称；不复制 IP；不改其他项目；真实可跑；先保证 3 波循环和克制成立，再谈美术与内容量。",
+  "created": "2026-11-24T12:05:03",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

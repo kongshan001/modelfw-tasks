@@ -1,0 +1,18 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-038",
+  "title": "拆解「挑战极限，一局搞定，你能顶住几波进攻」并给复刻 brief",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/wave-defense-teardown.md",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-038 的 general-purpose 调研 worker。用户发来今日头条链接：https://m.toutiao.com/is/Xt1ba_Px_vo/ （解析后文章 ID `7690271997971939903`；标题《挑战极限，一局搞定，你能顶住几波进攻》）。先识别它到底是什么游戏/演示，再判断怎么复刻。只做调研/写 brief，不改游戏代码。\n\n注意：直接抓 `https://www.toutiao.com/article/7690271997971939903/` 只得到空壳页（无 og:meta），不要停在“打不开”。请尝试：\n- 页面源码里的 `__INITIAL_STATE__`/JSON/`articleInfo`/`video_id`/`content` 字段；\n- 移动端/接口变体（m.toutiao.com、article/detail、video 页）；\n- `yt-dlp` 对页面/嵌入视频；\n- 用标题、文章 ID、截图 OCR、UP/作者名等做 WebSearch 交叉识别。\n找不到原游戏就如实写“未识别”，不要编造；退化为“波次生存/防守”品类研究。\n\n必须做：\n1. 结论先行：识别结果（游戏名/类型/平台/是实机还是宣传片）+ 一句话玩法；若未识别，说明证据与最可能的品类。\n2. 机制拆解（基于可获得的画面/描述）：核心循环、单局结构、波次组成与节奏、难度曲线、敌人 archetype、玩家能力/升级/构筑、资源/风险、失败条件、为什么是“一局搞定/顶住几波”。\n3. 体验与表现：镜头/场地、UI/HUD、命中/受击反馈、数值可读性、波次间隙/奖励节奏；截取关键帧（只放本地/不入库）。\n4. 复刻建议：给一个 Godot 4.6 GL Compatibility 的 **波次生存 vertical slice** brief：单场地、3–5 种敌人、1 个玩家角色、2–3 个升级/构筑选择、5–10 波、失败/重开、分数；1280×720/1920×1080、Intel 30fps+；明确 MVP 与不做项。\n5. IP 边界：若识别为商业游戏，只分析抽象机制，不复制角色/UI/素材/商标；若是作者原创 AI/devlog 演示，也只用原创资产复刻玩法。\n6. 交付：`docs/wave-defense-teardown.md`（结论先行、来源识别、机制表、波次/难度、复刻 brief、验收、IP 边界、来源 URL/访问日期）；`docs/shots/` 1–2 张关键帧/示意图（注意版权，能不用就不用）；完成后 `cc-connect send` 发 1–2 张图；git_publisher 按 commit_paths 提交。\n\n约束：中文；区分事实/推断；不复制素材/画面进仓库；不改项目；不要为了产出而虚构游戏信息。",
+  "created": "2026-11-22T13:07:47",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "published",
+  "commit": "3b6e4e7",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-22T13:49:55",
+  "paths": [
+    "docs/wave-defense-teardown.md",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261124-004",
+  "title": "复刻 GPT-6 + Hyper3D 3D 小游戏（AI 资产管线）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-ai-3d-game/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261124-004 的 Game Engineer worker。任务：复刻 B 站短视频《用GPT6+Hyper3D，轻松做3D游戏！》里的 3D 小游戏核心 loop，并把 AI 资产管线跑通。只复刻玩法/视觉语言，不复制视频或游戏素材/IP。\n\n参考：https://www.bilibili.com/video/BV1m8eg6wE3V （短链 https://b23.tv/ZLZFzlK，2:49，UP 汤姆喵喵说AI）。先用 `yt-dlp` 拉 720p + `ffmpeg` 抽帧（1s/帧，关键段 0.5s），确认视频实际做的游戏类型（平台/射击/跑酷/塔防等）、核心操作、场景、角色、GPT-6 负责什么（代码/提示词）、Hyper3D 负责什么（图生 3D/场景资产）；不要只凭标题。参考素材只放 /tmp，不复制进仓库。\n\n实现 `godot-ai-3d-game/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+）：\n1. 按视频实际类型做 **一个可玩 vertical slice**：核心 loop 完整（移动/交互/胜负或目标），1 个场景、1 个玩家角色、2–3 个交互对象/敌人；不要铺大而全。\n2. 资产管线：优先按视频的 Hyper3D 图生 3D 流程；若本机无 Hyper3D 访问，用 Tripo（`profile=cn`，总预算 ≤100 credits，余额 225）或明确 CC0 资产替代，并在 TECH 记录替换原因与差异；参考图必须原创。\n3. Tripo 调用需走代理 `http://127.0.0.1:7897`，key 只从 env/teamio secret 读取；不要打印 key；生成资产放项目 `assets/ai/` 并记录来源/许可/credits。\n4. UI/HUD 中文；操作说明；暂停/重开；FPS；原创场景/UI/角色名。\n5. 自测：`tools/smoke_ai_3d_game.gd`（headless）覆盖玩家移动/交互/目标/胜负/重开/资产加载；末行 `AI_3D_GAME_SMOKE_OK`；真实 GPU console 0 错误；记录 FPS 与 Tripo credits。\n6. 文档：README（运行/操作）、docs/TECH.md（GPT-6/Hyper3D 工作流还原、资产管线、替代方案、场景/状态机、性能）、docs/迭代记录.md、CREDITS.md（原创/许可/AI 来源）。\n7. 交付 1920×1080 截图 ≥5 张 + 10s GIF/MP4；完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：不复制视频/原作素材/IP；不改其他项目；真实可跑；先做核心 loop，再做美术包装。",
+  "created": "2026-11-24T21:37:18",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

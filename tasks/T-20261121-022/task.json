@@ -1,0 +1,30 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-022",
+  "title": "调研 · Godot 3D 海岛生成方案（T-020 follow-up）",
+  "parent": "T-20261121-020",
+  "followup_of": "T-20261121-020",
+  "root_task": "T-20261121-020",
+  "depends_on": [],
+  "agent": "general-purpose",
+  "context_paths": [
+    "docs/procedural-generation-teardown.md",
+    "godot-wfc/README.md",
+    "godot-wfc/docs/TECH.md",
+    "godot-flowfield/docs/TECH.md",
+    "docs/godot-procgen-survey.md"
+  ],
+  "commit_paths": [
+    "docs/godot-3d-island-survey.md",
+    "docs/godot-3d-island-survey-交互版.html",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-022 的 general-purpose 调研 worker。父任务 T-20261121-020 是 Godot 程序化地图总调研；本任务聚焦一个 subtopic：**Godot 4.6 如何生成 3D 海岛**。只做调研/文档，不改游戏代码。\n\n目标：给出一份可以照着实现的 3D 海岛生成方案，而不是泛泛的噪声介绍。\n\n必须覆盖：\n1. 结论先行：推荐 2 套路线（如“高度场+岛屿遮罩”与“体素/Marching Cubes”或“低多边形 stylized”），说明各自适用场景、视觉上限、成本、性能与 GL Compatibility 适配。\n2. 技术方案对比：\n   - 高度场：FastNoiseLite（FBM/ridged/domain warp）、径向/椭圆岛屿遮罩、海岸线塑形、terrace/侵蚀（水力/热力近似）、高度 LUT、顶点色/坡度分层。\n   - 网格：ArrayMesh/SurfaceTool 网格生成、法线/切线、分块与 LOD、`HeightMapShape3D`/三角网碰撞、运行时重建成本。\n   - 体素/Marching Cubes/Transvoxel、低多边形 grid/icosphere 方案。\n   - 水面：海平面、深度渐变、泡沫/海岸线混合、Gerstner 波、Godot shader/材质做法；GL Compatibility 限制。\n   - 植被/岩石：MultiMeshInstance3D、Poisson Disk、坡度/高度/湿度筛选、LOD/剔除。\n   - 生物群系/气候：高度+纬度+湿度；可选简单生态分层。\n3. Godot 4.6 落地：原生 API 与插件（如 Terrain3D、Zylann Voxel、HTerrain 等，必须核实 Godot 4 兼容性与 GL Compatibility/Forward+ 限制、许可、维护状态）；哪些必须自己写；性能预算（顶点/分块/绘制/碰撞）。\n4. 优秀案例：优先可查证的 Godot 3D 地形/海岛开源项目与教程；非 Godot 的经典方案单独标注可移植性。记录 URL、访问日期、许可、效果亮点；不编造。\n5. 推荐 MVP：给出一个能在 1280×720/1920×1080、Intel HD、Godot 4.6 GL Compatibility 下跑的可实现方案：地图/高度场尺寸、噪声参数范围、网格分辨率与分块、碰撞、水面、散布数量、种子/复现、生成耗时/FPS 验收；列出主要坑（接缝、法线、LOD 裂缝、碰撞、GL Compatibility shader 限制）。\n6. 交付：`docs/godot-3d-island-survey.md`（结论先行、方案对比表、推荐栈、MVP 步骤/参数/验收、来源表）；`docs/godot-3d-island-survey-交互版.html`（单文件无外部依赖，复用仓库讲义设计系统；做高度场/岛屿遮罩/海岸线的可交互 canvas 演示，可切换噪声参数）；`docs/shots/` 1–2 张截图。\n7. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL + 访问日期；区分“Godot 原生/插件/非 Godot 可移植”；不复制版权素材；如 T-020 的报告已生成，可引用并避免重复。",
+  "created": "2026-11-21T15:48:27",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "8b15792",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T09:59:17",
+  "paths": [
+    "docs/art-review/external-benchmark.md",
+    "docs/task-plans/game-demos.md"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "commit": "a609e67",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-20T12:58:10",
+  "paths": [
+    "docs/zzz-unity-demo-teardown.md",
+    "docs/zzz-unity-demo-teardown-交互版.html",
+    "docs/shots/zzz-unity-demo*",
+    "docs/task-plans/research-docs.md"
+  ]
+}

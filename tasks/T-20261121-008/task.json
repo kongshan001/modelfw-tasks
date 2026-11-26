@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-008",
+  "title": "复刻 Flow Field 流场寻路群体寻路 Demo",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-flowfield/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-008 的 Game Engineer worker。任务：按视频实际内容复刻“Flow Field 流场寻路”可交互 Godot demo。不改其他项目；独立项目 `godot-flowfield/`（避免与并行中的 T-20261121-006 `godot-steering/` 冲突）。\n\n参考：B 站 BV12bzZY2EfA《〈群体寻路与避障〉Flow Field 流场寻路算法如何实现群体寻路》，3:53，https://www.bilibili.com/video/BV12bzZY2EfA （短链 https://b23.tv/stQv0y4）。与 T-005/T-006 同一 UP 主系列。\n\n步骤：\n1. 先取证：`yt-dlp` 拉 720p + `ffmpeg` 抽帧（1s/帧，关键段 0.5s），确认视频实际演示：网格形态、地形代价、目标/多目标、障碍编辑方式、流场可视化、智能体规模与避让细节；不要凭标题加戏。参考素材只在 /tmp，不复制进仓库。\n2. 在 `godot-flowfield/` 从零实现 Godot 4.6 项目（GL Compatibility，1280×720，Intel HD 30fps+）：\n   - 代价场：可行走/不可行走 + 地形代价（按视频取舍；默认平地+障碍即可）。\n   - 积分场：从目标做 Dijkstra/BFS（8 邻接、禁斜穿墙角），输出每格到目标的累计代价；不可达格标记。\n   - 流场：每格取相邻最低代价方向（含对角线最优），生成方向向量/箭头。\n   - 智能体：沿流场转向移动；加 separation/避让减少叠团；限速/限力；固定步长。\n   - 动态：鼠标放目标/拖障碍/局部重算（若视频演示动态更新则必须做；否则至少支持重建）。\n   - 可视化：代价场/积分场/流场三视图 + 目标、障碍、智能体；可切换与叠加。\n   - 控制：地图尺寸、随机地图、清障、目标放置、智能体数量（200/500/1000）、暂停/重置、FPS；中文 UI。\n3. 自测（headless + 真实 GPU）：所有可达格积分值有限且 BFS 可达性一致；流场单调（沿流向积分值严格递减到目标）；智能体不穿墙、无 NaN；同地图+目标结果可重复；输出 `FLOWFIELD_SMOKE_OK`；记录 200/500/1000 智能体 FPS。\n4. 交付：`godot-flowfield/` 可运行项目；README.md；docs/TECH.md（代价/积分/流场数据结构、复杂度、局部更新、避让、与视频差异）；docs/迭代记录.md；CREDITS.md（原创声明 + 视频仅研究引用）；`tools/smoke_flowfield.gd`；1920×1080 截图 ≥4 张 + 10s GIF/MP4（展示流场箭头、群体绕障、目标切换重算）。\n5. 完成后 `cc-connect send` 发 2–3 张代表性截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 自动提交。\n\n约束：原创代码/场景/UI；不复制视频素材；不改其他项目；真实可跑不是伪代码；保持 30fps+。",
+  "created": "2026-11-21T10:21:30",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

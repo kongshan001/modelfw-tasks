@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261124-002",
+  "title": "复刻《时之笛重制版》雾气效果（Godot 大气/体积雾）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-fog-atmosphere/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261124-002 的 Game Engineer worker。任务：复刻 B 站短视频《时之笛重制版雾气效果惊人》里的**大气/雾气效果**，做一个 Godot 4.6 可交互技术 demo。只复刻视觉语言与渲染思路，不复制塞尔达/任天堂角色、场景、素材、Logo 或音乐。\n\n参考：https://www.bilibili.com/video/BV1j44t6kE2C （短链 https://b23.tv/hnY9Hrl，13s）。先用 `yt-dlp` 拉 720p + `ffmpeg` 抽帧（逐帧/0.5s）确认画面：雾的类型（深度雾/高度雾/体积雾/雾片）、光束/god rays、粒子、颜色、镜头运动、场景（林间/神殿/水面）、昼夜；不要只凭标题。参考帧只放 /tmp，不复制进仓库。\n\n实现 `godot-fog-atmosphere/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+）：\n1. 原创低模 3D 场景（森林小径/石柱/遗迹/水面/灯笼或月光），原创资产，不用 Zelda 素材。\n2. 雾效：优先实现**指数高度雾 + 深度雾**（shader/WorldEnvironment 可用部分）；用多层半透明雾片/粒子补体积感；光束用 billboard/锥体 + 噪声 + 叠加混合；屏幕空间 god rays/径向模糊（若 GL Compatibility 可行）；颜色分级/暗角。\n3. 如 GL Compatibility 不支持真体积雾：明确在 TECH 中说明，并用“深度/高度雾 + 雾片 + 伪光束”达到接近观感；不要假装是真体积雾。\n4. 交互：鼠标/键盘环绕相机或第一人称；控制雾密度/高度/颜色/风速；昼夜/月光切换；质量档（高/低）与 FPS 显示；R 重置。\n5. 性能：粒子/雾片预算、生命周期清理、无泄漏；记录 720p/1080p FPS（Intel HD ≥30）。\n6. 自测：`tools/smoke_fog.gd`（headless）覆盖场景加载、雾参数/材质存在、质量档、昼夜切换、粒子清理、无脚本错误；末行 `FOG_SMOKE_OK`；真实 GPU 截图/GIF/MP4。\n7. 交付：`godot-fog-atmosphere/`；README（操作/参数）、docs/TECH.md（雾模型/公式/shader/与视频差异/GL Compatibility 限制）、docs/迭代记录.md、CREDITS.md（原创/许可；仅说明灵感来源，不复制）；1920×1080 截图 ≥5 张 + 10s GIF/MP4（雾浓淡/光束/昼夜/质量档）。\n8. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创场景/材质/代码；不复制 IP/视频素材；不改其他项目；真实可跑；观感优先于物理正确，但 TECH 必须如实说明实现原理与限制。",
+  "created": "2026-11-24T18:04:48",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

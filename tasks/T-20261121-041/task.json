@@ -1,0 +1,27 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-041",
+  "title": "续跑 AI 半成品 4 步抢救法（T-028 重试）",
+  "parent": "T-20261121-028",
+  "followup_of": "T-20261121-028",
+  "root_task": "T-20261121-028",
+  "depends_on": [],
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/ai-half-finished-rescue-playbook.md",
+    "docs/ai-half-finished-rescue-playbook-交互版.html",
+    "docs/templates/ai-taste-doc.md",
+    "docs/templates/ai-clarify-questions.md",
+    "docs/templates/ai-judge-prompt.md",
+    "docs/shots/ai-rescue-playbook-hero.png",
+    "docs/shots/ai-rescue-playbook-tools.png",
+    "docs/shots/ai-rescue-playbook-verification.json"
+  ],
+  "prompt": "你是 T-20261121-041 的 general-purpose worker，续跑 T-20261121-028（failed）。先检查 failed/T-20261121-028 的 result/partial 与现有 docs/templates；不要重复已完成内容，缺什么补什么。任务：完成《AI 半成品游戏 4 步抢救法》playbook、交互 HTML 与模板。只做调研/文档，不改代码。\n\n来源与方法（视频简介已给）：① 分层诊断（玩法/画面/剧情，只改不满意的那层）；② 开工前让 AI 反问清楚目标/参考/禁忌/验收；③ 保留否决清单（taste）；④ 用中立 AI 裁判按 rubric 盲评，避免谄媚。可读 B 站 BV1AVs461EFQ 简介/置顶评论，必要时抽帧；不复制《烬谷盗火录》素材。\n\n必须交付：\n1. `docs/ai-half-finished-rescue-playbook.md`：结论先行；4 方法拆解；症状→层→动作表；SOP（诊断→反问→taste/否决→单层改动→独立裁判→是否继续）；反例；与本仓库 agent/角色的映射。\n2. `docs/templates/ai-taste-doc.md`、`ai-clarify-questions.md`、`ai-judge-prompt.md`：短、可直接粘贴进 worker prompt。\n3. `docs/ai-half-finished-rescue-playbook-交互版.html`：单文件无外部依赖，复用讲义设计系统；triage 向导 + 否决清单编辑器 + 裁判 rubric。\n4. `docs/shots/` 1–2 张截图；完成后 `cc-connect send` 发 1–2 张；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL/访问日期；区分视频观点与验证/推断；模板可执行；不复制 IP/素材；不改仓库代码。",
+  "created": "2026-11-22T14:50:07",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

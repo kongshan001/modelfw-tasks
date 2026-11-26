@@ -1,0 +1,19 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-024",
+  "title": "复刻 Opus 5.5 长安城动作游戏 · 设计规格（Game Designer）",
+  "agent": "game-designer",
+  "commit_paths": [
+    "docs/design/changan-action-remake-spec.md",
+    "docs/design/",
+    "docs/shots/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-024 的 Game Designer worker。任务：拆解并设计一个“原创致敬版”的 3D 长安城动作游戏 vertical slice，供后续 game-engineer 实现。只做设计/规格，不写代码、不做美术、不做 QA。\n\n来源：\n- 今日头条视频：https://m.toutiao.com/is/okzTCC-hX6g/ 《太疯狂了！用 Opus 5.5 做了一款有完整剧情的动作游戏，只花了一天》\n- 原始 X 帖：https://x.com/akokoi1/status/2112365119187591189 （作者 WY @akokoi1）\n- 报道：https://aigamehot.com/items/mn3z27gwfachvj2p49o041bjk\n已确认的公开信息：作者称用 Claude Opus 5.5 一天做出完整剧情动作游戏；长安城场景由 Opus 5.5 生成；五个角色（豆姐、梁子、老马、提伯、阿迪王）先用 Codex 画卡通图，再用 PINOC (JST 2) 生成 3D 角色并自动绑骨；动作来自 PINOC 免费动作库（走/跑/冲刺/刺拳/回旋踢/翻滚/被击倒/起身/胜利），结算舞蹈由上传视频生成；流程为 Claude Code 设计规则/风格 → Codex 角色图 → PINOC MCP 生成 3D 资产 → Claude Code 完成游戏与 TTS。上述为作者自述，未见独立验证，写文档时要标注。\n\n设计要求：\n1. 先拆解原作的“体验承诺”：完整剧情 + 3D 动作 + 长安城 + 角色群像 + 打击感；区分“可在一天内做出的规模”和“外放品质”的差距。\n2. 定义原创致敬版（不得复制原作者角色名/造型/素材/剧情原句）：\n   - 目标玩家/体验支柱（3 条以内）；核心循环（探索/对话 → 遭遇 → 战斗 → 剧情推进 → Boss/结算）。\n   - Vertical slice 范围：1 个长安风夜街场景（可复用模块）、1 个可玩角色、2–3 个敌人 archetype、1 个短 Boss；3 场战斗 + 2–3 段剧情；10–15 分钟流程。\n   - 战斗规格：刺拳/踢击/3 段轻连击/翻滚（i-frames）/被击倒/起身/胜利；命中停顿、击退、屏幕震动、伤害数字、锁定/朝向；敌人 AI 的 2–3 个攻击模式；难度曲线。\n   - 剧情规格：原创短故事（开端/中段/结尾 3 个 beat）、对话触发、目标提示、结算；角色数量控制在 3–4 个原创角色（玩家 + 2 NPC + Boss），不要照搬原作的五人。\n   - 关卡规格：夜街布局、灯笼/牌楼/摊位/可交互物、战斗触发区、边界与相机；用文字+俯视示意图。\n   - UX/HUD：血/气/连击/目标/对话/胜负；键鼠与手柄；中文。\n   - 技术/性能约束：Godot 4.6 GL Compatibility、1280×720/1920×1080、Intel HD 30fps+；资产策略（优先复用仓库内原创系统/资产，或 CC0/原创低多边形；不得使用原作者素材）。\n3. 交付：`docs/design/changan-action-remake-spec.md`（结论先行；体验支柱、核心循环、MVP/优先级、战斗/剧情/关卡/UX 规格、验收口径、风险、与原作差异）；`docs/design/changan-action-remake-loop.svg` 或 PNG（一页核心循环/优先级图）；`docs/shots/` 1–2 张示意图。\n4. 完成后 `cc-connect send` 发 1 张图；git_publisher 按 commit_paths 提交。\n\n约束：只设计；原创角色/故事/场景；不复制原作者角色/素材/品牌；引用来源 URL/访问日期；区分作者自述与已验证事实；中文。\n\n[TRIPO PIPELINE 2026-11-21]\n资产策略需写入设计规格：3D 角色/道具默认采用 **原创参考图 → Tripo 图生 3D → Blender 清理/重拓扑/绑骨/贴图/toon → GLB**；不得用原作者的鬼灭/原创角色参考图或游戏素材；参考图、Tripo key、Tripo 输出许可都要记录。",
+  "created": "2026-11-21T15:59:13",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

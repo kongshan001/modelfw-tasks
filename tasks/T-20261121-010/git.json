@@ -1,0 +1,12 @@
+{
+  "status": "published",
+  "commit": "6b65665",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T14:22:32",
+  "paths": [
+    "docs/spell-vfx-performance-audit.md",
+    "docs/spell-vfx-performance-audit-交互版.html",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ]
+}

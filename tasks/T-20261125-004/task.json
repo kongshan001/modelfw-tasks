@@ -1,0 +1,17 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261125-004",
+  "title": "复刻 Unity 雨天积水（Godot 2D 像素雨/水洼）",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-rain-puddles/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261125-004 的 Game Engineer worker。任务：把 B 站教程《unity中怎么做出雨天积水？我教你！》的 2D 像素雨/积水效果在 Godot 4.6 复刻成可交互 demo。只复刻技术与视觉语言，不复制 Unity/视频/原作素材。\n\n参考：https://www.bilibili.com/video/BV11DyDzjE7c （短链 https://b23.tv/lJa7W9c，3:16，UP 小武同学贼下饭）。简介关键：给 2D 像素世界下雨，**不用粒子系统**，2 个 DrawCall 做 360 条渐变雨丝、72 组双环涟漪、22 秒自然积水与 75 秒缓慢渗干，红枫/松树/黄昏暖灯倒映进草地水洼；动态 Mesh 批处理、C#/HLSL 同源低洼盆地噪声、1×1 灯柱放行积水规则、统一倒影裁切。先 `yt-dlp` 拉 720p + `ffmpeg` 抽帧确认实际效果与参数；参考只放 /tmp，不复制进仓库。\n\n实现 `godot-rain-puddles/`（Godot 4.6，GL Compatibility，1280×720 逻辑，可 1920×1080，Intel HD 30fps+，2D）：\n1. 原创像素场景：黄昏草地/林地，红枫、松树、暖色灯柱、可读的前中后景；原创像素素材，不复制视频/Unity 资产。\n2. 雨：**不用粒子系统**；用 shader/MultiMesh/动态 Mesh 批量绘制约 360 条渐变雨丝（可调密度/风向/速度/长度），目标尽量少 draw call（记录实际 draw calls，不硬吹 2）。\n3. 水洼：低洼盆地噪声生成 puddle mask；积水随时间增长（约 22s 到满）、停止下雨后缓慢渗干（约 75s）；灯柱 1×1 格规则决定附近是否允许积水；水洼边缘/深浅可读。\n4. 涟漪：约 72 组双环扩散涟漪（不靠粒子系统；shader/批量 mesh），随机相位/位置/寿命；雨强影响频率。\n5. 倒影：红枫/松树/暖灯在水洼中的倒影，必须被 puddle mask 裁切；统一反射裁切，水面扰动；可用镜像 sprite + shader/BackBufferCopy，GL Compatibility 下实现并记录限制。\n6. 交互/UI：雨强滑杆、积水/渗干速度、涟漪/倒影开关、暂停/重置、FPS、draw calls；中文。\n7. 自测：`tools/smoke_rain_puddles.gd`（headless）覆盖雨丝数量、积水增长/渗干状态、灯柱规则、涟漪生命周期、倒影开关、重置、无脚本错误；末行 `RAIN_PUDDLES_SMOKE_OK`；真实 GPU console 0 错误；记录 720p/1080p FPS 与 draw calls。\n8. 交付：`godot-rain-puddles/`；README（操作/参数）、docs/TECH.md（雨丝/水洼噪声/积水模型/涟漪/倒影裁切/GL Compatibility 限制）、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥5 张 + 10s GIF/MP4（积水中/满水洼倒影/渗干/雨强对比）。\n9. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4；git_publisher 按 commit_paths 提交。\n\n约束：原创像素资产；不用粒子系统；不复制 IP；不改其他项目；真实可跑；观感优先但 TECH 必须如实写实现与 draw call 数。",
+  "created": "2026-11-25T11:54:06",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

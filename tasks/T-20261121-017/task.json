@@ -1,0 +1,32 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-017",
+  "title": "背包界面开发文档 + 跨引擎资产包（T-015 follow-up）",
+  "parent": "T-20261121-015",
+  "followup_of": "T-20261121-015",
+  "root_task": "T-20261121-014",
+  "depends_on": [
+    "T-20261121-015"
+  ],
+  "agent": "general-purpose",
+  "context_paths": [
+    "godot-inventory-ui/README.md",
+    "godot-inventory-ui/docs/",
+    "godot-inventory-ui/scripts/",
+    "godot-inventory-ui/scenes/",
+    "godot-inventory-ui/assets/",
+    "godot-inventory-ui/data/items.json",
+    "/tmp/htz_imgs/19.png"
+  ],
+  "commit_paths": [
+    "godot-inventory-ui/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-017 的 general-purpose follow-up worker。父任务 T-20261121-015（幻唐志背包界面 1:1 校正）完成后，用户要求：沉淀开发文档与技术原理，并整理资产，方便基于这些资产在 Unity/Unreal/Three.js 等其他引擎复刻。只读项目/资产，不改 UI 行为。\n\n先读：父任务 T-20261121-015 的 result.md、`godot-inventory-ui/` 的 README/TECH/迭代记录/源码/场景/数据/资产、`docs/fidelity-1to1.md`，以及参考图 `/tmp/htz_imgs/19.png`（仅分析，不可入库/不可复制）。\n\n交付（全部写回 `godot-inventory-ui/`）：\n1. `docs/DEVELOPMENT.md`：开发文档——节点树/场景结构、UI 状态机、数据 schema、交互流程（切页/筛选/选中/悬停/tooltip/使用/整理/丢弃确认/键盘）、动效时长与缓动、图标生成/资产管线、性能与已知限制。\n2. `docs/CROSS_ENGINE.md`：按 **A 数据协议 / B 算法交互 / C 渲染表现 / D 工具链** 四层拆分；给 Godot / Unity / Unreal / Three.js 映射表（Canvas/UI.Image、UGUI/UI Toolkit、UMG/Slate、CSS/Canvas）；写清移植契约（1280×720 逻辑、归一化坐标、九宫格边距、锚点、层级/z、字体、动画时长、确定性）与移植验收清单。\n3. `docs/PORTABLE_ASSETS.md`：UI 资产包——面板/按钮/图标/背景/字体清单、尺寸、九宫格 margin、色板（hex）、命名规范、许可（原创声明）、各状态（normal/hover/pressed/disabled/selected）；说明如何导出给其他引擎。\n4. `export/ui_layout.json`：引擎无关布局规格——面板/左右分区/人物台/8 装备槽/属性/货币/页签/物品网格/详情/侧栏的归一化 rect、锚点、间距、字号、颜色、动效时长、交互状态；字段自校验。\n5. `export/asset_manifest.json`：资产 manifest（路径、类型、尺寸、九宫格、用途、许可）；路径必须真实存在。\n6. `export/README.md`：如何把 UI 资产 + ui_layout.json 导入 Unity/Unreal/Three.js 的最小步骤；给一个引擎无关的伪节点树。\n7. 自检：manifest 路径/尺寸与文件一致；ui_layout.json 能被独立 Python 校验（rect 不越界、槽位数量/网格一致）；文档链接有效；`INVENTORY_UI_SMOKE_OK` 不受影响；不复制幻唐志截图/图标/Logo。\n\n完成后 `cc-connect send` 发 1 张布局规格/资产联系表截图；git_publisher 按 commit_paths 提交。\n\n约束：不改 UI 行为；文档结论先行、可执行；区分项目实测与公开资料；中文。",
+  "created": "2026-11-21T14:38:59",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

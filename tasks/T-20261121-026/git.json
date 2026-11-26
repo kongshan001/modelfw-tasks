@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "b5796cb",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-21T20:14:09",
+  "paths": [
+    "godot-fog-harbor/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

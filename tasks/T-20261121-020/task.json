@@ -1,0 +1,19 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/research-docs.md",
+  "notify": true,
+  "id": "T-20261121-020",
+  "title": "调研 · Godot 程序化地图生成技术方案与优秀案例",
+  "agent": "general-purpose",
+  "commit_paths": [
+    "docs/godot-procgen-survey.md",
+    "docs/godot-procgen-survey-交互版.html",
+    "docs/shots/",
+    "docs/task-plans/research-docs.md"
+  ],
+  "prompt": "你是 T-20261121-020 的 general-purpose 调研 worker。任务：系统调研 Godot（重点是 4.6）程序化地图生成的技术方案与优秀效果案例，并给出后续可复刻的实现 brief。只做调研/文档，不改游戏代码。\n\n必须覆盖：\n1. 结论先行：一页回答“Godot 里做程序化地图有哪些主流方案、哪些效果最好、我们该复刻哪 2–3 个”。\n2. 技术方案对比表：WFC（tile/overlap）、元胞自动机洞穴、BSP 房间+走廊、醉汉漫步、Voronoi 生物群系/多边形地图、Perlin/Simplex/FastNoiseLite 地形、Poisson Disk 采样、L-System 河流/道路/植被、Marching Squares 2D 轮廓、3D Marching Cubes/体素、图语法/任务图；每项说明输入输出、可控性、连通性、动态修改、典型成本、适合 2D/3D。\n3. Godot 4.6 落地细节：TileMapLayer/TileSet Terrain/autotile、FastNoiseLite/NoiseTexture2D、RandomNumberGenerator 确定性种子、AStarGrid2D、NavigationRegion2D、MultiMesh、SurfaceTool/ArrayMesh、Geometry2D、WorkerThreadPool；哪些是原生、哪些要插件；GL Compatibility 的限制。\n4. 优秀效果案例（必须可查证）：优先 Godot 开源项目/插件/商业 Godot 游戏（例如可查证的 Dome Keeper、Brotato、Cassette Beasts、Road to Vostok 等，是否 Godot、是否程序化必须核实）；也收集高质量 Godot WFC/地牢/地形教程与开源仓库。每个案例给：引擎/是否 Godot、用的技术、视觉亮点、性能/规模、许可、URL、访问日期；没有公开证据的标“推断”，不要编造。非 Godot 但可移植的案例单独标注。\n5. 与仓库现状对照：已有 `godot-wfc/`（WFC demo）与 `docs/procedural-generation-teardown.md`（CA/BSP/醉汉漫步拆解），说明本轮应避免重复什么、可复用哪些参数/代码思路。\n6. 推荐复刻目标：2–3 个，按“视觉效果/实现成本/许可风险/与 Godot 适配度”打分；给实现 brief：算法、地图尺寸、瓦片/材质、种子、步进可视化、调试叠加、验收指标（连通性/确定性/生成耗时/FPS）、必须避免的版权边界。\n7. 交付：`docs/godot-procgen-survey.md`（结论先行、对比表、案例表、推荐与 brief、来源表）；`docs/godot-procgen-survey-交互版.html`（单文件、无外部依赖，复用仓库既有讲义设计系统；至少做 2 个可交互算法演示：如 CA 洞穴 / BSP 房间 / 噪声生物群系）；`docs/shots/` 1–2 张截图。\n8. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n约束：中文；来源 URL + 访问日期；区分“Godot 原生/插件/非 Godot 可移植”；不复制版权素材/案例画面进仓库；推荐必须能在 Godot 4.6 GL Compatibility、1280×720、Intel HD 30fps+ 下落地。",
+  "created": "2026-11-21T15:46:24",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

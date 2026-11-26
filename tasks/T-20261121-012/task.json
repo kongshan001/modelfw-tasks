@@ -1,0 +1,43 @@
+{
+  "category": "docs-research",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-012",
+  "title": "Flow Field 技术原理报告 + 文档沉淀（T-009 follow-up）",
+  "parent": "T-20261121-009",
+  "depends_on": [
+    "T-20261121-011"
+  ],
+  "agent": "general-purpose",
+  "commit_paths": [
+    "godot-flowfield/docs/TECHNICAL_PRINCIPLES.md",
+    "godot-flowfield/docs/TECHNICAL_PRINCIPLES-交互版.html",
+    "godot-flowfield/docs/TECH.md",
+    "docs/algorithm-demos-index.md",
+    "docs/shots/",
+    "docs/task-plans/game-demos.md",
+    "godot-flowfield/docs/portable/",
+    "godot-flowfield/docs/迭代记录.md",
+    "godot-flowfield/README.md"
+  ],
+  "prompt": "You are T-20261121-012，T-20261121-009（Flow Field）线程的文档/技术原理 follow-up worker。\n依赖 T-20261121-011（审计级性能复测）完成并 Git 发布。先读父任务 T-20261121-009 的 result.md、`godot-flowfield/docs/迭代记录.md`、`godot-flowfield/docs/TECH.md`，以及 T-011 的 `godot-flowfield/docs/perf/REPORT.md` 与原始 CSV/JSON（路径见 context_paths）。只读代码/docs，不改游戏代码/资产。\n\n本任务不是新线程：不要另起一套独立报告体系；主产出写回 `godot-flowfield/docs/`，并在结果里说明相对 T-009/父任务新增了什么。\n\n必须覆盖：\n1. 结论先行：一页说清 WFC / Steering / Flow Field 各解决什么问题、核心原理、复杂度、适用场景、当前性能结论。\n2. 总览与选型：三者对比表（输入/输出、计算时机、群体规模、动态障碍、可复现性、失败模式）；何时用哪个、如何组合（Flow Field 全局 + Steering 局部避让）。\n3. Flow Field 深挖：代价场 → 积分场（BFS/Dijkstra、8 邻接、禁斜穿墙角）→ 流场（最陡下降）；单调性/可达性不变量；目标/多目标；动态重建与增量更新取舍；智能体移动积分、限速、separation；MultiMesh；拖尾成本（fill rate/线段/AA）。给出数据结构、复杂度、参数与关键代码位置（对应 `godot-flowfield/scripts/` 实际实现）。\n4. 性能原理：把 T-011 消融矩阵讲成“机制 → 成本 → 验收”的因果链：为什么关 AA 提升最大、10Hz/半采样为什么有效、500→1000 为什么变平、worst frame/hitch 与平均 FPS 的区别；写清测量局限。数字只来自 T-011，不得编造。\n5. 工程方法：性能预算、先测量后优化、消融/回归、P95/P99 与 hitch、可复现审计场景（seed/地图/阵容/轮次）、报告模板与检查清单。\n6. 文档沉淀：\n   - `godot-flowfield/docs/TECHNICAL_PRINCIPLES.md`（主报告，结论先行、来源表）。\n   - `godot-flowfield/docs/TECHNICAL_PRINCIPLES-交互版.html`（单文件无外部依赖，复用仓库讲义设计系统；代价/积分/流场三视图 canvas、消融数据切换、预算计算器）。\n   - 更新 `godot-flowfield/docs/TECH.md` §6（审计级结论/链接），不改实现。\n   - `docs/algorithm-demos-index.md`：索引 WFC / Steering / Flow Field 的 README、TECH、迭代记录、perf 数据、视频与本报告。\n   - `docs/shots/` 1–2 张 HTML 截图。\n7. 完成后 `cc-connect send` 发 1–2 张截图；git_publisher 按 commit_paths 提交。\n\n8. 跨引擎可移植：按 A 数据协议 / B 算法 / C 渲染表现 / D 工具链四层拆分；给 Godot / Unity / Unreal / Three.js 映射表；写清移植契约（坐标/单位/锚点/深度/图集/时间/确定性/manifest）与移植验收清单；参数与数据尽量导出引擎无关 JSON + manifest，让复用者能直接带走。\n\n约束：原创图表/文字；引用引擎文档/算法资料给 URL 与访问日期；区分公开事实、项目实测与推断；中文；不要泛泛而谈。",
+  "created": "2026-11-21T13:53:28",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions",
+  "followup_of": "T-20261121-009",
+  "root_task": "T-20261121-009",
+  "context_paths": [
+    "godot-flowfield/README.md",
+    "godot-flowfield/docs/TECH.md",
+    "godot-flowfield/docs/迭代记录.md",
+    "godot-flowfield/docs/perf/REPORT.md",
+    "godot-flowfield/docs/perf/ablation_1280x720.csv",
+    "godot-flowfield/docs/perf/ablation_1920x1080.csv",
+    "godot-flowfield/scripts/flow_field_grid.gd",
+    "godot-flowfield/scripts/flow_sim.gd",
+    "godot-flowfield/scripts/flow_view.gd",
+    "godot-steering/docs/TECH.md",
+    "godot-wfc/docs/TECH.md"
+  ]
+}

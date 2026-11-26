@@ -1,0 +1,18 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261121-009",
+  "title": "续跑 Flow Field 流场寻路 Demo（T-008 重试）",
+  "parent": "T-20261121-008",
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-flowfield/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261121-009 的 Game Engineer worker，续跑 T-20261121-008（该 worker 在 11:34 因 API Connection closed mid-response 中断，留下未完成的 `godot-flowfield/`）。不要删库重来：先检查并复用现有半成品，再补齐交付与验证。用户明确要求“相关 demo 工程注意提交 git repo”。\n\n现有文件（11:13–11:33）：`godot-flowfield/project.godot`、`scenes/main.tscn`、`scripts/flow_field_grid.gd`、`flow_sim.gd`、`flow_view.gd`、`flow_overlay_layer.gd`、`flow_trail_layer.gd`、`flow_ui.gd`、`main.gd`，以及临时 `tools/_bench.gd`、`_bench2.gd`、`_bench3.gd`、`_dev_check.gd`。项目当前未入库（untracked）。\n\n参考（与 T-008 相同）：B 站 BV12bzZY2EfA《〈群体寻路与避障〉Flow Field 流场寻路算法如何实现群体寻路》，3:53，https://www.bilibili.com/video/BV12bzZY2EfA 。若 /tmp 中已有抽帧可复用，否则重新 yt-dlp + ffmpeg 抽帧确认视频实际演示；不复制视频素材。\n\n必须完成：\n1. 跑通现有项目（Godot 4.6 headless + 真实 GPU），修掉脚本错误/未完成逻辑；保留核心：代价场 → 积分场（Dijkstra/BFS，8 邻接禁斜穿墙角）→ 流场方向；智能体沿场移动 + separation 避让；目标/障碍可编辑。\n2. 可视化三视图（代价场/积分场/流场）+ 目标/障碍/智能体，可切换；控制面板：地图尺寸/随机地图/清障/目标放置/智能体数量 200/500/1000/暂停/重置/FPS。\n3. 清理临时 `tools/_bench*.gd`、`_dev_check.gd`：整合为正式 `tools/bench_flowfield.gd` 与 `tools/smoke_flowfield.gd`（或删除无用文件），smoke 输出 `FLOWFIELD_SMOKE_OK`。\n4. 自测：可达格积分值有限且与 BFS 可达性一致；流场单调（沿流向积分值递减到目标）；智能体不穿墙、无 NaN；同地图+目标可重复；记录 200/500/1000 智能体 FPS（Intel HD ≥30）。\n5. 补齐 README.md、docs/TECH.md、docs/迭代记录.md、CREDITS.md；1920×1080 截图 ≥4 张 + 10s GIF/MP4（流场箭头、群体绕障、目标切换重算）。\n6. 完成后 `cc-connect send` 发 2–3 张截图 + 1 个 GIF/MP4。\n7. Git 入库（重点）：确认 `git status` 中 `godot-flowfield/` 已被提交——git_publisher 会按 commit_paths 自动 add/commit/push；若发现 `.gitignore` 误排除关键文件或生成物过大，先修正。完成后在结果里报告 commit hash 与分支（feat/ai-slice）。\n\n约束：不改其他项目；原创代码/场景/UI；真实可跑不是伪代码；保持 30fps+。",
+  "created": "2026-11-21T13:10:41",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

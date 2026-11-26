@@ -1,0 +1,24 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261120-011",
+  "title": "纸娃娃 QA 独立验收（QA Lead）",
+  "parent": "T-20261120-010",
+  "depends_on": [
+    "T-20261120-010"
+  ],
+  "agent": "game-qa-lead",
+  "commit_paths": [
+    "docs/qa-review/",
+    "docs/task-plans/game-demos.md",
+    "godot-paper-doll/tools/qa_metrics.py",
+    "godot-paper-doll/tools/qa_input_probe.gd",
+    "godot-paper-doll/tools/qa_motion_probe.gd"
+  ],
+  "prompt": "你是 T-20261120-011 的独立 QA Lead worker。不修改游戏代码/美术；只做验收、证据、verdict。\n前置：T-20261120-010 已完成并发布。读美术评审 §8、T-009/T-010 结果、当前 `godot-paper-doll/`。\n必须：\n1. 跑 `tools/verify.sh`、smoke、真实 GPU 截图（1280×720/25%/纯黑剪影/8 向/4×3 动作/6s GIF）；\n2. 按 §8 指标验收：墨色族≤9%、剪影 12/16、正/背 IoU≤0.70、斩击≥3:1、ΔL*≥25、UI 小字≥4.5:1、FPS≥30、17 槽/8 向/4 动作/16 预设/存读；\n3. 写 `docs/qa-review/paperdoll-qa.md`：测试命令+实际输出、指标表、PASS/FAIL/阻塞项、可复现证据；结论必须明确；\n4. 不改代码；若 FAIL，写整改 brief 给下一轮，不改美术/程序；\n5. 完成后发媒体（截图/GIF/报告），git_publisher 自动提交（commit_paths 含 qa-review+plan）。\n独立验收：不要复用实现者的自评；以当前 build 证据为准。\n\n设计规格（T-20261120-013）：`docs/design/paperdoll-design-spec.md`；验收/复评必须对齐该设计。",
+  "created": "2026-11-20T21:42:10",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

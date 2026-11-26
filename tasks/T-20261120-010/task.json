@@ -1,0 +1,22 @@
+{
+  "category": "game-demo",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "notify": true,
+  "id": "T-20261120-010",
+  "title": "纸娃娃技术/性能/AA（Game Engineer）",
+  "parent": "T-20261120-009",
+  "depends_on": [
+    "T-20261120-009",
+    "T-20261120-013"
+  ],
+  "agent": "game-engineer",
+  "commit_paths": [
+    "godot-paper-doll/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是 T-20261120-010 的独立执行 worker（Game Engineer，技术/性能/TA，不做美术方向/QA/独立评审）。\n前置依赖：T-20261120-009（Game Artist）已完成并发布。先读：\n- `docs/art-review/paperdoll-art-review.md`（§8 验收 + P0-2）\n- `~/.cc-connect/tasks/done/T-20261120-009/result.md`（美术 handoff）\n- `godot-paper-doll/` 当前代码/截图/README/TECH\n\n任务：只做技术/性能/AA/集成，不重做美术风格、不改玩法：\n1. P0-2：缩略图/阵容/8 向/动作卡 2× SubViewport 超采样 + Linear + mini 模式删 <1.5px 细节；一次性烘焙（≤16ms/次），不要每帧重绘；修 AA/硬边/糊；\n2. 性能：Intel HD 6000 1280×720 ≥30fps（目标不回退）；测 FPS、必要时降采样/缓存；\n3. 集成美术改动：确保 smoke/screenshot/GIF 工具能跑；修技术性穿帮/悬空（不动美术设定）；\n4. `PAPERDOLL_SMOKE_OK`、`tools/verify.sh` 不回归；真实 GPU 截图；\n5. 更新 README/TECH/迭代记录（技术部分）；完成后发媒体，git_publisher 自动提交（commit_paths 已含项目+plan）。\n不要做 QA 最终放行（T-011 负责），不要做独立美术复评（T-012 负责）。汇报：技术项/指标/文件/验证/限制。\n\n设计规格（T-20261120-013）：`docs/design/paperdoll-design-spec.md`；技术/性能/AA 必须对齐该设计。",
+  "created": "2026-11-20T21:42:09",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

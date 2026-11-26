@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "cb86eb8",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-25T13:42:02",
+  "paths": [
+    "godot-sakura-sunlight/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

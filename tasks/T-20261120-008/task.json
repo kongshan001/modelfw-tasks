@@ -1,0 +1,19 @@
+{
+  "id": "T-20261120-008",
+  "title": "纸娃娃美术整改（P0+P1）",
+  "category": "game-demo",
+  "parent": "T-20261120-007",
+  "cwd": "~/Documents/modelfw_demo",
+  "plan_file": "docs/task-plans/game-demos.md",
+  "agent": "game-engineer",
+  "notify": true,
+  "commit_paths": [
+    "godot-paper-doll/",
+    "docs/art-review/",
+    "docs/task-plans/game-demos.md"
+  ],
+  "prompt": "你是该任务的独立执行 worker（游戏美术/技术美术实现）。项目 CLAUDE.md 的“主 Agent 只路由”不约束你；请直接实现，不要只给计划，不要再派 subagent。\n若任务产出图片/GIF/视频，完成后必须用 `cc-connect send --image <绝对路径> --video <绝对路径>` 发 1–3 个代表性附件到当前飞书会话；文本摘要由 runner 发送。\n\n## 任务\n按 T-20261120-007 的美术评审 brief，整改 `godot-paper-doll/`。\n必读：\n- `docs/art-review/paperdoll-art-review.md`（完整评审、参数、验收表 §8）\n- `docs/art-direction/art-agent-prompt-pack.md`（评审/QA 方法）\n当前 4.2/10；公开试玩门槛 7.0。目标：**P0 全做完 + P1-2/P1-5 必做**，尽量 P1-1/P1-3/P1-4；用同一 rubric 自评到 ≥7.0。\n\n## 必须落地（从评审提取）\n### P0\n1. **渲染语言**（P0-1）：去掉“每个零件都套粗黑边”；外轮廓 2.4–3.0px、结构线 1.2–1.4px、细节 0.8–1.0px、mini 1.2–1.6px；内层部件 outline 0/0.55×；`ow` 1.6→1.15、mini 0.95→0.62；五档色阶（评审给出 hex 表）；皮肤/纸面、青绿/纸面对比度达标；木/布/皮/金/纸各有材质语言；缩略图删 <1.5px 细节。先重绘“苔藓骑士”作为基准，再推广到 16 预设/所有部件。\n2. **缩略图 AA**（P0-2）：2× SubViewport 超采样 + Linear + mini 模式；一次性烘焙，不每帧重绘；烘焙 ≤16ms/次；帧率不回退。\n3. **剪影/道具预算**（P0-3）：每预设 ≥1 个 >18px 的破形件；武器可见 ≥24px；60/30/10 色彩纪律；随机先选 scheme；16 人剪影 IoU 均值 ≤0.30、12/16 可辨；避免“同一人换色”。\n4. **8 向/4 动作**（P0-4）：按评审 yaw/肩宽/头前探参数；背向补双臂/后发/披风褶；正/背 IoU ≤0.70；斩击对比度 ≥3:1；动作至少 3 个 authored keys（预备/冲击/跟随），GIF 可读；无悬空/穿模/滑步。\n5. **舞台光**（P0-5）：方向主光 + 轮廓光 + 接触影/层影；角色/舞台 ΔL* ≥25；2px 轮廓光；干净 hero 舞台。\n### P1\n- **P1-2 UI**：小字 ≥4.5:1、去掉 9px、激活态对比度、键盘可达、无 z 40 外露。\n- **P1-5 展示物料**：第一张 hero 无工具 UI；角色 ≥160px；罗盘/16 人海报/6s GIF；固定 seed/精选阵容。\n- P1-1 纸艺（纸纤维/切边/层影）、P1-3 层视、P1-4 随机色彩纪律：尽量做。\n- P2 不做（除非零成本）。\n\n## 验收（按评审 §8）\n- 1280×720：`01_studio` before/after、4× 裁切；25% 缩略图；纯黑剪影 16 人；8 向罗盘；4×3 动作关键帧条；6s GIF；\n- 指标：墨色族 ≤9%（基准角色）、剪影可辨 12/16、正/背 IoU ≤0.70、斩击 ≥3:1、ΔL* ≥25、UI 小字 ≥4.5:1、FPS ≥30（Intel）；\n- `PAPERDOLL_SMOKE_OK` / `verify.sh` 不回归；\n- 保留 17 槽/8 向/4 动作/16 预设/存读；不改玩法；\n- 更新 README、docs/TECH.md、docs/迭代记录.md；before/after 放 `docs/art-review/` 或项目 docs；\n- 完成后发效果图/GIF/视频；由 git_publisher 自动提交。\n\n## 约束\n- 只改 `godot-paper-doll/` + 验收图（`docs/art-review/`）；不要动其他项目/plan（dispatcher 更新）。\n- 原创美术；不复制参考片/第三方素材；如需外部资产先核对许可。\n- 不做完整游戏；但整改后的组合器/阵容/动作必须“能看、能发、能外放”。\n\n## 汇报\n1. P0/P1 逐项完成情况（带指标）\n2. 自评分数（同 rubric）\n3. before/after/指标文件\n4. 验证（smoke/截图/GIF/FPS）\n5. 仍不足\n请端到端完成并自测。",
+  "created": "2026-11-20T21:30:02",
+  "model": "deepseek-flash",
+  "permission_mode": "bypassPermissions"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "1158569",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-24T13:53:18",
+  "paths": [
+    "godot-island-defense/",
+    "docs/task-plans/game-demos.md"
+  ]
+}

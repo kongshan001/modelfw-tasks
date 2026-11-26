@@ -1,0 +1,10 @@
+{
+  "status": "published",
+  "commit": "2933440",
+  "branch": "feat/ai-slice",
+  "at": "2026-11-20T15:02:58",
+  "paths": [
+    "godot-paper-doll/",
+    "docs/task-plans/game-demos.md"
+  ]
+}
