@@ -12,6 +12,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -50,7 +51,24 @@ def load_json(path: Path) -> dict:
         return {}
 
 
-def copy_task(src: Path, state: str, out_root: Path) -> dict:
+def demo_commits(demo_repo: Path) -> dict:
+    """Map task ID -> first commit hash found in the demo repo history."""
+    try:
+        log = subprocess.run(
+            ["git", "-C", str(demo_repo), "log", "--all", "--format=%H %s"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+    except Exception:
+        return {}
+    commits = {}
+    for line in log.splitlines():
+        m = re.search(r"(T-\d{8}-\d{3})", line)
+        if m:
+            commits.setdefault(m.group(1), line.split()[0])
+    return commits
+
+
+def copy_task(src: Path, state: str, out_root: Path, commits: dict) -> dict:
     tid = src.name
     task = load_json(src / "task.json")
     for key in ("cc_session", "cc_project"):
@@ -79,6 +97,7 @@ def copy_task(src: Path, state: str, out_root: Path) -> dict:
         "plan_file": plan_file,
         "git_status": git.get("status", ""),
         "commit": git.get("commit", ""),
+        "repo_commit": commits.get(tid, ""),
         "has_result": (src / "result.md").exists(),
     }
 
@@ -87,12 +106,12 @@ def git_badge(row: dict) -> str:
     st = row["git_status"]
     if st == "published" and row["commit"]:
         return f"[`{row['commit']}`]({DEMO_REPO}/commit/{row['commit']})"
+    if row["repo_commit"]:
+        return f"[`{row['repo_commit'][:7]}`]({DEMO_REPO}/commit/{row['repo_commit']})（publisher 未记录）"
     if row["state"] == "running":
         return "派发中"
     if st == "skipped":
         return "skipped（旧任务无 commit_paths）"
-    if st == "no_changes":
-        return "no_changes"
     if row["state"] == "failed":
         return "未发布（failed）"
     return "未记录"
@@ -124,12 +143,12 @@ def render_index(rows: list) -> str:
 def render_coverage(rows: list) -> str:
     state_counts = Counter(r["state"] for r in rows)
     git_counts = Counter(r["git_status"] or "missing" for r in rows)
-    failed_no_git = [r for r in rows if r["state"] == "failed" and not r["git_status"]]
-    running_no_git = [r for r in rows if r["state"] == "running" and not r["git_status"]]
+    with_commit = [r for r in rows if r["git_status"] == "published" or r["repo_commit"]]
+    failed_no_git = [r for r in rows if r["state"] == "failed" and not r["repo_commit"]]
+    running_no_git = [r for r in rows if r["state"] == "running" and not r["repo_commit"]]
     unpublished = [
         r for r in rows
-        if r["git_status"] == "skipped"
-        or (not r["git_status"] and r["state"] in ("failed", "running"))
+        if not r["repo_commit"] and r["git_status"] != "published"
     ]
     lines = [
         "# Git 覆盖报告",
@@ -144,10 +163,11 @@ def render_coverage(rows: list) -> str:
         f"| done | {state_counts.get('done', 0)} |",
         f"| failed | {state_counts.get('failed', 0)} |",
         f"| running | {state_counts.get('running', 0)} |",
-        f"| Git published | {git_counts.get('published', 0)} |",
-        f"| Git no_changes | {git_counts.get('no_changes', 0)} |",
-        f"| Git skipped（旧任务无 commit_paths） | {git_counts.get('skipped', 0)} |",
+        f"| 有任务 ID commit | {len(with_commit)} |",
+        f"| 其中 publisher=published | {git_counts.get('published', 0)} |",
+        f"| 其中 publisher=no_changes（已有 commit） | {git_counts.get('no_changes', 0)} |",
         f"| 未发布（failed） | {len(failed_no_git)} |",
+        f"| 未提交（旧任务 skipped） | {git_counts.get('skipped', 0)} |",
         f"| 派发中（running） | {len(running_no_git)} |",
         "",
         "## 未按任务 ID 发布的记录",
@@ -190,6 +210,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default=str(HOME / ".cc-connect" / "tasks"))
     ap.add_argument("--plans", default=str(HOME / "Documents" / "modelfw_demo" / "docs"))
+    ap.add_argument("--demo-repo", default=str(HOME / "Documents" / "modelfw_demo"))
     ap.add_argument("--out", default=str(ROOT))
     args = ap.parse_args()
 
@@ -204,13 +225,14 @@ def main() -> None:
     if plans_out.exists():
         shutil.rmtree(plans_out)
 
+    commits = demo_commits(Path(args.demo_repo))
     rows = []
     for state in ("done", "failed", "running"):
         state_dir = source / state
         if not state_dir.exists():
             continue
         for d in sorted(p for p in state_dir.iterdir() if p.is_dir()):
-            rows.append(copy_task(d, state, out))
+            rows.append(copy_task(d, state, out, commits))
 
     plan_src = plans / "task-plans"
     if plan_src.exists():

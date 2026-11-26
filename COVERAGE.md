@@ -10,10 +10,11 @@
 | done | 73 |
 | failed | 9 |
 | running | 2 |
-| Git published | 66 |
-| Git no_changes | 2 |
-| Git skipped（旧任务无 commit_paths） | 5 |
+| 有任务 ID commit | 68 |
+| 其中 publisher=published | 66 |
+| 其中 publisher=no_changes（已有 commit） | 2 |
 | 未发布（failed） | 9 |
+| 未提交（旧任务 skipped） | 5 |
 | 派发中（running） | 2 |
 
 ## 未按任务 ID 发布的记录

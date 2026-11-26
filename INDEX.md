@@ -37,7 +37,7 @@
 | `T-20261121-039` | failed | 波次生存 Vertical Slice（T-038 follow-up） | game-engineer | 未发布（failed） | [result](tasks/T-20261121-039/result.md) |
 | `T-20261121-038` | done | 拆解「挑战极限，一局搞定，你能顶住几波进攻」并给复刻 brief | general-purpose | [`3b6e4e7`](https://github.com/kongshan001/modelfw_demo/commit/3b6e4e7) | [result](tasks/T-20261121-038/result.md) |
 | `T-20261121-037` | done | 复刻 Godot Particles 魔法发射特效教程 | game-artist | [`045bd38`](https://github.com/kongshan001/modelfw_demo/commit/045bd38) | [result](tasks/T-20261121-037/result.md) |
-| `T-20261121-036` | done | 调研 · 小游戏换皮/重皮肤管线 | general-purpose | no_changes | [result](tasks/T-20261121-036/result.md) |
+| `T-20261121-036` | done | 调研 · 小游戏换皮/重皮肤管线 | general-purpose | [`a87afbc`](https://github.com/kongshan001/modelfw_demo/commit/a87afbcedbfdd74c596226731b0d555dda9f92b3)（publisher 未记录） | [result](tasks/T-20261121-036/result.md) |
 | `T-20261121-035` | done | 玩法创新方案红队评审（T-034 follow-up） | game-red-team | [`1ae4103`](https://github.com/kongshan001/modelfw_demo/commit/1ae4103) | [result](tasks/T-20261121-035/result.md) |
 | `T-20261121-034` | done | Game Designer 玩法创新能力建设（T-033 follow-up） | game-designer | [`dbf9f8a`](https://github.com/kongshan001/modelfw_demo/commit/dbf9f8a) | [result](tasks/T-20261121-034/result.md) |
 | `T-20261121-033` | done | 调研 · 玩法创新方法与案例库（Game Designer 能力建设） | general-purpose | [`12a3562`](https://github.com/kongshan001/modelfw_demo/commit/12a3562) | [result](tasks/T-20261121-033/result.md) |
@@ -46,7 +46,7 @@
 | `T-20261121-030` | done | 调研 · Blender 二次元女性角色管线（供美术 Agent 能力建设） | general-purpose | [`bc221b2`](https://github.com/kongshan001/modelfw_demo/commit/bc221b2) | [result](tasks/T-20261121-030/result.md) |
 | `T-20261121-029` | done | 美术 Agent Blender 二次元角色能力探针 | game-artist | [`5cb3fc5`](https://github.com/kongshan001/modelfw_demo/commit/5cb3fc5) | [result](tasks/T-20261121-029/result.md) |
 | `T-20261121-028` | failed | 调研 · AI 半成品游戏 4 步抢救法 | general-purpose | 未发布（failed） | [result](tasks/T-20261121-028/result.md) |
-| `T-20261121-027` | done | 调研 · 独立开发者 10 个开源游戏工具链 | general-purpose | no_changes | [result](tasks/T-20261121-027/result.md) |
+| `T-20261121-027` | done | 调研 · 独立开发者 10 个开源游戏工具链 | general-purpose | [`2f00828`](https://github.com/kongshan001/modelfw_demo/commit/2f00828b2382038cc819882b0f148eeced76588e)（publisher 未记录） | [result](tasks/T-20261121-027/result.md) |
 | `T-20261121-026` | done | 复刻《雾港撤离》式俯视角搜打撤 Demo | game-engineer | [`b5796cb`](https://github.com/kongshan001/modelfw_demo/commit/b5796cb) | [result](tasks/T-20261121-026/result.md) |
 | `T-20261121-025` | done | 复刻 Opus 5.5 长安城动作游戏 · 可玩 Vertical Slice（T-024 follow-up） | game-engineer | [`aca4af5`](https://github.com/kongshan001/modelfw_demo/commit/aca4af5) | [result](tasks/T-20261121-025/result.md) |
 | `T-20261121-024` | done | 复刻 Opus 5.5 长安城动作游戏 · 设计规格（Game Designer） | game-designer | [`9a5ad10`](https://github.com/kongshan001/modelfw_demo/commit/9a5ad10) | [result](tasks/T-20261121-024/result.md) |

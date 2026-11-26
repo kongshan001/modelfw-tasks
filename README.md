@@ -37,7 +37,7 @@ git add -A && git commit -m "sync: 任务台账快照" && git push
 
 ## 覆盖结论
 
-- 84 条任务记录：73 done、9 failed、2 running（快照）；66 个按任务 ID 提交并推送，2 个 no_changes，5 个早期 skipped，9 个 failed 未发布，2 个 running 未发布。
+- 84 条任务记录：73 done、9 failed、2 running（快照）；68 个有任务 ID commit（66 个 publisher published + 2 个 publisher no_changes 但已有 commit），5 个早期 skipped，9 个 failed 未发布，2 个 running 未发布。
 - 5 个 skipped 中 3 个的可玩产物已入库；1 个为纯调研；1 个明确不入库（第三方 IP）。
 - 详细列表见 [COVERAGE.md](COVERAGE.md)。
 
