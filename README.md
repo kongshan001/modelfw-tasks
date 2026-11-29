@@ -1,4 +1,7 @@
-# modelfw-tasks · 任务派发台账
+# modelfw-tasks · 任务派发台账（已废弃）
+
+> **DEPRECATED（2026-11-29）**：任务记录、代码、资产和工作流已统一归档到
+> [game_task](https://github.com/kongshan001/game_task)。本仓库只读保留，不再更新。
 
 飞书 / cc-connect 入口的 AI 游戏 demo 任务台账：规划、派发记录、结果与 Git 覆盖情况。
 
